@@ -18,13 +18,13 @@ describe('Repository capabilities', () => {
         id: 'repository.discover',
         binding: { kind: 'api' },
         input: { schema: { required: ['source'] } },
-        output: { schema: { required: ['owner', 'repositories'] } },
+        output: { schema: { required: ['owner', 'repositories', 'repositoryOptions'] } },
       },
       {
         id: 'repository.branches',
         binding: { kind: 'api' },
         input: { schema: { required: ['url'] } },
-        output: { schema: { required: ['repository', 'branches'] } },
+        output: { schema: { required: ['repository', 'branches', 'branchOptions'] } },
       },
     ]);
   });

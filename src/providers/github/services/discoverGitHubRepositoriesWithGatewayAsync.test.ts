@@ -19,6 +19,10 @@ test.each(['ankhorage', '@ankhorage', 'github.com/ankhorage', 'https://github.co
       url: 'https://github.com/Ankhorage',
     });
     expect(result.repositories.map((repository) => repository.name)).toEqual(['atlas', 'zora']);
+    expect(result.repositoryOptions).toEqual([
+      { label: 'atlas', value: 'https://github.com/Ankhorage/atlas' },
+      { label: 'zora', value: 'https://github.com/Ankhorage/zora' },
+    ]);
   },
 );
 

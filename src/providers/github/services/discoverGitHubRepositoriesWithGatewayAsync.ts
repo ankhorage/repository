@@ -27,7 +27,15 @@ export async function discoverGitHubRepositoriesWithGatewayAsync(
           repository.name.toLowerCase() === source.selectedRepositoryName?.toLowerCase(),
       )
     : undefined;
-  return { owner, repositories, ...(selectedRepository ? { selectedRepository } : {}) };
+  return {
+    owner,
+    repositories,
+    repositoryOptions: repositories.map((repository) => ({
+      label: repository.name,
+      value: repository.url,
+    })),
+    ...(selectedRepository ? { selectedRepository } : {}),
+  };
 }
 
 /** Preserve a deterministic canonical owner/name ordering across gateway implementations. */

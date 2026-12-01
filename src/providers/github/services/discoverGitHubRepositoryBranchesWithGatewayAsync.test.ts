@@ -21,6 +21,11 @@ test('returns the canonical repository default branch with every visible branch 
       defaultBranch: 'main',
     },
     branches: ['draft', 'feature/read', 'main'],
+    branchOptions: [
+      { label: 'draft', value: 'draft' },
+      { label: 'feature/read', value: 'feature/read' },
+      { label: 'main', value: 'main' },
+    ],
   });
 });
 

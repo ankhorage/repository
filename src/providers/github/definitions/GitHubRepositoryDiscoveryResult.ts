@@ -8,6 +8,12 @@ export interface GitHubRepositoryDiscoveryRepository {
   readonly visibility: GitHubRepositoryVisibility;
 }
 
+/** A credential-free Select option for one discovered repository. */
+interface GitHubRepositoryDiscoveryOption {
+  readonly label: string;
+  readonly value: string;
+}
+
 export interface GitHubRepositoryDiscoveryResult {
   readonly owner: {
     readonly login: string;
@@ -15,6 +21,7 @@ export interface GitHubRepositoryDiscoveryResult {
     readonly url: string;
   };
   readonly repositories: readonly GitHubRepositoryDiscoveryRepository[];
+  readonly repositoryOptions: readonly GitHubRepositoryDiscoveryOption[];
   readonly selectedRepository?: GitHubRepositoryDiscoveryRepository;
 }
 

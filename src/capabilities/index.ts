@@ -35,7 +35,7 @@ export const CAPABILITIES = [
     output: {
       schema: {
         type: 'object',
-        required: ['owner', 'repositories'],
+        required: ['owner', 'repositories', 'repositoryOptions'],
         properties: {
           owner: {
             type: 'object',
@@ -57,6 +57,17 @@ export const CAPABILITIES = [
                 owner: { type: 'string' },
                 url: { type: 'string' },
                 visibility: { type: 'string', enum: ['internal', 'private', 'public'] },
+              },
+            },
+          },
+          repositoryOptions: {
+            type: 'array',
+            items: {
+              type: 'object',
+              required: ['label', 'value'],
+              properties: {
+                label: { type: 'string' },
+                value: { type: 'string' },
               },
             },
           },
@@ -93,7 +104,7 @@ export const CAPABILITIES = [
     output: {
       schema: {
         type: 'object',
-        required: ['repository', 'branches'],
+        required: ['repository', 'branches', 'branchOptions'],
         properties: {
           repository: {
             type: 'object',
@@ -107,6 +118,17 @@ export const CAPABILITIES = [
             },
           },
           branches: { type: 'array', items: { type: 'string' } },
+          branchOptions: {
+            type: 'array',
+            items: {
+              type: 'object',
+              required: ['label', 'value'],
+              properties: {
+                label: { type: 'string' },
+                value: { type: 'string' },
+              },
+            },
+          },
         },
       },
     },
