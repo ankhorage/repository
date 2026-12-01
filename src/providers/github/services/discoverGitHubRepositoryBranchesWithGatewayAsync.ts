@@ -16,6 +16,7 @@ export async function discoverGitHubRepositoryBranchesWithGatewayAsync(
     { owner: metadata.owner, name: metadata.name },
     options.signal,
   );
+  const branches = includeDefaultBranch(discoveredBranches, metadata.defaultBranch);
   return {
     repository: {
       id: metadata.id,
@@ -24,7 +25,8 @@ export async function discoverGitHubRepositoryBranchesWithGatewayAsync(
       url: metadata.url,
       defaultBranch: metadata.defaultBranch,
     },
-    branches: includeDefaultBranch(discoveredBranches, metadata.defaultBranch),
+    branches,
+    branchOptions: branches.map((branch) => ({ label: branch, value: branch })),
   };
 }
 
