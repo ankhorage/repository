@@ -125,13 +125,14 @@ Source: `src/providers/github/definitions/GitHubRepositoryBranchDiscoveryOptions
 
 Kind: `type`
 Module: `src/providers/github/definitions/GitHubRepositoryBranchDiscoveryResult.ts`
-Source: `src/providers/github/definitions/GitHubRepositoryBranchDiscoveryResult.ts:2:1`
+Source: `src/providers/github/definitions/GitHubRepositoryBranchDiscoveryResult.ts:8:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | branches | property | `readonly string[]` | yes |  |
+| branchOptions | property | `readonly GitHubRepositoryBranchDiscoveryOption[]` | yes |  |
 | repository | property | `{ readonly id: string; readonly owner: string; readonly name: string; readonly url: string; readonly defaultBranch: string; }` | yes |  |
 
 ## GitHubRepositoryConnectionFailure
@@ -181,13 +182,13 @@ Source: `src/providers/github/definitions/GitHubRepositoryConnectionResult.ts:1:
 
 Kind: `type`
 Module: `src/providers/github/definitions/GitHubRepositoryDiscoveryResult.ts`
-Source: `src/providers/github/definitions/GitHubRepositoryDiscoveryResult.ts:32:1`
+Source: `src/providers/github/definitions/GitHubRepositoryDiscoveryResult.ts:39:1`
 
 ## GitHubRepositoryDiscoveryErrorCode
 
 Kind: `unknown`
 Module: `src/providers/github/definitions/GitHubRepositoryDiscoveryResult.ts`
-Source: `src/providers/github/definitions/GitHubRepositoryDiscoveryResult.ts:21:1`
+Source: `src/providers/github/definitions/GitHubRepositoryDiscoveryResult.ts:28:1`
 
 ## GitHubRepositoryDiscoveryOptions
 
@@ -223,7 +224,7 @@ Source: `src/providers/github/definitions/GitHubRepositoryDiscoveryResult.ts:3:1
 
 Kind: `type`
 Module: `src/providers/github/definitions/GitHubRepositoryDiscoveryResult.ts`
-Source: `src/providers/github/definitions/GitHubRepositoryDiscoveryResult.ts:11:1`
+Source: `src/providers/github/definitions/GitHubRepositoryDiscoveryResult.ts:17:1`
 
 ### Members
 
@@ -231,6 +232,7 @@ Source: `src/providers/github/definitions/GitHubRepositoryDiscoveryResult.ts:11:
 | --- | --- | --- | --- | --- |
 | owner | property | `{ readonly login: string; readonly type: GitHubOwnerType; readonly url: string; }` | yes |  |
 | repositories | property | `readonly GitHubRepositoryDiscoveryRepository[]` | yes |  |
+| repositoryOptions | property | `readonly GitHubRepositoryDiscoveryOption[]` | yes |  |
 | selectedRepository | property | `GitHubRepositoryDiscoveryRepository \| undefined` | no |  |
 
 ## GitHubRepositoryMaterializationDiagnostic

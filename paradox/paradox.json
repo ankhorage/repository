@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.11.2",
+      "value": "v0.12.0",
       "color": "cb3837"
     },
     {
@@ -142,6 +142,17 @@
       ]
     },
     {
+      "path": "src/cli/commands/branches/runBranchesCommandAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/cli/utils/resolveHostGitHubAuthentication.ts",
+        "src/providers/github/services/discoverGitHubRepositoryBranchesAsync.ts"
+      ],
+      "exports": [
+        "runBranchesCommandAsync"
+      ]
+    },
+    {
       "path": "src/cli/commands/connect/definitions/ConnectCommandOptions.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -173,6 +184,26 @@
         "ConnectCommandRequest",
         "runConnectCommandAsync"
       ]
+    },
+    {
+      "path": "src/cli/commands/discover/runDiscoverCommandAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/cli/utils/resolveHostGitHubAuthentication.ts",
+        "src/providers/github/services/discoverGitHubRepositoriesAsync.ts"
+      ],
+      "exports": [
+        "runDiscoverCommandAsync"
+      ]
+    },
+    {
+      "path": "src/cli/commands/discoveryCommands.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/cli/commands/branches/runBranchesCommandAsync.ts",
+        "src/cli/commands/discover/runDiscoverCommandAsync.ts"
+      ],
+      "exports": []
     },
     {
       "path": "src/cli/commands/materialize/definitions/MaterializeCommandOptions.ts",
@@ -239,11 +270,23 @@
       "dependencies": [
         "package.json",
         "src/capabilities/index.ts",
+        "src/cli/commands/branches/runBranchesCommandAsync.ts",
         "src/cli/commands/connect/runConnectCommandAsync.ts",
+        "src/cli/commands/discover/runDiscoverCommandAsync.ts",
         "src/cli/commands/materialize/runMaterializeCommandAsync.ts"
       ],
       "exports": [
         "createRepositoryRuntimeProvider"
+      ]
+    },
+    {
+      "path": "src/cli/utils/resolveHostGitHubAuthentication.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/providers/github/definitions/GitHubRepositoryDiscoveryOptions.ts"
+      ],
+      "exports": [
+        "resolveHostGitHubAuthentication"
       ]
     },
     {
@@ -1426,7 +1469,7 @@
       "modulePath": "src/providers/github/definitions/GitHubRepositoryBranchDiscoveryResult.ts",
       "sourceLocation": {
         "filePath": "src/providers/github/definitions/GitHubRepositoryBranchDiscoveryResult.ts",
-        "line": 2,
+        "line": 8,
         "column": 1
       },
       "exportPaths": [
@@ -1439,6 +1482,13 @@
           "name": "branches",
           "kind": "property",
           "type": "readonly string[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "branchOptions",
+          "kind": "property",
+          "type": "readonly GitHubRepositoryBranchDiscoveryOption[]",
           "required": true,
           "description": null
         },
@@ -1618,7 +1668,7 @@
       "modulePath": "src/providers/github/definitions/GitHubRepositoryDiscoveryResult.ts",
       "sourceLocation": {
         "filePath": "src/providers/github/definitions/GitHubRepositoryDiscoveryResult.ts",
-        "line": 32,
+        "line": 39,
         "column": 1
       },
       "exportPaths": [
@@ -1640,7 +1690,7 @@
       "modulePath": "src/providers/github/definitions/GitHubRepositoryDiscoveryResult.ts",
       "sourceLocation": {
         "filePath": "src/providers/github/definitions/GitHubRepositoryDiscoveryResult.ts",
-        "line": 21,
+        "line": 28,
         "column": 1
       },
       "exportPaths": [
@@ -1768,7 +1818,7 @@
       "modulePath": "src/providers/github/definitions/GitHubRepositoryDiscoveryResult.ts",
       "sourceLocation": {
         "filePath": "src/providers/github/definitions/GitHubRepositoryDiscoveryResult.ts",
-        "line": 11,
+        "line": 17,
         "column": 1
       },
       "exportPaths": [
@@ -1791,6 +1841,13 @@
           "name": "repositories",
           "kind": "property",
           "type": "readonly GitHubRepositoryDiscoveryRepository[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "repositoryOptions",
+          "kind": "property",
+          "type": "readonly GitHubRepositoryDiscoveryOption[]",
           "required": true,
           "description": null
         },
@@ -2391,6 +2448,17 @@
   "components": [],
   "sourceFunctions": [
     {
+      "name": "runBranchesCommandAsync",
+      "description": "Run branch discovery with the host request's authorization and write its serializable result.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/branches/runBranchesCommandAsync.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
       "name": "parseConnectCommandOptions",
       "description": "Parse the deterministic `ankh repository connect` positional argument and flags.",
       "see": [],
@@ -2424,6 +2492,17 @@
       }
     },
     {
+      "name": "runDiscoverCommandAsync",
+      "description": "Run owner or repository discovery with the host request's authorization and write its serializable result.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/commands/discover/runDiscoverCommandAsync.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
       "name": "parseMaterializeCommandOptions",
       "description": "Parse `ankh repository materialize <github-url>` and its optional ref/output flags.",
       "see": [],
@@ -2446,13 +2525,68 @@
       }
     },
     {
+      "name": "runRepositoryCommandAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/provider/createRepositoryRuntimeProvider.test.ts",
+        "line": 70,
+        "column": 1
+      }
+    },
+    {
+      "name": "githubResponse",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/provider/createRepositoryRuntimeProvider.test.ts",
+        "line": 120,
+        "column": 1
+      }
+    },
+    {
+      "name": "repository",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/provider/createRepositoryRuntimeProvider.test.ts",
+        "line": 121,
+        "column": 9
+      }
+    },
+    {
+      "name": "createDiscoveredPackage",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/provider/createRepositoryRuntimeProvider.test.ts",
+        "line": 148,
+        "column": 1
+      }
+    },
+    {
       "name": "createRepositoryRuntimeProvider",
-      "description": "Create the package-level Ankh provider for repository connect and materialization commands.",
+      "description": "Create the package-level Ankh provider for repository discovery, connection, and materialization.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/provider/createRepositoryRuntimeProvider.ts",
-        "line": 13,
+        "line": 17,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveHostGitHubAuthentication",
+      "description": "Derive explicit GitHub authentication from one host request's environment, defaulting to anonymous access.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/cli/utils/resolveHostGitHubAuthentication.ts",
+        "line": 4,
         "column": 1
       }
     },
@@ -3785,7 +3919,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/discoverGitHubRepositoriesWithGatewayAsync.test.ts",
-        "line": 55,
+        "line": 59,
         "column": 1
       }
     },
@@ -3807,7 +3941,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/discoverGitHubRepositoriesWithGatewayAsync.ts",
-        "line": 34,
+        "line": 42,
         "column": 1
       }
     },
@@ -3818,7 +3952,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/discoverGitHubRepositoriesWithGatewayAsync.ts",
-        "line": 44,
+        "line": 52,
         "column": 1
       }
     },
@@ -3829,7 +3963,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/discoverGitHubRepositoriesWithGatewayAsync.ts",
-        "line": 52,
+        "line": 60,
         "column": 1
       }
     },
@@ -3840,7 +3974,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/discoverGitHubRepositoriesWithGatewayAsync.ts",
-        "line": 57,
+        "line": 65,
         "column": 1
       }
     },
@@ -3851,7 +3985,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/discoverGitHubRepositoriesWithGatewayAsync.ts",
-        "line": 73,
+        "line": 81,
         "column": 1
       }
     },
@@ -3862,7 +3996,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/discoverGitHubRepositoriesWithGatewayAsync.ts",
-        "line": 82,
+        "line": 90,
         "column": 1
       }
     },
@@ -3873,7 +4007,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/discoverGitHubRepositoriesWithGatewayAsync.ts",
-        "line": 91,
+        "line": 99,
         "column": 1
       }
     },
@@ -3884,7 +4018,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/discoverGitHubRepositoriesWithGatewayAsync.ts",
-        "line": 100,
+        "line": 108,
         "column": 1
       }
     },
@@ -3895,7 +4029,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/discoverGitHubRepositoriesWithGatewayAsync.ts",
-        "line": 109,
+        "line": 117,
         "column": 1
       }
     },
@@ -3906,7 +4040,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/discoverGitHubRepositoriesWithGatewayAsync.ts",
-        "line": 117,
+        "line": 125,
         "column": 1
       }
     },
@@ -3928,7 +4062,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/discoverGitHubRepositoryBranchesWithGatewayAsync.test.ts",
-        "line": 28,
+        "line": 33,
         "column": 1
       }
     },
@@ -3950,7 +4084,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/discoverGitHubRepositoryBranchesWithGatewayAsync.ts",
-        "line": 32,
+        "line": 34,
         "column": 1
       }
     },
@@ -4528,6 +4662,16 @@
         "sourcePath": "src/metadata/index.ts"
       },
       {
+        "fromPath": "src/cli/commands/discoveryCommands.test.ts",
+        "toPath": "src/cli/commands/branches/runBranchesCommandAsync.ts",
+        "sourcePath": "src/cli/commands/discoveryCommands.test.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/discoveryCommands.test.ts",
+        "toPath": "src/cli/commands/discover/runDiscoverCommandAsync.ts",
+        "sourcePath": "src/cli/commands/discoveryCommands.test.ts"
+      },
+      {
         "fromPath": "src/cli/provider/createRepositoryRuntimeProvider.test.ts",
         "toPath": "package.json",
         "sourcePath": "src/cli/provider/createRepositoryRuntimeProvider.test.ts"
@@ -4554,13 +4698,28 @@
       },
       {
         "fromPath": "src/cli/provider/createRepositoryRuntimeProvider.ts",
+        "toPath": "src/cli/commands/branches/runBranchesCommandAsync.ts",
+        "sourcePath": "src/cli/provider/createRepositoryRuntimeProvider.ts"
+      },
+      {
+        "fromPath": "src/cli/provider/createRepositoryRuntimeProvider.ts",
         "toPath": "src/cli/commands/connect/runConnectCommandAsync.ts",
+        "sourcePath": "src/cli/provider/createRepositoryRuntimeProvider.ts"
+      },
+      {
+        "fromPath": "src/cli/provider/createRepositoryRuntimeProvider.ts",
+        "toPath": "src/cli/commands/discover/runDiscoverCommandAsync.ts",
         "sourcePath": "src/cli/provider/createRepositoryRuntimeProvider.ts"
       },
       {
         "fromPath": "src/cli/provider/createRepositoryRuntimeProvider.ts",
         "toPath": "src/cli/commands/materialize/runMaterializeCommandAsync.ts",
         "sourcePath": "src/cli/provider/createRepositoryRuntimeProvider.ts"
+      },
+      {
+        "fromPath": "src/cli/utils/resolveHostGitHubAuthentication.ts",
+        "toPath": "src/providers/github/definitions/GitHubRepositoryDiscoveryOptions.ts",
+        "sourcePath": "src/cli/utils/resolveHostGitHubAuthentication.ts"
       },
       {
         "fromPath": "src/connection/adapters/createLocalProjectSnapshotReader.test.ts",
@@ -4628,6 +4787,16 @@
         "sourcePath": "src/connection/services/connectRepositoryAsync.ts"
       },
       {
+        "fromPath": "src/cli/commands/branches/runBranchesCommandAsync.ts",
+        "toPath": "src/providers/github/services/discoverGitHubRepositoryBranchesAsync.ts",
+        "sourcePath": "src/cli/commands/branches/runBranchesCommandAsync.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/branches/runBranchesCommandAsync.ts",
+        "toPath": "src/cli/utils/resolveHostGitHubAuthentication.ts",
+        "sourcePath": "src/cli/commands/branches/runBranchesCommandAsync.ts"
+      },
+      {
         "fromPath": "src/cli/commands/connect/parseConnectCommandOptions.ts",
         "toPath": "src/cli/commands/connect/definitions/ConnectCommandOptions.ts",
         "sourcePath": "src/cli/commands/connect/parseConnectCommandOptions.ts"
@@ -4646,6 +4815,16 @@
         "fromPath": "src/cli/commands/connect/runConnectCommandAsync.ts",
         "toPath": "src/cli/commands/connect/parseConnectCommandOptions.ts",
         "sourcePath": "src/cli/commands/connect/runConnectCommandAsync.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/discover/runDiscoverCommandAsync.ts",
+        "toPath": "src/providers/github/services/discoverGitHubRepositoriesAsync.ts",
+        "sourcePath": "src/cli/commands/discover/runDiscoverCommandAsync.ts"
+      },
+      {
+        "fromPath": "src/cli/commands/discover/runDiscoverCommandAsync.ts",
+        "toPath": "src/cli/utils/resolveHostGitHubAuthentication.ts",
+        "sourcePath": "src/cli/commands/discover/runDiscoverCommandAsync.ts"
       },
       {
         "fromPath": "src/cli/commands/materialize/parseMaterializeCommandOptions.test.ts",
@@ -5411,6 +5590,30 @@
         "sourcePath": "src/github/publicAuthentication.test.ts"
       },
       {
+        "fromSymbol": "src/cli/commands/discoveryCommands.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/cli/commands/discoveryCommands.test.ts"
+      },
+      {
+        "fromSymbol": "src/cli/commands/discoveryCommands.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/cli/commands/discoveryCommands.test.ts"
+      },
+      {
+        "fromSymbol": "src/cli/commands/discoveryCommands.test.ts",
+        "toSymbol": "runDiscoverCommandAsync",
+        "callExpression": "runDiscoverCommandAsync",
+        "sourcePath": "src/cli/commands/discoveryCommands.test.ts"
+      },
+      {
+        "fromSymbol": "src/cli/commands/discoveryCommands.test.ts",
+        "toSymbol": "runBranchesCommandAsync",
+        "callExpression": "runBranchesCommandAsync",
+        "sourcePath": "src/cli/commands/discoveryCommands.test.ts"
+      },
+      {
         "fromSymbol": "src/cli/provider/createRepositoryRuntimeProvider.test.ts",
         "toSymbol": "test",
         "callExpression": "test",
@@ -5426,6 +5629,72 @@
         "fromSymbol": "src/cli/provider/createRepositoryRuntimeProvider.test.ts",
         "toSymbol": "expect",
         "callExpression": "expect",
+        "sourcePath": "src/cli/provider/createRepositoryRuntimeProvider.test.ts"
+      },
+      {
+        "fromSymbol": "src/cli/provider/createRepositoryRuntimeProvider.test.ts",
+        "toSymbol": "runRepositoryCommandAsync",
+        "callExpression": "runRepositoryCommandAsync",
+        "sourcePath": "src/cli/provider/createRepositoryRuntimeProvider.test.ts"
+      },
+      {
+        "fromSymbol": "src/cli/provider/createRepositoryRuntimeProvider.test.ts",
+        "toSymbol": "select",
+        "callExpression": "select",
+        "sourcePath": "src/cli/provider/createRepositoryRuntimeProvider.test.ts"
+      },
+      {
+        "fromSymbol": "runRepositoryCommandAsync",
+        "toSymbol": "createRepositoryRuntimeProvider",
+        "callExpression": "createRepositoryRuntimeProvider",
+        "sourcePath": "src/cli/provider/createRepositoryRuntimeProvider.test.ts"
+      },
+      {
+        "fromSymbol": "runRepositoryCommandAsync",
+        "toSymbol": "createDiscoveredPackage",
+        "callExpression": "createDiscoveredPackage",
+        "sourcePath": "src/cli/provider/createRepositoryRuntimeProvider.test.ts"
+      },
+      {
+        "fromSymbol": "src/cli/provider/createRepositoryRuntimeProvider.test.ts",
+        "toSymbol": "githubResponse",
+        "callExpression": "githubResponse",
+        "sourcePath": "src/cli/provider/createRepositoryRuntimeProvider.test.ts"
+      },
+      {
+        "fromSymbol": "runRepositoryCommandAsync",
+        "toSymbol": "runCli",
+        "callExpression": "runCli",
+        "sourcePath": "src/cli/provider/createRepositoryRuntimeProvider.test.ts"
+      },
+      {
+        "fromSymbol": "runRepositoryCommandAsync",
+        "toSymbol": "createPackageRegistry",
+        "callExpression": "createPackageRegistry",
+        "sourcePath": "src/cli/provider/createRepositoryRuntimeProvider.test.ts"
+      },
+      {
+        "fromSymbol": "runRepositoryCommandAsync",
+        "toSymbol": "createProviderRegistry",
+        "callExpression": "createProviderRegistry",
+        "sourcePath": "src/cli/provider/createRepositoryRuntimeProvider.test.ts"
+      },
+      {
+        "fromSymbol": "runRepositoryCommandAsync",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/cli/provider/createRepositoryRuntimeProvider.test.ts"
+      },
+      {
+        "fromSymbol": "githubResponse",
+        "toSymbol": "repository",
+        "callExpression": "repository",
+        "sourcePath": "src/cli/provider/createRepositoryRuntimeProvider.test.ts"
+      },
+      {
+        "fromSymbol": "createDiscoveredPackage",
+        "toSymbol": "fileURLToPath",
+        "callExpression": "fileURLToPath",
         "sourcePath": "src/cli/provider/createRepositoryRuntimeProvider.test.ts"
       },
       {
@@ -5795,6 +6064,18 @@
         "sourcePath": "src/connection/services/connectRepositoryAsync.ts"
       },
       {
+        "fromSymbol": "runBranchesCommandAsync",
+        "toSymbol": "discoverGitHubRepositoryBranchesAsync",
+        "callExpression": "discoverGitHubRepositoryBranchesAsync",
+        "sourcePath": "src/cli/commands/branches/runBranchesCommandAsync.ts"
+      },
+      {
+        "fromSymbol": "runBranchesCommandAsync",
+        "toSymbol": "resolveHostGitHubAuthentication",
+        "callExpression": "resolveHostGitHubAuthentication",
+        "sourcePath": "src/cli/commands/branches/runBranchesCommandAsync.ts"
+      },
+      {
         "fromSymbol": "runConnectCommandAsync",
         "toSymbol": "parseConnectCommandOptions",
         "callExpression": "parseConnectCommandOptions",
@@ -5829,6 +6110,18 @@
         "toSymbol": "stderr",
         "callExpression": "stderr",
         "sourcePath": "src/cli/commands/connect/runConnectCommandAsync.ts"
+      },
+      {
+        "fromSymbol": "runDiscoverCommandAsync",
+        "toSymbol": "discoverGitHubRepositoriesAsync",
+        "callExpression": "discoverGitHubRepositoriesAsync",
+        "sourcePath": "src/cli/commands/discover/runDiscoverCommandAsync.ts"
+      },
+      {
+        "fromSymbol": "runDiscoverCommandAsync",
+        "toSymbol": "resolveHostGitHubAuthentication",
+        "callExpression": "resolveHostGitHubAuthentication",
+        "sourcePath": "src/cli/commands/discover/runDiscoverCommandAsync.ts"
       },
       {
         "fromSymbol": "src/cli/commands/materialize/parseMaterializeCommandOptions.test.ts",
@@ -8037,6 +8330,11 @@
         "sourcePath": "src/providers/github/definitions/GitHubRepositoryBranchDiscoveryOptions.ts"
       },
       {
+        "fromSymbol": "GitHubRepositoryBranchDiscoveryResult",
+        "toType": "GitHubRepositoryBranchDiscoveryOption",
+        "sourcePath": "src/providers/github/definitions/GitHubRepositoryBranchDiscoveryResult.ts"
+      },
+      {
         "fromSymbol": "GitHubRepositoryConnectionOptions",
         "toType": "GitHubRepositoryVisibility",
         "sourcePath": "src/providers/github/definitions/GitHubRepositoryConnectionOptions.ts"
@@ -8069,6 +8367,11 @@
       {
         "fromSymbol": "GitHubRepositoryDiscoveryResult",
         "toType": "GitHubOwnerType",
+        "sourcePath": "src/providers/github/definitions/GitHubRepositoryDiscoveryResult.ts"
+      },
+      {
+        "fromSymbol": "GitHubRepositoryDiscoveryResult",
+        "toType": "GitHubRepositoryDiscoveryOption",
         "sourcePath": "src/providers/github/definitions/GitHubRepositoryDiscoveryResult.ts"
       },
       {

@@ -1,5 +1,11 @@
 # @ankhorage/repository
 
+## 0.12.0
+
+### Minor Changes
+
+- d3b2c2a: Expose canonical Repository discovery and branch capability bindings for server-executed reactive consumers.
+
 ## 0.11.2
 
 ### Patch Changes
