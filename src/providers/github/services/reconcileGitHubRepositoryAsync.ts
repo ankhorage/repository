@@ -24,8 +24,8 @@ export async function reconcileGitHubRepositoryAsync(
     gateway.inspectRepositoryAsync(target),
   ]);
   assertLocalRepositoryRoot(local.root, projectPath);
-  assertNoConflictingOrigin(local.fetchOriginUrl, target.url, 'fetch');
-  assertNoConflictingOrigin(local.pushOriginUrl, target.url, 'push');
+  assertNoConflictingOrigin(local.fetchOriginUrls, target.url, 'fetch');
+  assertNoConflictingOrigin(local.pushOriginUrls, target.url, 'push');
   assertRemoteIdentity(remote, target);
   if (options.visibility !== undefined)
     assertRemoteVisibility(remote.visibility, options.visibility);
@@ -36,13 +36,13 @@ export async function reconcileGitHubRepositoryAsync(
     local.exists,
   );
   const created = await createRemoteRepositoryAsync(gateway, target, remote.exists);
-  if (local.fetchOriginUrl === undefined) await gateway.setOriginAsync(projectPath, target.url);
+  if (local.fetchOriginUrls.length === 0) await gateway.setOriginAsync(projectPath, target.url);
   const desiredMetadata = selectDesiredMetadata(options, remote);
   if (Object.keys(desiredMetadata).length > 0) {
     await gateway.reconcileRepositoryMetadataAsync(target, desiredMetadata);
   }
   return {
-    status: created ? 'created' : local.fetchOriginUrl === undefined ? 'adopted' : 'reconciled',
+    status: created ? 'created' : local.fetchOriginUrls.length === 0 ? 'adopted' : 'reconciled',
     repository: {
       owner: target.owner,
       name: target.name,
@@ -74,11 +74,11 @@ function assertLocalRepositoryRoot(root: string | undefined, projectPath: string
 
 /*** Reject fetch or push origins that name a different GitHub repository. */
 function assertNoConflictingOrigin(
-  originUrl: string | undefined,
+  originUrls: readonly string[],
   expectedUrl: string,
   kind: string,
 ): void {
-  if (originUrl === undefined || normalizeGitHubUrl(originUrl) === expectedUrl) return;
+  if (originUrls.every((originUrl) => normalizeGitHubUrl(originUrl) === expectedUrl)) return;
   throw new Error(`Local ${kind} origin does not match the requested GitHub repository.`);
 }
 

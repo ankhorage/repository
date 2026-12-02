@@ -4,6 +4,7 @@ import { expect, test } from 'bun:test';
 import type { ProjectSnapshot } from '../../../connection/definitions/ProjectSnapshot.js';
 import type { GitHubRepositoryTarget } from '../ports/GitHubRepositoryGateway.js';
 import { createGhCliRepositoryGateway } from './createGhCliRepositoryGateway.js';
+import { inspectLocalGitRepositoryAsync } from './reconcileGitHubRepositoryAsync.js';
 
 const repository: RepositoryManifest = {
   provider: 'github',
@@ -165,6 +166,64 @@ test('rejects an unexpected bootstrap blob in the published snapshot', async () 
     'Published tree does not match the complete project snapshot.',
   );
 });
+
+test('inspects every configured fetch and push origin URL', async () => {
+  const calls: string[][] = [];
+  const result = await inspectLocalGitRepositoryAsync('/workspace/demo', (_path, args) => {
+    calls.push([...args]);
+    if (args[0] === 'rev-parse')
+      return Promise.resolve({ stdout: '/workspace/demo\n', stderr: '' });
+    if (args.includes('--push')) {
+      return Promise.resolve({
+        stdout: 'git@github.com:ankhorage/demo.git\ngit@github.com:ankhorage/demo-mirror.git\n',
+        stderr: '',
+      });
+    }
+    return Promise.resolve({
+      stdout:
+        'https://github.com/ankhorage/demo.git\nhttps://github.com/ankhorage/demo-mirror.git\n',
+      stderr: '',
+    });
+  });
+
+  expect(result).toEqual({
+    exists: true,
+    root: '/workspace/demo',
+    fetchOriginUrls: [
+      'https://github.com/ankhorage/demo.git',
+      'https://github.com/ankhorage/demo-mirror.git',
+    ],
+    pushOriginUrls: [
+      'git@github.com:ankhorage/demo.git',
+      'git@github.com:ankhorage/demo-mirror.git',
+    ],
+  });
+  expect(calls).toEqual([
+    ['rev-parse', '--show-toplevel'],
+    ['remote', 'get-url', '--all', 'origin'],
+    ['remote', 'get-url', '--push', '--all', 'origin'],
+  ]);
+});
+
+test('propagates unexpected local Git inspection failures', async () => {
+  await expectFailureAsync(
+    inspectLocalGitRepositoryAsync('/workspace/demo', () =>
+      Promise.reject(new Error('git command failed (128): permission denied')),
+    ),
+    'git command failed (128): permission denied',
+  );
+});
+
+/*** Assert that a local Git inspection failure is preserved exactly. */
+async function expectFailureAsync(operation: Promise<unknown>, message: string): Promise<void> {
+  try {
+    await operation;
+  } catch (error) {
+    expect(error).toHaveProperty('message', message);
+    return;
+  }
+  throw new Error(`Expected failure: ${message}`);
+}
 
 function createVerificationGateway(tree: readonly Record<string, unknown>[]) {
   return createGhCliRepositoryGateway({

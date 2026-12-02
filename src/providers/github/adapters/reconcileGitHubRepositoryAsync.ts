@@ -5,31 +5,38 @@ import type { GitHubRepositoryTarget } from '../ports/GitHubRepositoryGateway.js
 import type { GhResult, GhRunner } from './createGhCliRepositoryGateway.js';
 import { sanitizeGhError } from './ghCliJson.js';
 
+type GitRunner = (projectPath: string, args: readonly string[]) => Promise<GhResult>;
+
 /*** Inspect local Git initialization and the optional origin without provider mutation. */
-export async function inspectLocalGitRepositoryAsync(projectPath: string): Promise<{
+export async function inspectLocalGitRepositoryAsync(
+  projectPath: string,
+  gitRunner: GitRunner = runGitAsync,
+): Promise<{
   readonly exists: boolean;
   readonly root?: string;
-  readonly fetchOriginUrl?: string;
-  readonly pushOriginUrl?: string;
+  readonly fetchOriginUrls: readonly string[];
+  readonly pushOriginUrls: readonly string[];
 }> {
-  const root = await readGitRootAsync(projectPath);
-  if (root === undefined) return { exists: false };
-  const fetchOriginUrl = await readOptionalGitValueAsync(projectPath, [
+  const root = await readGitRootAsync(projectPath, gitRunner);
+  if (root === undefined) return { exists: false, fetchOriginUrls: [], pushOriginUrls: [] };
+  const fetchOriginUrls = await readOptionalGitValuesAsync(projectPath, gitRunner, [
     'remote',
     'get-url',
+    '--all',
     'origin',
   ]);
-  const pushOriginUrl = await readOptionalGitValueAsync(projectPath, [
+  const pushOriginUrls = await readOptionalGitValuesAsync(projectPath, gitRunner, [
     'remote',
     'get-url',
     '--push',
+    '--all',
     'origin',
   ]);
   return {
     exists: true,
     root,
-    ...(fetchOriginUrl === undefined ? {} : { fetchOriginUrl }),
-    ...(pushOriginUrl === undefined ? {} : { pushOriginUrl }),
+    fetchOriginUrls,
+    pushOriginUrls,
   };
 }
 
@@ -87,9 +94,12 @@ function runGitAsync(projectPath: string, args: readonly string[]): Promise<GhRe
 }
 
 /*** Resolve the exact Git root and reject inspection failures that are not an absent repository. */
-async function readGitRootAsync(projectPath: string): Promise<string | undefined> {
+async function readGitRootAsync(
+  projectPath: string,
+  gitRunner: GitRunner,
+): Promise<string | undefined> {
   try {
-    const result = await runGitAsync(projectPath, ['rev-parse', '--show-toplevel']);
+    const result = await gitRunner(projectPath, ['rev-parse', '--show-toplevel']);
     return resolve(result.stdout.trim());
   } catch (error) {
     if (error instanceof Error && error.message.includes('not a git repository')) return undefined;
@@ -98,15 +108,19 @@ async function readGitRootAsync(projectPath: string): Promise<string | undefined
 }
 
 /*** Read an optional origin endpoint while preserving unexpected Git inspection failures. */
-async function readOptionalGitValueAsync(
+async function readOptionalGitValuesAsync(
   projectPath: string,
+  gitRunner: GitRunner,
   args: readonly string[],
-): Promise<string | undefined> {
+): Promise<readonly string[]> {
   try {
-    return (await runGitAsync(projectPath, args)).stdout.trim();
+    return (await gitRunner(projectPath, args)).stdout
+      .split('\n')
+      .map((value) => value.trim())
+      .filter((value) => value.length > 0);
   } catch (error) {
     if (!(error instanceof Error) || !error.message.includes('No such remote')) throw error;
-    return undefined;
+    return [];
   }
 }
 
