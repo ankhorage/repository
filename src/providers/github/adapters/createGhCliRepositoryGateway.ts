@@ -1,7 +1,5 @@
 import { spawn } from 'node:child_process';
 
-import type { RepositoryManifest } from '@ankhorage/contracts/repository';
-
 import type { ProjectSnapshot } from '../../../connection/definitions/ProjectSnapshot.js';
 import { getProjectSnapshotPaths } from '../../../connection/utils/getProjectSnapshotPaths.js';
 import type {
@@ -9,6 +7,7 @@ import type {
   GitHubPublishedSnapshot,
   GitHubRemoteRepository,
   GitHubRepositoryGateway,
+  GitHubRepositoryReconciliationGateway,
   GitHubRepositoryTarget,
 } from '../ports/GitHubRepositoryGateway.js';
 import {
@@ -21,13 +20,24 @@ import {
   sanitizeGhError,
   tryGhJsonAsync,
 } from './ghCliJson.js';
+import { readGitHubRemoteIdentity, readGitHubRemoteMetadata } from './readGitHubRemoteMetadata.js';
+import {
+  readGitHubRepositoryManifestAsync,
+  readGitHubRepositoryTextAsync,
+} from './readGitHubRepositoryContentsAsync.js';
+import {
+  initializeLocalGitRepositoryAsync,
+  inspectLocalGitRepositoryAsync,
+  reconcileGitHubRepositoryMetadataAsync,
+  setLocalGitOriginAsync,
+} from './reconcileGitHubRepositoryAsync.js';
 
-interface GhResult {
+export interface GhResult {
   readonly stdout: string;
   readonly stderr: string;
 }
 
-interface GhRunner extends GhJsonRunner {
+export interface GhRunner extends GhJsonRunner {
   runAsync(args: readonly string[], input?: string): Promise<GhResult>;
 }
 
@@ -37,7 +47,19 @@ const bootstrapMarker = 'ankhorage bootstrap marker';
 /** Create the GitHub gateway backed exclusively by the local `gh` executable. */
 export function createGhCliRepositoryGateway(
   runner: GhRunner = createGhRunner(),
-): GitHubRepositoryGateway {
+): GitHubRepositoryReconciliationGateway {
+  return {
+    ...createSnapshotGateway(runner),
+    inspectLocalRepositoryAsync: inspectLocalGitRepositoryAsync,
+    initializeLocalRepositoryAsync: initializeLocalGitRepositoryAsync,
+    setOriginAsync: setLocalGitOriginAsync,
+    reconcileRepositoryMetadataAsync: (target, desired) =>
+      reconcileGitHubRepositoryMetadataAsync(runner, target, desired),
+  };
+}
+
+/*** Compose the preserved snapshot connection gateway independently from non-destructive setup. */
+function createSnapshotGateway(runner: GhRunner): GitHubRepositoryGateway {
   return {
     assertAvailableAsync: () => runner.runAsync(['--version']).then(() => undefined),
     assertAuthenticatedAsync: () => runner.runAsync(['auth', 'status']).then(() => undefined),
@@ -151,6 +173,7 @@ async function inspectRepositoryAsync(
     throw error;
   }
   if (!isRecord(repository)) throw new Error('GitHub returned invalid repository metadata.');
+  const identity = readGitHubRemoteIdentity(repository);
   const mainRef = await tryGhJsonAsync(runner, ['api', `${prefix}/git/ref/heads/main`]);
   const bootstrapRef = await tryGhJsonAsync(runner, [
     'api',
@@ -159,16 +182,14 @@ async function inspectRepositoryAsync(
   const mainCommitSha = getGhNestedSha(mainRef);
   const bootstrapCommitSha = getGhNestedSha(bootstrapRef);
   const mainManifest = mainCommitSha
-    ? await readRemoteRepositoryManifestAsync(runner, prefix, mainCommitSha)
+    ? await readGitHubRepositoryManifestAsync(runner, prefix, mainCommitSha)
     : undefined;
   const bootstrapMarkerValue = bootstrapCommitSha
-    ? await readRemoteTextFileAsync(runner, prefix, '.ankhorage-bootstrap', bootstrapBranch)
+    ? await readGitHubRepositoryTextAsync(runner, prefix, '.ankhorage-bootstrap', bootstrapBranch)
     : undefined;
   return {
     exists: true,
-    owner: target.owner,
-    name: target.name,
-    url: typeof repository.html_url === 'string' ? repository.html_url : target.url,
+    ...identity,
     visibility: repository.private === true ? 'private' : 'public',
     defaultBranch:
       typeof repository.default_branch === 'string' ? repository.default_branch : undefined,
@@ -176,6 +197,7 @@ async function inspectRepositoryAsync(
     mainManifest,
     bootstrapCommitSha,
     bootstrapMarker: bootstrapMarkerValue,
+    ...readGitHubRemoteMetadata(repository),
   };
 }
 
@@ -262,7 +284,7 @@ async function verifyPublishedSnapshotAsync(
   const ref = await runGhJsonAsync(runner, ['api', `${prefix}/git/ref/heads/main`]);
   if (getGhNestedSha(ref) !== commitSha)
     throw new Error('Published main ref does not match the app commit.');
-  const repository = await readRemoteRepositoryManifestAsync(runner, prefix, commitSha);
+  const repository = await readGitHubRepositoryManifestAsync(runner, prefix, commitSha);
   if (JSON.stringify(repository) !== JSON.stringify(snapshot.repository)) {
     throw new Error('Published repository manifest does not match the prospective manifest.');
   }
@@ -285,36 +307,4 @@ async function verifyPublishedSnapshotAsync(
   ) {
     throw new Error('Published tree does not match the complete project snapshot.');
   }
-}
-
-/** Read the remote repository manifest from a commit. */
-async function readRemoteRepositoryManifestAsync(
-  runner: GhRunner,
-  prefix: string,
-  ref: string,
-): Promise<RepositoryManifest | undefined> {
-  const value = await tryGhJsonAsync(runner, [
-    'api',
-    `${prefix}/contents/.ankhorage/repository.json?ref=${ref}`,
-  ]);
-  if (!isRecord(value) || typeof value.content !== 'string') return undefined;
-  try {
-    return JSON.parse(
-      Buffer.from(value.content.replaceAll('\n', ''), 'base64').toString('utf8'),
-    ) as RepositoryManifest;
-  } catch {
-    return undefined;
-  }
-}
-
-/** Read a text marker from an exact branch. */
-async function readRemoteTextFileAsync(
-  runner: GhRunner,
-  prefix: string,
-  path: string,
-  ref: string,
-): Promise<string | undefined> {
-  const value = await tryGhJsonAsync(runner, ['api', `${prefix}/contents/${path}?ref=${ref}`]);
-  if (!isRecord(value) || typeof value.content !== 'string') return undefined;
-  return Buffer.from(value.content.replaceAll('\n', ''), 'base64').toString('utf8');
 }

@@ -25,6 +25,11 @@ export type {
   GitHubRepositoryMaterializationDiagnostic,
   GitHubRepositoryMaterializationResult,
 } from '../providers/github/definitions/GitHubRepositoryMaterializationResult.js';
+export type {
+  GitHubRepositoryReconciliationOptions,
+  GitHubRepositorySettings,
+} from '../providers/github/definitions/GitHubRepositoryReconciliationOptions.js';
+export type { GitHubRepositoryReconciliationResult } from '../providers/github/definitions/GitHubRepositoryReconciliationResult.js';
 export type { GitHubRepositoryRevisionResolutionOptions } from '../providers/github/definitions/GitHubRepositoryRevisionResolutionOptions.js';
 export type { GitHubRepositoryRevisionResolutionResult } from '../providers/github/definitions/GitHubRepositoryRevisionResolutionResult.js';
 export type { GitHubRepositoryVisibility } from '../providers/github/definitions/GitHubRepositoryVisibility.js';
@@ -33,4 +38,5 @@ export { discoverGitHubAuthenticatedUserRepositoriesAsync } from '../providers/g
 export { discoverGitHubRepositoriesAsync } from '../providers/github/services/discoverGitHubRepositoriesAsync.js';
 export { discoverGitHubRepositoryBranchesAsync } from '../providers/github/services/discoverGitHubRepositoryBranchesAsync.js';
 export { materializeGitHubRepositoryAsync } from '../providers/github/services/materializeGitHubRepositoryAsync.js';
+export { reconcileGitHubRepositoryAsync } from '../providers/github/services/reconcileGitHubRepositoryAsync.js';
 export { resolveGitHubRepositoryRevisionAsync } from '../providers/github/services/resolveGitHubRepositoryRevisionAsync.js';
