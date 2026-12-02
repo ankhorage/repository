@@ -282,6 +282,43 @@ Source: `src/providers/github/definitions/GitHubRepositoryMaterializationResult.
 | revision | property | `string` | yes |  |
 | rootPath | property | `string` | yes |  |
 
+## GitHubRepositoryReconciliationOptions
+
+Kind: `type`
+Module: `src/providers/github/definitions/GitHubRepositoryReconciliationOptions.ts`
+Source: `src/providers/github/definitions/GitHubRepositoryReconciliationOptions.ts:11:1`
+
+Describe a local Git project and the explicitly requested GitHub repository state.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| description | property | `string \| undefined` | no |  |
+| homepage | property | `string \| undefined` | no |  |
+| name | property | `string` | yes |  |
+| owner | property | `string` | yes |  |
+| projectPath | property | `string \| undefined` | no |  |
+| settings | property | `GitHubRepositorySettings \| undefined` | no |  |
+| topics | property | `readonly string[] \| undefined` | no |  |
+| visibility | property | `GitHubRepositoryVisibility \| undefined` | no |  |
+
+## GitHubRepositoryReconciliationResult
+
+Kind: `type`
+Module: `src/providers/github/definitions/GitHubRepositoryReconciliationResult.ts`
+Source: `src/providers/github/definitions/GitHubRepositoryReconciliationResult.ts:2:1`
+
+Report the safe local and remote reconciliation outcome without exposing credentials.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| initializedLocalGit | property | `boolean` | yes |  |
+| repository | property | `{ readonly owner: string; readonly name: string; readonly url: string; readonly defaultBranch: string; }` | yes |  |
+| status | property | `"adopted" \| "created" \| "reconciled"` | yes |  |
+
 ## GitHubRepositoryRevisionResolutionOptions
 
 Kind: `type`
@@ -308,6 +345,22 @@ Source: `src/providers/github/definitions/GitHubRepositoryRevisionResolutionResu
 | --- | --- | --- | --- | --- |
 | repository | property | `{ readonly id: string; readonly owner: string; readonly name: string; readonly url: string; readonly defaultBranch: string; }` | yes |  |
 | revision | property | `{ readonly commitSha: string; readonly ref: string; }` | yes |  |
+
+## GitHubRepositorySettings
+
+Kind: `type`
+Module: `src/providers/github/definitions/GitHubRepositoryReconciliationOptions.ts`
+Source: `src/providers/github/definitions/GitHubRepositoryReconciliationOptions.ts:4:1`
+
+Explicit GitHub repository properties that Repository may reconcile without changing identity.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| hasIssues | property | `boolean \| undefined` | no |  |
+| hasProjects | property | `boolean \| undefined` | no |  |
+| hasWiki | property | `boolean \| undefined` | no |  |
 
 ## GitHubRepositoryUserAuthentication
 
@@ -341,6 +394,21 @@ Materialize one GitHub repository URL into an isolated local filesystem snapshot
 - `(options: GitHubRepositoryMaterializationOptions) => Promise<GitHubRepositoryMaterializationResult>`
   - options: `GitHubRepositoryMaterializationOptions`
   - returns: `Promise<GitHubRepositoryMaterializationResult>`
+
+## reconcileGitHubRepositoryAsync
+
+Kind: `function`
+Module: `src/providers/github/services/reconcileGitHubRepositoryAsync.ts`
+Source: `src/providers/github/services/reconcileGitHubRepositoryAsync.ts:13:1`
+
+Create or adopt a GitHub repository and reconcile only explicitly requested local and remote state.
+
+### Signatures
+
+- `(options: GitHubRepositoryReconciliationOptions, dependencies?: { readonly gateway?: GitHubRepositoryReconciliationGateway; }) => Promise<GitHubRepositoryReconciliationResult>`
+  - dependencies: `{ readonly gateway?: GitHubRepositoryReconciliationGateway; }` (optional)
+  - options: `GitHubRepositoryReconciliationOptions`
+  - returns: `Promise<GitHubRepositoryReconciliationResult>`
 
 ## REPOSITORY_PACKAGE_METADATA
 

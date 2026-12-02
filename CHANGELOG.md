@@ -1,5 +1,11 @@
 # @ankhorage/repository
 
+## 0.13.0
+
+### Minor Changes
+
+- e9b966c: Add public GitHub repository reconciliation for safe local Git setup, remote adoption or creation, and explicit metadata/settings updates without snapshot publication.
+
 ## 0.12.3
 
 ### Patch Changes

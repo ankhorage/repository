@@ -938,6 +938,132 @@
     "structuredRows": []
   },
   {
+    "name": "GitHubRepositoryReconciliationOptions",
+    "title": null,
+    "description": "Describe a local Git project and the explicitly requested GitHub repository state.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/providers/github/definitions/GitHubRepositoryReconciliationOptions.ts",
+    "sourceLocation": {
+      "filePath": "src/providers/github/definitions/GitHubRepositoryReconciliationOptions.ts",
+      "line": 11,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/github/index.ts"
+    ],
+    "relatedSymbols": [
+      "GitHubRepositorySettings",
+      "GitHubRepositoryVisibility"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "description",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "homepage",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "owner",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "projectPath",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "settings",
+        "kind": "property",
+        "type": "GitHubRepositorySettings | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "topics",
+        "kind": "property",
+        "type": "readonly string[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "visibility",
+        "kind": "property",
+        "type": "GitHubRepositoryVisibility | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "GitHubRepositoryReconciliationResult",
+    "title": null,
+    "description": "Report the safe local and remote reconciliation outcome without exposing credentials.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/providers/github/definitions/GitHubRepositoryReconciliationResult.ts",
+    "sourceLocation": {
+      "filePath": "src/providers/github/definitions/GitHubRepositoryReconciliationResult.ts",
+      "line": 2,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/github/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "initializedLocalGit",
+        "kind": "property",
+        "type": "boolean",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "repository",
+        "kind": "property",
+        "type": "{ readonly owner: string; readonly name: string; readonly url: string; readonly defaultBranch: string; }",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "status",
+        "kind": "property",
+        "type": "\"adopted\" | \"created\" | \"reconciled\"",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "GitHubRepositoryRevisionResolutionOptions",
     "title": null,
     "description": null,
@@ -1015,6 +1141,50 @@
         "kind": "property",
         "type": "{ readonly commitSha: string; readonly ref: string; }",
         "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "GitHubRepositorySettings",
+    "title": null,
+    "description": "Explicit GitHub repository properties that Repository may reconcile without changing identity.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/providers/github/definitions/GitHubRepositoryReconciliationOptions.ts",
+    "sourceLocation": {
+      "filePath": "src/providers/github/definitions/GitHubRepositoryReconciliationOptions.ts",
+      "line": 4,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/github/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "hasIssues",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "hasProjects",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "hasWiki",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
         "description": null
       }
     ],
@@ -1112,6 +1282,51 @@
           }
         ],
         "returnType": "Promise<GitHubRepositoryMaterializationResult>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "reconcileGitHubRepositoryAsync",
+    "title": null,
+    "description": "Create or adopt a GitHub repository and reconcile only explicitly requested local and remote state.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts",
+      "line": 13,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/github/index.ts"
+    ],
+    "relatedSymbols": [
+      "GitHubRepositoryReconciliationOptions",
+      "GitHubRepositoryReconciliationResult"
+    ],
+    "signatures": [
+      {
+        "label": "(options: GitHubRepositoryReconciliationOptions, dependencies?: { readonly gateway?: GitHubRepositoryReconciliationGateway; }) => Promise<GitHubRepositoryReconciliationResult>",
+        "parameters": [
+          {
+            "name": "dependencies",
+            "type": "{ readonly gateway?: GitHubRepositoryReconciliationGateway; }",
+            "required": false,
+            "description": null
+          },
+          {
+            "name": "options",
+            "type": "GitHubRepositoryReconciliationOptions",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<GitHubRepositoryReconciliationResult>",
         "returnDescription": null
       }
     ],

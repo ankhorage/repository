@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.12.3",
+      "value": "v0.13.0",
       "color": "cb3837"
     },
     {
@@ -446,11 +446,15 @@
         "GitHubRepositoryMaterializationDiagnostic",
         "GitHubRepositoryMaterializationOptions",
         "GitHubRepositoryMaterializationResult",
+        "GitHubRepositoryReconciliationOptions",
+        "GitHubRepositoryReconciliationResult",
         "GitHubRepositoryRevisionResolutionOptions",
         "GitHubRepositoryRevisionResolutionResult",
+        "GitHubRepositorySettings",
         "GitHubRepositoryUserAuthentication",
         "GitHubRepositoryVisibility",
         "materializeGitHubRepositoryAsync",
+        "reconcileGitHubRepositoryAsync",
         "resolveGitHubRepositoryRevisionAsync"
       ]
     },
@@ -510,6 +514,7 @@
       "dependencies": [
         "src/connection/definitions/ProjectSnapshot.ts",
         "src/providers/github/adapters/createGhCliRepositoryGateway.ts",
+        "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts",
         "src/providers/github/ports/GitHubRepositoryGateway.ts"
       ],
       "exports": []
@@ -521,10 +526,15 @@
         "src/connection/definitions/ProjectSnapshot.ts",
         "src/connection/utils/getProjectSnapshotPaths.ts",
         "src/providers/github/adapters/ghCliJson.ts",
+        "src/providers/github/adapters/readGitHubRemoteMetadata.ts",
+        "src/providers/github/adapters/readGitHubRepositoryContentsAsync.ts",
+        "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts",
         "src/providers/github/ports/GitHubRepositoryGateway.ts"
       ],
       "exports": [
-        "createGhCliRepositoryGateway"
+        "createGhCliRepositoryGateway",
+        "GhResult",
+        "GhRunner"
       ]
     },
     {
@@ -639,6 +649,44 @@
       ]
     },
     {
+      "path": "src/providers/github/adapters/readGitHubRemoteMetadata.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/providers/github/adapters/ghCliJson.ts"
+      ],
+      "exports": [
+        "readGitHubRemoteIdentity",
+        "readGitHubRemoteMetadata"
+      ]
+    },
+    {
+      "path": "src/providers/github/adapters/readGitHubRepositoryContentsAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/providers/github/adapters/createGhCliRepositoryGateway.ts",
+        "src/providers/github/adapters/ghCliJson.ts"
+      ],
+      "exports": [
+        "readGitHubRepositoryManifestAsync",
+        "readGitHubRepositoryTextAsync"
+      ]
+    },
+    {
+      "path": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/providers/github/adapters/createGhCliRepositoryGateway.ts",
+        "src/providers/github/adapters/ghCliJson.ts",
+        "src/providers/github/ports/GitHubRepositoryGateway.ts"
+      ],
+      "exports": [
+        "initializeLocalGitRepositoryAsync",
+        "inspectLocalGitRepositoryAsync",
+        "reconcileGitHubRepositoryMetadataAsync",
+        "setLocalGitOriginAsync"
+      ]
+    },
+    {
       "path": "src/providers/github/definitions/GitHubAuthenticatedUserRepositoryInventoryOptions.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -741,6 +789,25 @@
       ]
     },
     {
+      "path": "src/providers/github/definitions/GitHubRepositoryReconciliationOptions.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/providers/github/definitions/GitHubRepositoryVisibility.ts"
+      ],
+      "exports": [
+        "GitHubRepositoryReconciliationOptions",
+        "GitHubRepositorySettings"
+      ]
+    },
+    {
+      "path": "src/providers/github/definitions/GitHubRepositoryReconciliationResult.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "GitHubRepositoryReconciliationResult"
+      ]
+    },
+    {
       "path": "src/providers/github/definitions/GitHubRepositoryRevisionResolutionOptions.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -792,6 +859,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/connection/definitions/ProjectSnapshot.ts",
+        "src/providers/github/definitions/GitHubRepositoryReconciliationOptions.ts",
         "src/providers/github/definitions/GitHubRepositoryVisibility.ts"
       ],
       "exports": [
@@ -799,6 +867,7 @@
         "GitHubPublishedSnapshot",
         "GitHubRemoteRepository",
         "GitHubRepositoryGateway",
+        "GitHubRepositoryReconciliationGateway",
         "GitHubRepositoryTarget"
       ]
     },
@@ -1041,6 +1110,28 @@
       "exports": [
         "GitHubSnapshotPublication",
         "publishGitHubProjectSnapshotAsync"
+      ]
+    },
+    {
+      "path": "src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/providers/github/ports/GitHubRepositoryGateway.ts",
+        "src/providers/github/services/reconcileGitHubRepositoryAsync.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/providers/github/adapters/createGhCliRepositoryGateway.ts",
+        "src/providers/github/definitions/GitHubRepositoryReconciliationOptions.ts",
+        "src/providers/github/definitions/GitHubRepositoryReconciliationResult.ts",
+        "src/providers/github/ports/GitHubRepositoryGateway.ts"
+      ],
+      "exports": [
+        "reconcileGitHubRepositoryAsync"
       ]
     },
     {
@@ -2033,6 +2124,132 @@
       "structuredRows": []
     },
     {
+      "name": "GitHubRepositoryReconciliationOptions",
+      "title": null,
+      "description": "Describe a local Git project and the explicitly requested GitHub repository state.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/providers/github/definitions/GitHubRepositoryReconciliationOptions.ts",
+      "sourceLocation": {
+        "filePath": "src/providers/github/definitions/GitHubRepositoryReconciliationOptions.ts",
+        "line": 11,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/github/index.ts"
+      ],
+      "relatedSymbols": [
+        "GitHubRepositorySettings",
+        "GitHubRepositoryVisibility"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "description",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "homepage",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "name",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "owner",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "projectPath",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "settings",
+          "kind": "property",
+          "type": "GitHubRepositorySettings | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "topics",
+          "kind": "property",
+          "type": "readonly string[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "visibility",
+          "kind": "property",
+          "type": "GitHubRepositoryVisibility | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "GitHubRepositoryReconciliationResult",
+      "title": null,
+      "description": "Report the safe local and remote reconciliation outcome without exposing credentials.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/providers/github/definitions/GitHubRepositoryReconciliationResult.ts",
+      "sourceLocation": {
+        "filePath": "src/providers/github/definitions/GitHubRepositoryReconciliationResult.ts",
+        "line": 2,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/github/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "initializedLocalGit",
+          "kind": "property",
+          "type": "boolean",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "repository",
+          "kind": "property",
+          "type": "{ readonly owner: string; readonly name: string; readonly url: string; readonly defaultBranch: string; }",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "status",
+          "kind": "property",
+          "type": "\"adopted\" | \"created\" | \"reconciled\"",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "GitHubRepositoryRevisionResolutionOptions",
       "title": null,
       "description": null,
@@ -2110,6 +2327,50 @@
           "kind": "property",
           "type": "{ readonly commitSha: string; readonly ref: string; }",
           "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "GitHubRepositorySettings",
+      "title": null,
+      "description": "Explicit GitHub repository properties that Repository may reconcile without changing identity.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/providers/github/definitions/GitHubRepositoryReconciliationOptions.ts",
+      "sourceLocation": {
+        "filePath": "src/providers/github/definitions/GitHubRepositoryReconciliationOptions.ts",
+        "line": 4,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/github/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "hasIssues",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "hasProjects",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "hasWiki",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
           "description": null
         }
       ],
@@ -2207,6 +2468,51 @@
             }
           ],
           "returnType": "Promise<GitHubRepositoryMaterializationResult>",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "reconcileGitHubRepositoryAsync",
+      "title": null,
+      "description": "Create or adopt a GitHub repository and reconcile only explicitly requested local and remote state.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts",
+      "sourceLocation": {
+        "filePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts",
+        "line": 13,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/github/index.ts"
+      ],
+      "relatedSymbols": [
+        "GitHubRepositoryReconciliationOptions",
+        "GitHubRepositoryReconciliationResult"
+      ],
+      "signatures": [
+        {
+          "label": "(options: GitHubRepositoryReconciliationOptions, dependencies?: { readonly gateway?: GitHubRepositoryReconciliationGateway; }) => Promise<GitHubRepositoryReconciliationResult>",
+          "parameters": [
+            {
+              "name": "dependencies",
+              "type": "{ readonly gateway?: GitHubRepositoryReconciliationGateway; }",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "options",
+              "type": "GitHubRepositoryReconciliationOptions",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "Promise<GitHubRepositoryReconciliationResult>",
           "returnDescription": null
         }
       ],
@@ -2888,13 +3194,24 @@
       }
     },
     {
+      "name": "expectFailureAsync",
+      "description": "Assert that a local Git inspection failure is preserved exactly.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/adapters/createGhCliRepositoryGateway.test.ts",
+        "line": 218,
+        "column": 1
+      }
+    },
+    {
       "name": "createVerificationGateway",
       "description": null,
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGhCliRepositoryGateway.test.ts",
-        "line": 169,
+        "line": 228,
         "column": 1
       }
     },
@@ -2905,7 +3222,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts",
-        "line": 38,
+        "line": 48,
+        "column": 1
+      }
+    },
+    {
+      "name": "createSnapshotGateway",
+      "description": "Compose the preserved snapshot connection gateway independently from non-destructive setup.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts",
+        "line": 62,
         "column": 1
       }
     },
@@ -2916,7 +3244,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts",
-        "line": 87,
+        "line": 109,
         "column": 1
       }
     },
@@ -2927,7 +3255,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts",
-        "line": 126,
+        "line": 148,
         "column": 1
       }
     },
@@ -2938,7 +3266,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts",
-        "line": 134,
+        "line": 156,
         "column": 1
       }
     },
@@ -2949,7 +3277,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts",
-        "line": 183,
+        "line": 205,
         "column": 1
       }
     },
@@ -2960,7 +3288,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts",
-        "line": 203,
+        "line": 225,
         "column": 1
       }
     },
@@ -2971,29 +3299,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts",
-        "line": 255,
-        "column": 1
-      }
-    },
-    {
-      "name": "readRemoteRepositoryManifestAsync",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts",
-        "line": 291,
-        "column": 1
-      }
-    },
-    {
-      "name": "readRemoteTextFileAsync",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts",
-        "line": 311,
+        "line": 277,
         "column": 1
       }
     },
@@ -3779,6 +4085,138 @@
       }
     },
     {
+      "name": "readGitHubRemoteMetadata",
+      "description": "Read the repository properties that reconciliation may compare without touching other settings.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/adapters/readGitHubRemoteMetadata.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "readGitHubRemoteIdentity",
+      "description": "Read GitHub's canonical repository identity from an API document.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/adapters/readGitHubRemoteMetadata.ts",
+        "line": 32,
+        "column": 1
+      }
+    },
+    {
+      "name": "readGitHubRepositoryManifestAsync",
+      "description": "Read the optional Repository manifest from one exact GitHub revision.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/adapters/readGitHubRepositoryContentsAsync.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "readGitHubRepositoryTextAsync",
+      "description": "Read an optional text file from one exact GitHub revision.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/adapters/readGitHubRepositoryContentsAsync.ts",
+        "line": 27,
+        "column": 1
+      }
+    },
+    {
+      "name": "inspectLocalGitRepositoryAsync",
+      "description": "Inspect local Git initialization and the optional origin without provider mutation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "initializeLocalGitRepositoryAsync",
+      "description": "Initialize local Git only when reconciliation has already cleared every identity conflict.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts",
+        "line": 44,
+        "column": 1
+      }
+    },
+    {
+      "name": "setLocalGitOriginAsync",
+      "description": "Add the sole canonical GitHub origin without rewriting a pre-existing remote.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts",
+        "line": 49,
+        "column": 1
+      }
+    },
+    {
+      "name": "reconcileGitHubRepositoryMetadataAsync",
+      "description": "Reconcile only requested repository metadata and preserve every other GitHub setting.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts",
+        "line": 54,
+        "column": 1
+      }
+    },
+    {
+      "name": "runGitAsync",
+      "description": "Run one local Git command without shell interpolation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts",
+        "line": 92,
+        "column": 1
+      }
+    },
+    {
+      "name": "readGitRootAsync",
+      "description": "Resolve the exact Git root and reject inspection failures that are not an absent repository.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts",
+        "line": 97,
+        "column": 1
+      }
+    },
+    {
+      "name": "readOptionalGitValuesAsync",
+      "description": "Read an optional origin endpoint while preserving unexpected Git inspection failures.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts",
+        "line": 111,
+        "column": 1
+      }
+    },
+    {
+      "name": "runProcessAsync",
+      "description": "Execute a local process with no shell and no interactive input.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts",
+        "line": 128,
+        "column": 1
+      }
+    },
+    {
       "name": "createExistingConnectionDependencies",
       "description": null,
       "see": [],
@@ -4364,6 +4802,182 @@
       }
     },
     {
+      "name": "expectFailureAsync",
+      "description": "Assert one rejected operation without leaving the test runner to infer promise support.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts",
+        "line": 245,
+        "column": 1
+      }
+    },
+    {
+      "name": "createGateway",
+      "description": "Create a deterministic provider gateway fixture that records only mutation boundaries.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts",
+        "line": 256,
+        "column": 1
+      }
+    },
+    {
+      "name": "reconcileGitHubRepositoryAsync",
+      "description": "Create or adopt a GitHub repository and reconcile only explicitly requested local and remote state.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts",
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "name": "createTarget",
+      "description": "Validate a GitHub target before any local or remote mutation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts",
+        "line": 57,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertLocalRepositoryRoot",
+      "description": "Reject an existing origin that names a different GitHub repository.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts",
+        "line": 70,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertNoConflictingOrigin",
+      "description": "Reject fetch or push origins that name a different GitHub repository.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts",
+        "line": 76,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertRemoteIdentity",
+      "description": "Reject renamed or transferred GitHub repositories returned for a different identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts",
+        "line": 86,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertRemoteVisibility",
+      "description": "Preserve an existing remote visibility rather than changing it during adoption.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts",
+        "line": 99,
+        "column": 1
+      }
+    },
+    {
+      "name": "initializeLocalRepositoryAsync",
+      "description": "Initialize only an absent local repository.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts",
+        "line": 108,
+        "column": 1
+      }
+    },
+    {
+      "name": "createRemoteRepositoryAsync",
+      "description": "Create only a missing GitHub repository; existing remote history is never touched.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts",
+        "line": 119,
+        "column": 1
+      }
+    },
+    {
+      "name": "selectDesiredMetadata",
+      "description": "Forward only caller-supplied metadata so unrelated GitHub settings remain untouched.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts",
+        "line": 130,
+        "column": 1
+      }
+    },
+    {
+      "name": "changedSettings",
+      "description": "Preserve already-current settings so reconciliation has no remote mutation on a repeat run.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts",
+        "line": 151,
+        "column": 1
+      }
+    },
+    {
+      "name": "sameTopics",
+      "description": "Compare topic collections by canonical set membership instead of provider response order.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts",
+        "line": 171,
+        "column": 1
+      }
+    },
+    {
+      "name": "normalizeGitHubUrl",
+      "description": "Normalize supported GitHub HTTPS and SSH origin forms before comparing identities.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts",
+        "line": 176,
+        "column": 1
+      }
+    },
+    {
+      "name": "isGitHubOwner",
+      "description": "Accept GitHub's documented owner token shape.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts",
+        "line": 183,
+        "column": 1
+      }
+    },
+    {
+      "name": "isGitHubName",
+      "description": "Accept GitHub's documented repository token shape.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts",
+        "line": 188,
+        "column": 1
+      }
+    },
+    {
       "name": "resolveGitHubRepositoryRevisionAsync",
       "description": null,
       "see": [],
@@ -4492,6 +5106,14 @@
     },
     {
       "kind": "export",
+      "name": "reconcileGitHubRepositoryAsync",
+      "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts",
+      "symbolName": "reconcileGitHubRepositoryAsync",
+      "description": "Create or adopt a GitHub repository and reconcile only explicitly requested local and remote state.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "resolveGitHubRepositoryRevisionAsync",
       "sourcePath": "src/providers/github/services/resolveGitHubRepositoryRevisionAsync.ts",
       "symbolName": "resolveGitHubRepositoryRevisionAsync",
@@ -4608,6 +5230,16 @@
       },
       {
         "fromPath": "src/github/index.ts",
+        "toPath": "src/providers/github/definitions/GitHubRepositoryReconciliationOptions.ts",
+        "sourcePath": "src/github/index.ts"
+      },
+      {
+        "fromPath": "src/github/index.ts",
+        "toPath": "src/providers/github/definitions/GitHubRepositoryReconciliationResult.ts",
+        "sourcePath": "src/github/index.ts"
+      },
+      {
+        "fromPath": "src/github/index.ts",
         "toPath": "src/providers/github/definitions/GitHubRepositoryRevisionResolutionOptions.ts",
         "sourcePath": "src/github/index.ts"
       },
@@ -4644,6 +5276,11 @@
       {
         "fromPath": "src/github/index.ts",
         "toPath": "src/providers/github/services/materializeGitHubRepositoryAsync.ts",
+        "sourcePath": "src/github/index.ts"
+      },
+      {
+        "fromPath": "src/github/index.ts",
+        "toPath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts",
         "sourcePath": "src/github/index.ts"
       },
       {
@@ -4862,6 +5499,11 @@
         "sourcePath": "src/providers/github/adapters/createGhCliRepositoryGateway.test.ts"
       },
       {
+        "fromPath": "src/providers/github/adapters/createGhCliRepositoryGateway.test.ts",
+        "toPath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts",
+        "sourcePath": "src/providers/github/adapters/createGhCliRepositoryGateway.test.ts"
+      },
+      {
         "fromPath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts",
         "toPath": "src/connection/definitions/ProjectSnapshot.ts",
         "sourcePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts"
@@ -4879,6 +5521,21 @@
       {
         "fromPath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts",
         "toPath": "src/providers/github/adapters/ghCliJson.ts",
+        "sourcePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts"
+      },
+      {
+        "fromPath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts",
+        "toPath": "src/providers/github/adapters/readGitHubRemoteMetadata.ts",
+        "sourcePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts"
+      },
+      {
+        "fromPath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts",
+        "toPath": "src/providers/github/adapters/readGitHubRepositoryContentsAsync.ts",
+        "sourcePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts"
+      },
+      {
+        "fromPath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts",
+        "toPath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts",
         "sourcePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts"
       },
       {
@@ -4962,6 +5619,36 @@
         "sourcePath": "src/providers/github/adapters/createGitHubHttpRepositoryReadGateway.ts"
       },
       {
+        "fromPath": "src/providers/github/adapters/readGitHubRemoteMetadata.ts",
+        "toPath": "src/providers/github/adapters/ghCliJson.ts",
+        "sourcePath": "src/providers/github/adapters/readGitHubRemoteMetadata.ts"
+      },
+      {
+        "fromPath": "src/providers/github/adapters/readGitHubRepositoryContentsAsync.ts",
+        "toPath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts",
+        "sourcePath": "src/providers/github/adapters/readGitHubRepositoryContentsAsync.ts"
+      },
+      {
+        "fromPath": "src/providers/github/adapters/readGitHubRepositoryContentsAsync.ts",
+        "toPath": "src/providers/github/adapters/ghCliJson.ts",
+        "sourcePath": "src/providers/github/adapters/readGitHubRepositoryContentsAsync.ts"
+      },
+      {
+        "fromPath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts",
+        "toPath": "src/providers/github/ports/GitHubRepositoryGateway.ts",
+        "sourcePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromPath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts",
+        "toPath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts",
+        "sourcePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromPath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts",
+        "toPath": "src/providers/github/adapters/ghCliJson.ts",
+        "sourcePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
         "fromPath": "src/providers/github/definitions/GitHubAuthenticatedUserRepositoryInventoryOptions.ts",
         "toPath": "src/providers/github/definitions/GitHubRepositoryDiscoveryOptions.ts",
         "sourcePath": "src/providers/github/definitions/GitHubAuthenticatedUserRepositoryInventoryOptions.ts"
@@ -4992,6 +5679,11 @@
         "sourcePath": "src/providers/github/definitions/GitHubRepositoryMaterializationOptions.ts"
       },
       {
+        "fromPath": "src/providers/github/definitions/GitHubRepositoryReconciliationOptions.ts",
+        "toPath": "src/providers/github/definitions/GitHubRepositoryVisibility.ts",
+        "sourcePath": "src/providers/github/definitions/GitHubRepositoryReconciliationOptions.ts"
+      },
+      {
         "fromPath": "src/providers/github/definitions/GitHubRepositoryRevisionResolutionOptions.ts",
         "toPath": "src/providers/github/definitions/GitHubRepositoryDiscoveryOptions.ts",
         "sourcePath": "src/providers/github/definitions/GitHubRepositoryRevisionResolutionOptions.ts"
@@ -5009,6 +5701,11 @@
       {
         "fromPath": "src/providers/github/ports/GitHubRepositoryGateway.ts",
         "toPath": "src/connection/definitions/ProjectSnapshot.ts",
+        "sourcePath": "src/providers/github/ports/GitHubRepositoryGateway.ts"
+      },
+      {
+        "fromPath": "src/providers/github/ports/GitHubRepositoryGateway.ts",
+        "toPath": "src/providers/github/definitions/GitHubRepositoryReconciliationOptions.ts",
         "sourcePath": "src/providers/github/ports/GitHubRepositoryGateway.ts"
       },
       {
@@ -5350,6 +6047,36 @@
         "fromPath": "src/providers/github/services/publishGitHubProjectSnapshotAsync.ts",
         "toPath": "src/providers/github/ports/GitHubRepositoryGateway.ts",
         "sourcePath": "src/providers/github/services/publishGitHubProjectSnapshotAsync.ts"
+      },
+      {
+        "fromPath": "src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts",
+        "toPath": "src/providers/github/ports/GitHubRepositoryGateway.ts",
+        "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts"
+      },
+      {
+        "fromPath": "src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts",
+        "toPath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts",
+        "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts"
+      },
+      {
+        "fromPath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts",
+        "toPath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts",
+        "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromPath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts",
+        "toPath": "src/providers/github/definitions/GitHubRepositoryReconciliationOptions.ts",
+        "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromPath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts",
+        "toPath": "src/providers/github/definitions/GitHubRepositoryReconciliationResult.ts",
+        "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromPath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts",
+        "toPath": "src/providers/github/ports/GitHubRepositoryGateway.ts",
+        "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts"
       },
       {
         "fromPath": "src/providers/github/services/resolveGitHubRepositoryRevisionAsync.ts",
@@ -6202,6 +6929,24 @@
         "sourcePath": "src/providers/github/adapters/createGhCliRepositoryGateway.test.ts"
       },
       {
+        "fromSymbol": "src/providers/github/adapters/createGhCliRepositoryGateway.test.ts",
+        "toSymbol": "inspectLocalGitRepositoryAsync",
+        "callExpression": "inspectLocalGitRepositoryAsync",
+        "sourcePath": "src/providers/github/adapters/createGhCliRepositoryGateway.test.ts"
+      },
+      {
+        "fromSymbol": "src/providers/github/adapters/createGhCliRepositoryGateway.test.ts",
+        "toSymbol": "expectFailureAsync",
+        "callExpression": "expectFailureAsync",
+        "sourcePath": "src/providers/github/adapters/createGhCliRepositoryGateway.test.ts"
+      },
+      {
+        "fromSymbol": "expectFailureAsync",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/providers/github/adapters/createGhCliRepositoryGateway.test.ts"
+      },
+      {
         "fromSymbol": "createVerificationGateway",
         "toSymbol": "createGhCliRepositoryGateway",
         "callExpression": "createGhCliRepositoryGateway",
@@ -6211,6 +6956,18 @@
         "fromSymbol": "createGhCliRepositoryGateway",
         "toSymbol": "createGhRunner",
         "callExpression": "createGhRunner",
+        "sourcePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts"
+      },
+      {
+        "fromSymbol": "createGhCliRepositoryGateway",
+        "toSymbol": "createSnapshotGateway",
+        "callExpression": "createSnapshotGateway",
+        "sourcePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts"
+      },
+      {
+        "fromSymbol": "reconcileRepositoryMetadataAsync",
+        "toSymbol": "reconcileGitHubRepositoryMetadataAsync",
+        "callExpression": "reconcileGitHubRepositoryMetadataAsync",
         "sourcePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts"
       },
       {
@@ -6341,6 +7098,12 @@
       },
       {
         "fromSymbol": "inspectRepositoryAsync",
+        "toSymbol": "readGitHubRemoteIdentity",
+        "callExpression": "readGitHubRemoteIdentity",
+        "sourcePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts"
+      },
+      {
+        "fromSymbol": "inspectRepositoryAsync",
         "toSymbol": "tryGhJsonAsync",
         "callExpression": "tryGhJsonAsync",
         "sourcePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts"
@@ -6353,14 +7116,20 @@
       },
       {
         "fromSymbol": "inspectRepositoryAsync",
-        "toSymbol": "readRemoteRepositoryManifestAsync",
-        "callExpression": "readRemoteRepositoryManifestAsync",
+        "toSymbol": "readGitHubRepositoryManifestAsync",
+        "callExpression": "readGitHubRepositoryManifestAsync",
         "sourcePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts"
       },
       {
         "fromSymbol": "inspectRepositoryAsync",
-        "toSymbol": "readRemoteTextFileAsync",
-        "callExpression": "readRemoteTextFileAsync",
+        "toSymbol": "readGitHubRepositoryTextAsync",
+        "callExpression": "readGitHubRepositoryTextAsync",
+        "sourcePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts"
+      },
+      {
+        "fromSymbol": "inspectRepositoryAsync",
+        "toSymbol": "readGitHubRemoteMetadata",
+        "callExpression": "readGitHubRemoteMetadata",
         "sourcePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts"
       },
       {
@@ -6425,8 +7194,8 @@
       },
       {
         "fromSymbol": "verifyPublishedSnapshotAsync",
-        "toSymbol": "readRemoteRepositoryManifestAsync",
-        "callExpression": "readRemoteRepositoryManifestAsync",
+        "toSymbol": "readGitHubRepositoryManifestAsync",
+        "callExpression": "readGitHubRepositoryManifestAsync",
         "sourcePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts"
       },
       {
@@ -6439,30 +7208,6 @@
         "fromSymbol": "verifyPublishedSnapshotAsync",
         "toSymbol": "getProjectSnapshotPaths",
         "callExpression": "getProjectSnapshotPaths",
-        "sourcePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts"
-      },
-      {
-        "fromSymbol": "readRemoteRepositoryManifestAsync",
-        "toSymbol": "tryGhJsonAsync",
-        "callExpression": "tryGhJsonAsync",
-        "sourcePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts"
-      },
-      {
-        "fromSymbol": "readRemoteRepositoryManifestAsync",
-        "toSymbol": "isRecord",
-        "callExpression": "isRecord",
-        "sourcePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts"
-      },
-      {
-        "fromSymbol": "readRemoteTextFileAsync",
-        "toSymbol": "tryGhJsonAsync",
-        "callExpression": "tryGhJsonAsync",
-        "sourcePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts"
-      },
-      {
-        "fromSymbol": "readRemoteTextFileAsync",
-        "toSymbol": "isRecord",
-        "callExpression": "isRecord",
         "sourcePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts"
       },
       {
@@ -7372,6 +8117,114 @@
         "sourcePath": "src/providers/github/adapters/rateLimitResponseAsync.ts"
       },
       {
+        "fromSymbol": "readGitHubRemoteIdentity",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/providers/github/adapters/readGitHubRemoteMetadata.ts"
+      },
+      {
+        "fromSymbol": "readGitHubRepositoryManifestAsync",
+        "toSymbol": "tryGhJsonAsync",
+        "callExpression": "tryGhJsonAsync",
+        "sourcePath": "src/providers/github/adapters/readGitHubRepositoryContentsAsync.ts"
+      },
+      {
+        "fromSymbol": "readGitHubRepositoryManifestAsync",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/providers/github/adapters/readGitHubRepositoryContentsAsync.ts"
+      },
+      {
+        "fromSymbol": "readGitHubRepositoryTextAsync",
+        "toSymbol": "tryGhJsonAsync",
+        "callExpression": "tryGhJsonAsync",
+        "sourcePath": "src/providers/github/adapters/readGitHubRepositoryContentsAsync.ts"
+      },
+      {
+        "fromSymbol": "readGitHubRepositoryTextAsync",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/providers/github/adapters/readGitHubRepositoryContentsAsync.ts"
+      },
+      {
+        "fromSymbol": "inspectLocalGitRepositoryAsync",
+        "toSymbol": "readGitRootAsync",
+        "callExpression": "readGitRootAsync",
+        "sourcePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "inspectLocalGitRepositoryAsync",
+        "toSymbol": "readOptionalGitValuesAsync",
+        "callExpression": "readOptionalGitValuesAsync",
+        "sourcePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "initializeLocalGitRepositoryAsync",
+        "toSymbol": "runGitAsync",
+        "callExpression": "runGitAsync",
+        "sourcePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "setLocalGitOriginAsync",
+        "toSymbol": "runGitAsync",
+        "callExpression": "runGitAsync",
+        "sourcePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "reconcileGitHubRepositoryMetadataAsync",
+        "toSymbol": "runAsync",
+        "callExpression": "runner.runAsync",
+        "sourcePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "runGitAsync",
+        "toSymbol": "runProcessAsync",
+        "callExpression": "runProcessAsync",
+        "sourcePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "readGitRootAsync",
+        "toSymbol": "gitRunner",
+        "callExpression": "gitRunner",
+        "sourcePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "readGitRootAsync",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "readOptionalGitValuesAsync",
+        "toSymbol": "gitRunner",
+        "callExpression": "gitRunner",
+        "sourcePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts",
+        "toSymbol": "spawn",
+        "callExpression": "spawn",
+        "sourcePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts",
+        "toSymbol": "reject",
+        "callExpression": "reject",
+        "sourcePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts",
+        "toSymbol": "sanitizeGhError",
+        "callExpression": "sanitizeGhError",
+        "sourcePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
         "fromSymbol": "src/providers/github/services/connectGitHubRepositoryAsync.test.ts",
         "toSymbol": "test",
         "callExpression": "test",
@@ -8188,6 +9041,180 @@
         "sourcePath": "src/providers/github/services/publishGitHubProjectSnapshotAsync.ts"
       },
       {
+        "fromSymbol": "src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts",
+        "toSymbol": "reconcileGitHubRepositoryAsync",
+        "callExpression": "reconcileGitHubRepositoryAsync",
+        "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts",
+        "toSymbol": "createGateway",
+        "callExpression": "createGateway",
+        "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts",
+        "toSymbol": "expectFailureAsync",
+        "callExpression": "expectFailureAsync",
+        "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts"
+      },
+      {
+        "fromSymbol": "expectFailureAsync",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts"
+      },
+      {
+        "fromSymbol": "reconcileGitHubRepositoryAsync",
+        "toSymbol": "createGhCliRepositoryGateway",
+        "callExpression": "createGhCliRepositoryGateway",
+        "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "reconcileGitHubRepositoryAsync",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "reconcileGitHubRepositoryAsync",
+        "toSymbol": "createTarget",
+        "callExpression": "createTarget",
+        "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "reconcileGitHubRepositoryAsync",
+        "toSymbol": "assertAvailableAsync",
+        "callExpression": "gateway.assertAvailableAsync",
+        "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "reconcileGitHubRepositoryAsync",
+        "toSymbol": "assertAuthenticatedAsync",
+        "callExpression": "gateway.assertAuthenticatedAsync",
+        "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "reconcileGitHubRepositoryAsync",
+        "toSymbol": "inspectLocalRepositoryAsync",
+        "callExpression": "gateway.inspectLocalRepositoryAsync",
+        "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "reconcileGitHubRepositoryAsync",
+        "toSymbol": "inspectRepositoryAsync",
+        "callExpression": "gateway.inspectRepositoryAsync",
+        "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "reconcileGitHubRepositoryAsync",
+        "toSymbol": "assertLocalRepositoryRoot",
+        "callExpression": "assertLocalRepositoryRoot",
+        "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "reconcileGitHubRepositoryAsync",
+        "toSymbol": "assertNoConflictingOrigin",
+        "callExpression": "assertNoConflictingOrigin",
+        "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "reconcileGitHubRepositoryAsync",
+        "toSymbol": "assertRemoteIdentity",
+        "callExpression": "assertRemoteIdentity",
+        "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "reconcileGitHubRepositoryAsync",
+        "toSymbol": "assertRemoteVisibility",
+        "callExpression": "assertRemoteVisibility",
+        "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "reconcileGitHubRepositoryAsync",
+        "toSymbol": "initializeLocalRepositoryAsync",
+        "callExpression": "initializeLocalRepositoryAsync",
+        "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "reconcileGitHubRepositoryAsync",
+        "toSymbol": "createRemoteRepositoryAsync",
+        "callExpression": "createRemoteRepositoryAsync",
+        "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "reconcileGitHubRepositoryAsync",
+        "toSymbol": "setOriginAsync",
+        "callExpression": "gateway.setOriginAsync",
+        "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "reconcileGitHubRepositoryAsync",
+        "toSymbol": "selectDesiredMetadata",
+        "callExpression": "selectDesiredMetadata",
+        "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "reconcileGitHubRepositoryAsync",
+        "toSymbol": "reconcileRepositoryMetadataAsync",
+        "callExpression": "gateway.reconcileRepositoryMetadataAsync",
+        "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "createTarget",
+        "toSymbol": "isGitHubOwner",
+        "callExpression": "isGitHubOwner",
+        "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "createTarget",
+        "toSymbol": "isGitHubName",
+        "callExpression": "isGitHubName",
+        "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts",
+        "toSymbol": "normalizeGitHubUrl",
+        "callExpression": "normalizeGitHubUrl",
+        "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "initializeLocalRepositoryAsync",
+        "toSymbol": "initializeLocalRepositoryAsync",
+        "callExpression": "gateway.initializeLocalRepositoryAsync",
+        "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "createRemoteRepositoryAsync",
+        "toSymbol": "createRepositoryAsync",
+        "callExpression": "gateway.createRepositoryAsync",
+        "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "selectDesiredMetadata",
+        "toSymbol": "changedSettings",
+        "callExpression": "changedSettings",
+        "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "selectDesiredMetadata",
+        "toSymbol": "sameTopics",
+        "callExpression": "sameTopics",
+        "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
         "fromSymbol": "resolveGitHubRepositoryRevisionAsync",
         "toSymbol": "resolveGitHubRepositoryRevisionWithGatewayAsync",
         "callExpression": "resolveGitHubRepositoryRevisionWithGatewayAsync",
@@ -8395,6 +9422,16 @@
         "sourcePath": "src/providers/github/definitions/GitHubRepositoryMaterializationResult.ts"
       },
       {
+        "fromSymbol": "GitHubRepositoryReconciliationOptions",
+        "toType": "GitHubRepositorySettings",
+        "sourcePath": "src/providers/github/definitions/GitHubRepositoryReconciliationOptions.ts"
+      },
+      {
+        "fromSymbol": "GitHubRepositoryReconciliationOptions",
+        "toType": "GitHubRepositoryVisibility",
+        "sourcePath": "src/providers/github/definitions/GitHubRepositoryReconciliationOptions.ts"
+      },
+      {
         "fromSymbol": "GitHubRepositoryRevisionResolutionOptions",
         "toType": "AbortSignal",
         "sourcePath": "src/providers/github/definitions/GitHubRepositoryRevisionResolutionOptions.ts"
@@ -8458,6 +9495,21 @@
         "fromSymbol": "materializeGitHubRepositoryAsync",
         "toType": "GitHubRepositoryMaterializationResult",
         "sourcePath": "src/providers/github/services/materializeGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "reconcileGitHubRepositoryAsync",
+        "toType": "GitHubRepositoryReconciliationGateway",
+        "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "reconcileGitHubRepositoryAsync",
+        "toType": "GitHubRepositoryReconciliationOptions",
+        "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "reconcileGitHubRepositoryAsync",
+        "toType": "GitHubRepositoryReconciliationResult",
+        "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts"
       },
       {
         "fromSymbol": "resolveGitHubRepositoryRevisionAsync",
