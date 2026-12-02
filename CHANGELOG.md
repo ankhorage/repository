@@ -1,5 +1,11 @@
 # @ankhorage/repository
 
+## 0.12.2
+
+### Patch Changes
+
+- 4ab01ca: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.12.1
 
 ### Patch Changes
