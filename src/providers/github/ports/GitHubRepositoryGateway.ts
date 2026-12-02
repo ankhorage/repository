@@ -1,6 +1,7 @@
 import type { RepositoryManifest } from '@ankhorage/contracts/repository';
 
 import type { ProjectSnapshot } from '../../../connection/definitions/ProjectSnapshot.js';
+import type { GitHubRepositorySettings } from '../definitions/GitHubRepositoryReconciliationOptions.js';
 import type { GitHubRepositoryVisibility } from '../definitions/GitHubRepositoryVisibility.js';
 
 export interface GitHubRepositoryTarget {
@@ -22,6 +23,15 @@ export interface GitHubRemoteRepository {
   readonly mainManifest?: RepositoryManifest;
   readonly bootstrapCommitSha?: string;
   readonly bootstrapMarker?: string;
+  readonly description?: string;
+  readonly homepage?: string;
+  readonly topics?: readonly string[];
+  readonly settings?: GitHubRepositorySettings;
+}
+
+interface LocalGitRepository {
+  readonly exists: boolean;
+  readonly originUrl?: string;
 }
 
 export interface GitHubBootstrap {
@@ -52,4 +62,20 @@ export interface GitHubRepositoryGateway {
   ): Promise<void>;
   setDefaultBranchAsync(target: GitHubRepositoryTarget): Promise<void>;
   deleteBootstrapAsync(target: GitHubRepositoryTarget, bootstrap: GitHubBootstrap): Promise<void>;
+}
+
+/*** Extend the snapshot gateway with the non-destructive operations used by repository setup. */
+export interface GitHubRepositoryReconciliationGateway extends GitHubRepositoryGateway {
+  inspectLocalRepositoryAsync(projectPath: string): Promise<LocalGitRepository>;
+  initializeLocalRepositoryAsync(projectPath: string): Promise<void>;
+  setOriginAsync(projectPath: string, url: string): Promise<void>;
+  reconcileRepositoryMetadataAsync(
+    target: GitHubRepositoryTarget,
+    desired: {
+      readonly description?: string;
+      readonly homepage?: string;
+      readonly topics?: readonly string[];
+      readonly settings?: GitHubRepositorySettings;
+    },
+  ): Promise<void>;
 }
