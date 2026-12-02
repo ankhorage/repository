@@ -23,8 +23,12 @@ export async function reconcileGitHubRepositoryAsync(
     gateway.inspectLocalRepositoryAsync(projectPath),
     gateway.inspectRepositoryAsync(target),
   ]);
-  assertNoConflictingOrigin(local.originUrl, target.url);
-  assertRemoteVisibility(remote.visibility, target.visibility);
+  assertLocalRepositoryRoot(local.root, projectPath);
+  assertNoConflictingOrigin(local.fetchOriginUrl, target.url, 'fetch');
+  assertNoConflictingOrigin(local.pushOriginUrl, target.url, 'push');
+  assertRemoteIdentity(remote, target);
+  if (options.visibility !== undefined)
+    assertRemoteVisibility(remote.visibility, options.visibility);
 
   const initializedLocalGit = await initializeLocalRepositoryAsync(
     gateway,
@@ -32,18 +36,18 @@ export async function reconcileGitHubRepositoryAsync(
     local.exists,
   );
   const created = await createRemoteRepositoryAsync(gateway, target, remote.exists);
-  if (local.originUrl === undefined) await gateway.setOriginAsync(projectPath, target.url);
+  if (local.fetchOriginUrl === undefined) await gateway.setOriginAsync(projectPath, target.url);
   const desiredMetadata = selectDesiredMetadata(options, remote);
   if (Object.keys(desiredMetadata).length > 0) {
     await gateway.reconcileRepositoryMetadataAsync(target, desiredMetadata);
   }
   return {
-    status: created ? 'created' : local.originUrl === undefined ? 'adopted' : 'reconciled',
+    status: created ? 'created' : local.fetchOriginUrl === undefined ? 'adopted' : 'reconciled',
     repository: {
       owner: target.owner,
       name: target.name,
       url: target.url,
-      defaultBranch: target.defaultBranch,
+      defaultBranch: remote.defaultBranch ?? target.defaultBranch,
     },
     initializedLocalGit,
   };
@@ -63,9 +67,32 @@ function createTarget(options: GitHubRepositoryReconciliationOptions): GitHubRep
 }
 
 /*** Reject an existing origin that names a different GitHub repository. */
-function assertNoConflictingOrigin(originUrl: string | undefined, expectedUrl: string): void {
+function assertLocalRepositoryRoot(root: string | undefined, projectPath: string): void {
+  if (root === undefined || root === projectPath) return;
+  throw new Error('Target directory is inside another Git repository.');
+}
+
+/*** Reject fetch or push origins that name a different GitHub repository. */
+function assertNoConflictingOrigin(
+  originUrl: string | undefined,
+  expectedUrl: string,
+  kind: string,
+): void {
   if (originUrl === undefined || normalizeGitHubUrl(originUrl) === expectedUrl) return;
-  throw new Error('Local origin does not match the requested GitHub repository.');
+  throw new Error(`Local ${kind} origin does not match the requested GitHub repository.`);
+}
+
+/*** Reject renamed or transferred GitHub repositories returned for a different identity. */
+function assertRemoteIdentity(
+  remote: GitHubRemoteRepository,
+  target: GitHubRepositoryTarget,
+): void {
+  if (
+    !remote.exists ||
+    (remote.owner === target.owner && remote.name === target.name && remote.url === target.url)
+  )
+    return;
+  throw new Error('GitHub returned a repository with a different identity.');
 }
 
 /*** Preserve an existing remote visibility rather than changing it during adoption. */

@@ -31,7 +31,9 @@ export interface GitHubRemoteRepository {
 
 interface LocalGitRepository {
   readonly exists: boolean;
-  readonly originUrl?: string;
+  readonly root?: string;
+  readonly fetchOriginUrl?: string;
+  readonly pushOriginUrl?: string;
 }
 
 export interface GitHubBootstrap {

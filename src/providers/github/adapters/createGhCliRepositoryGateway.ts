@@ -20,7 +20,7 @@ import {
   sanitizeGhError,
   tryGhJsonAsync,
 } from './ghCliJson.js';
-import { readGitHubRemoteMetadata } from './readGitHubRemoteMetadata.js';
+import { readGitHubRemoteIdentity, readGitHubRemoteMetadata } from './readGitHubRemoteMetadata.js';
 import {
   readGitHubRepositoryManifestAsync,
   readGitHubRepositoryTextAsync,
@@ -173,6 +173,7 @@ async function inspectRepositoryAsync(
     throw error;
   }
   if (!isRecord(repository)) throw new Error('GitHub returned invalid repository metadata.');
+  const identity = readGitHubRemoteIdentity(repository);
   const mainRef = await tryGhJsonAsync(runner, ['api', `${prefix}/git/ref/heads/main`]);
   const bootstrapRef = await tryGhJsonAsync(runner, [
     'api',
@@ -188,9 +189,7 @@ async function inspectRepositoryAsync(
     : undefined;
   return {
     exists: true,
-    owner: target.owner,
-    name: target.name,
-    url: typeof repository.html_url === 'string' ? repository.html_url : target.url,
+    ...identity,
     visibility: repository.private === true ? 'private' : 'public',
     defaultBranch:
       typeof repository.default_branch === 'string' ? repository.default_branch : undefined,

@@ -1,19 +1,36 @@
 import { spawn } from 'node:child_process';
+import { resolve } from 'node:path';
 
 import type { GitHubRepositoryTarget } from '../ports/GitHubRepositoryGateway.js';
 import type { GhResult, GhRunner } from './createGhCliRepositoryGateway.js';
 import { sanitizeGhError } from './ghCliJson.js';
 
 /*** Inspect local Git initialization and the optional origin without provider mutation. */
-export async function inspectLocalGitRepositoryAsync(
-  projectPath: string,
-): Promise<{ readonly exists: boolean; readonly originUrl?: string }> {
-  const initialized = await tryRunGitAsync(projectPath, ['rev-parse', '--is-inside-work-tree']);
-  if (initialized?.stdout.trim() !== 'true') return { exists: false };
-  const origin = await tryRunGitAsync(projectPath, ['remote', 'get-url', 'origin']);
-  return origin === undefined
-    ? { exists: true }
-    : { exists: true, originUrl: origin.stdout.trim() };
+export async function inspectLocalGitRepositoryAsync(projectPath: string): Promise<{
+  readonly exists: boolean;
+  readonly root?: string;
+  readonly fetchOriginUrl?: string;
+  readonly pushOriginUrl?: string;
+}> {
+  const root = await readGitRootAsync(projectPath);
+  if (root === undefined) return { exists: false };
+  const fetchOriginUrl = await readOptionalGitValueAsync(projectPath, [
+    'remote',
+    'get-url',
+    'origin',
+  ]);
+  const pushOriginUrl = await readOptionalGitValueAsync(projectPath, [
+    'remote',
+    'get-url',
+    '--push',
+    'origin',
+  ]);
+  return {
+    exists: true,
+    root,
+    ...(fetchOriginUrl === undefined ? {} : { fetchOriginUrl }),
+    ...(pushOriginUrl === undefined ? {} : { pushOriginUrl }),
+  };
 }
 
 /*** Initialize local Git only when reconciliation has already cleared every identity conflict. */
@@ -69,14 +86,26 @@ function runGitAsync(projectPath: string, args: readonly string[]): Promise<GhRe
   return runProcessAsync('git', ['-C', projectPath, ...args]);
 }
 
-/*** Treat non-Git and missing-origin results as read-only absence during inspection. */
-async function tryRunGitAsync(
+/*** Resolve the exact Git root and reject inspection failures that are not an absent repository. */
+async function readGitRootAsync(projectPath: string): Promise<string | undefined> {
+  try {
+    const result = await runGitAsync(projectPath, ['rev-parse', '--show-toplevel']);
+    return resolve(result.stdout.trim());
+  } catch (error) {
+    if (error instanceof Error && error.message.includes('not a git repository')) return undefined;
+    throw error;
+  }
+}
+
+/*** Read an optional origin endpoint while preserving unexpected Git inspection failures. */
+async function readOptionalGitValueAsync(
   projectPath: string,
   args: readonly string[],
-): Promise<GhResult | undefined> {
+): Promise<string | undefined> {
   try {
-    return await runGitAsync(projectPath, args);
-  } catch {
+    return (await runGitAsync(projectPath, args)).stdout.trim();
+  } catch (error) {
+    if (!(error instanceof Error) || !error.message.includes('No such remote')) throw error;
     return undefined;
   }
 }
