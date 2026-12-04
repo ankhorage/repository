@@ -205,7 +205,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/providers/github/adapters/createGhCliRepositoryGateway.test.ts">
       src/providers/github/adapters/createGhCliRepositoryGateway.test.ts
-      <small>2 functions</small>
+      <small>3 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/providers/github/adapters/createGhCliRepositoryGateway.ts">
@@ -275,7 +275,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts">
       src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts
-      <small>8 functions</small>
+      <small>19 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/providers/github/services/connectGitHubRepositoryAsync.test.ts">
@@ -368,6 +368,16 @@
       <small>1 function</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/providers/github/services/publishInitialGitRepositoryAsync.test.ts">
+      src/providers/github/services/publishInitialGitRepositoryAsync.test.ts
+      <small>2 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/providers/github/services/publishInitialGitRepositoryAsync.ts">
+      src/providers/github/services/publishInitialGitRepositoryAsync.ts
+      <small>9 functions</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts">
       src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts
       <small>2 functions</small>
@@ -407,9 +417,9 @@
     <section class="panel">
       <h2>Package overview</h2>
       <div class="summary">
-        <div><strong>39</strong><span class="muted">public exports</span></div>
+        <div><strong>42</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>97</strong><span class="muted">modules</span></div>
+        <div><strong>101</strong><span class="muted">modules</span></div>
         <div><strong>3</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -418,21 +428,22 @@
       </ul>
     </section>
 
-    <section class="panel" data-search="usage ankh repository --help Connect a repository Connect a project folder to its source repository.&#10;&#10;This example creates a missing GitHub repository, publishes the project snapshot, and reports&#10;whether the repository is ready for use. examples/basic-usage/main.ts">
+    <section class="panel" data-search="usage ankh repository --help Connect a repository Reconcile and natively publish a project folder to its source repository.&#10;&#10;Devtools validates the initial file list before this call. Repository reconciles the selected&#10;GitHub repository, stages only those paths, creates a native commit, and verifies the branch&#10;head without using snapshot publication. examples/basic-usage/main.ts">
     <h2>Usage</h2>
     <article class="item">
       <h3>CLI</h3>
       <pre>ankh repository --help</pre>
     </article>
-    <article class="item" data-search="Connect a repository Connect a project folder to its source repository.&#10;&#10;This example creates a missing GitHub repository, publishes the project snapshot, and reports&#10;whether the repository is ready for use. examples/basic-usage/main.ts">
+    <article class="item" data-search="Connect a repository Reconcile and natively publish a project folder to its source repository.&#10;&#10;Devtools validates the initial file list before this call. Repository reconciles the selected&#10;GitHub repository, stages only those paths, creates a native commit, and verifies the branch&#10;head without using snapshot publication. examples/basic-usage/main.ts">
     <h3>Connect a repository</h3>
     <p class="muted"><code>examples/basic-usage/main.ts</code></p>
-    <p>Connect a project folder to its source repository.
+    <p>Reconcile and natively publish a project folder to its source repository.
 
-This example creates a missing GitHub repository, publishes the project snapshot, and reports
-whether the repository is ready for use.</p>
+Devtools validates the initial file list before this call. Repository reconciles the selected
+GitHub repository, stages only those paths, creates a native commit, and verifies the branch
+head without using snapshot publication.</p>
     
-    <pre>import { connectRepositoryAsync } from &#39;@ankhorage/repository&#39;;</pre>
+    <pre>import { publishInitialGitRepositoryAsync } from &#39;@ankhorage/repository/github&#39;;</pre>
   </article>
   </section>
     <section class="panel">
@@ -612,11 +623,11 @@ whether the repository is ready for use.</p>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/github/index.ts</code></p>
     <p><strong>Exports:</strong> <span class="empty">None</span></p>
-  </article><article class="item" data-search="src/github/index.ts connectGitHubRepositoryAsync discoverGitHubAuthenticatedUserRepositoriesAsync discoverGitHubRepositoriesAsync discoverGitHubRepositoryBranchesAsync GitHubAuthenticatedUserRepositoryInventoryOptions GitHubAuthenticatedUserRepositoryInventoryResult GitHubOwnerType GitHubRepositoryAuthentication GitHubRepositoryBranchDiscoveryOptions GitHubRepositoryBranchDiscoveryResult GitHubRepositoryConnectionFailure GitHubRepositoryConnectionOptions GitHubRepositoryConnectionResult GitHubRepositoryConnectionStatus GitHubRepositoryDiscoveryError GitHubRepositoryDiscoveryErrorCode GitHubRepositoryDiscoveryOptions GitHubRepositoryDiscoveryRepository GitHubRepositoryDiscoveryResult GitHubRepositoryMaterializationDiagnostic GitHubRepositoryMaterializationOptions GitHubRepositoryMaterializationResult GitHubRepositoryReconciliationOptions GitHubRepositoryReconciliationResult GitHubRepositoryRevisionResolutionOptions GitHubRepositoryRevisionResolutionResult GitHubRepositorySettings GitHubRepositoryUserAuthentication GitHubRepositoryVisibility materializeGitHubRepositoryAsync reconcileGitHubRepositoryAsync resolveGitHubRepositoryRevisionAsync">
+  </article><article class="item" data-search="src/github/index.ts connectGitHubRepositoryAsync discoverGitHubAuthenticatedUserRepositoriesAsync discoverGitHubRepositoriesAsync discoverGitHubRepositoryBranchesAsync GitHubAuthenticatedUserRepositoryInventoryOptions GitHubAuthenticatedUserRepositoryInventoryResult GitHubInitialGitPublicationOptions GitHubInitialGitPublicationResult GitHubOwnerType GitHubRepositoryAuthentication GitHubRepositoryBranchDiscoveryOptions GitHubRepositoryBranchDiscoveryResult GitHubRepositoryConnectionFailure GitHubRepositoryConnectionOptions GitHubRepositoryConnectionResult GitHubRepositoryConnectionStatus GitHubRepositoryDiscoveryError GitHubRepositoryDiscoveryErrorCode GitHubRepositoryDiscoveryOptions GitHubRepositoryDiscoveryRepository GitHubRepositoryDiscoveryResult GitHubRepositoryMaterializationDiagnostic GitHubRepositoryMaterializationOptions GitHubRepositoryMaterializationResult GitHubRepositoryReconciliationOptions GitHubRepositoryReconciliationResult GitHubRepositoryRevisionResolutionOptions GitHubRepositoryRevisionResolutionResult GitHubRepositorySettings GitHubRepositoryUserAuthentication GitHubRepositoryVisibility materializeGitHubRepositoryAsync publishInitialGitRepositoryAsync reconcileGitHubRepositoryAsync resolveGitHubRepositoryRevisionAsync">
     <h3>src/github/index.ts</h3>
     <p class="muted">Configured entrypoint</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <code>connectGitHubRepositoryAsync</code>, <code>discoverGitHubAuthenticatedUserRepositoriesAsync</code>, <code>discoverGitHubRepositoriesAsync</code>, <code>discoverGitHubRepositoryBranchesAsync</code>, <code>GitHubAuthenticatedUserRepositoryInventoryOptions</code>, <code>GitHubAuthenticatedUserRepositoryInventoryResult</code>, <code>GitHubOwnerType</code>, <code>GitHubRepositoryAuthentication</code>, <code>GitHubRepositoryBranchDiscoveryOptions</code>, <code>GitHubRepositoryBranchDiscoveryResult</code>, <code>GitHubRepositoryConnectionFailure</code>, <code>GitHubRepositoryConnectionOptions</code>, <code>GitHubRepositoryConnectionResult</code>, <code>GitHubRepositoryConnectionStatus</code>, <code>GitHubRepositoryDiscoveryError</code>, <code>GitHubRepositoryDiscoveryErrorCode</code>, <code>GitHubRepositoryDiscoveryOptions</code>, <code>GitHubRepositoryDiscoveryRepository</code>, <code>GitHubRepositoryDiscoveryResult</code>, <code>GitHubRepositoryMaterializationDiagnostic</code>, <code>GitHubRepositoryMaterializationOptions</code>, <code>GitHubRepositoryMaterializationResult</code>, <code>GitHubRepositoryReconciliationOptions</code>, <code>GitHubRepositoryReconciliationResult</code>, <code>GitHubRepositoryRevisionResolutionOptions</code>, <code>GitHubRepositoryRevisionResolutionResult</code>, <code>GitHubRepositorySettings</code>, <code>GitHubRepositoryUserAuthentication</code>, <code>GitHubRepositoryVisibility</code>, <code>materializeGitHubRepositoryAsync</code>, <code>reconcileGitHubRepositoryAsync</code>, <code>resolveGitHubRepositoryRevisionAsync</code></p>
+    <p><strong>Exports:</strong> <code>connectGitHubRepositoryAsync</code>, <code>discoverGitHubAuthenticatedUserRepositoriesAsync</code>, <code>discoverGitHubRepositoriesAsync</code>, <code>discoverGitHubRepositoryBranchesAsync</code>, <code>GitHubAuthenticatedUserRepositoryInventoryOptions</code>, <code>GitHubAuthenticatedUserRepositoryInventoryResult</code>, <code>GitHubInitialGitPublicationOptions</code>, <code>GitHubInitialGitPublicationResult</code>, <code>GitHubOwnerType</code>, <code>GitHubRepositoryAuthentication</code>, <code>GitHubRepositoryBranchDiscoveryOptions</code>, <code>GitHubRepositoryBranchDiscoveryResult</code>, <code>GitHubRepositoryConnectionFailure</code>, <code>GitHubRepositoryConnectionOptions</code>, <code>GitHubRepositoryConnectionResult</code>, <code>GitHubRepositoryConnectionStatus</code>, <code>GitHubRepositoryDiscoveryError</code>, <code>GitHubRepositoryDiscoveryErrorCode</code>, <code>GitHubRepositoryDiscoveryOptions</code>, <code>GitHubRepositoryDiscoveryRepository</code>, <code>GitHubRepositoryDiscoveryResult</code>, <code>GitHubRepositoryMaterializationDiagnostic</code>, <code>GitHubRepositoryMaterializationOptions</code>, <code>GitHubRepositoryMaterializationResult</code>, <code>GitHubRepositoryReconciliationOptions</code>, <code>GitHubRepositoryReconciliationResult</code>, <code>GitHubRepositoryRevisionResolutionOptions</code>, <code>GitHubRepositoryRevisionResolutionResult</code>, <code>GitHubRepositorySettings</code>, <code>GitHubRepositoryUserAuthentication</code>, <code>GitHubRepositoryVisibility</code>, <code>materializeGitHubRepositoryAsync</code>, <code>publishInitialGitRepositoryAsync</code>, <code>reconcileGitHubRepositoryAsync</code>, <code>resolveGitHubRepositoryRevisionAsync</code></p>
   </article><article class="item" data-search="src/github/publicAuthentication.test.ts src/github/index.ts">
     <h3>src/github/publicAuthentication.test.ts</h3>
     <p class="muted">Referenced module</p>
@@ -717,11 +728,11 @@ whether the repository is ready for use.</p>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/providers/github/adapters/createGhCliRepositoryGateway.ts</code>, <code>src/providers/github/adapters/ghCliJson.ts</code></p>
     <p><strong>Exports:</strong> <code>readGitHubRepositoryManifestAsync</code>, <code>readGitHubRepositoryTextAsync</code></p>
-  </article><article class="item" data-search="src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts src/providers/github/adapters/createGhCliRepositoryGateway.ts src/providers/github/adapters/ghCliJson.ts src/providers/github/ports/GitHubRepositoryGateway.ts initializeLocalGitRepositoryAsync inspectLocalGitRepositoryAsync reconcileGitHubRepositoryMetadataAsync setLocalGitOriginAsync">
+  </article><article class="item" data-search="src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts src/providers/github/adapters/createGhCliRepositoryGateway.ts src/providers/github/adapters/ghCliJson.ts src/providers/github/ports/GitHubRepositoryGateway.ts createInitialGitCommitAsync initializeLocalGitRepositoryAsync inspectInitialGitPublicationAsync inspectLocalGitRepositoryAsync pushInitialGitBranchAsync reconcileGitHubRepositoryMetadataAsync setLocalGitOriginAsync">
     <h3>src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/providers/github/adapters/createGhCliRepositoryGateway.ts</code>, <code>src/providers/github/adapters/ghCliJson.ts</code>, <code>src/providers/github/ports/GitHubRepositoryGateway.ts</code></p>
-    <p><strong>Exports:</strong> <code>initializeLocalGitRepositoryAsync</code>, <code>inspectLocalGitRepositoryAsync</code>, <code>reconcileGitHubRepositoryMetadataAsync</code>, <code>setLocalGitOriginAsync</code></p>
+    <p><strong>Exports:</strong> <code>createInitialGitCommitAsync</code>, <code>initializeLocalGitRepositoryAsync</code>, <code>inspectInitialGitPublicationAsync</code>, <code>inspectLocalGitRepositoryAsync</code>, <code>pushInitialGitBranchAsync</code>, <code>reconcileGitHubRepositoryMetadataAsync</code>, <code>setLocalGitOriginAsync</code></p>
   </article><article class="item" data-search="src/providers/github/definitions/GitHubAuthenticatedUserRepositoryInventoryOptions.ts src/providers/github/definitions/GitHubRepositoryDiscoveryOptions.ts GitHubAuthenticatedUserRepositoryInventoryOptions">
     <h3>src/providers/github/definitions/GitHubAuthenticatedUserRepositoryInventoryOptions.ts</h3>
     <p class="muted">Referenced module</p>
@@ -732,6 +743,16 @@ whether the repository is ready for use.</p>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/providers/github/definitions/GitHubRepositoryDiscoveryResult.ts</code></p>
     <p><strong>Exports:</strong> <code>GitHubAuthenticatedUserRepositoryInventoryResult</code></p>
+  </article><article class="item" data-search="src/providers/github/definitions/GitHubInitialGitPublicationOptions.ts GitHubInitialGitPublicationOptions">
+    <h3>src/providers/github/definitions/GitHubInitialGitPublicationOptions.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>GitHubInitialGitPublicationOptions</code></p>
+  </article><article class="item" data-search="src/providers/github/definitions/GitHubInitialGitPublicationResult.ts GitHubInitialGitPublicationResult">
+    <h3>src/providers/github/definitions/GitHubInitialGitPublicationResult.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>GitHubInitialGitPublicationResult</code></p>
   </article><article class="item" data-search="src/providers/github/definitions/GitHubRepositoryBranchDiscoveryOptions.ts src/providers/github/definitions/GitHubRepositoryDiscoveryOptions.ts GitHubRepositoryBranchDiscoveryOptions">
     <h3>src/providers/github/definitions/GitHubRepositoryBranchDiscoveryOptions.ts</h3>
     <p class="muted">Referenced module</p>
@@ -807,11 +828,11 @@ whether the repository is ready for use.</p>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>GitHubAuthenticatedUserRepositoryInventoryGateway</code>, <code>GitHubDiscoveredRepository</code>, <code>GitHubRepositoryBranchDiscoveryGateway</code>, <code>GitHubRepositoryDiscoveryGateway</code>, <code>GitHubRepositoryOwner</code></p>
-  </article><article class="item" data-search="src/providers/github/ports/GitHubRepositoryGateway.ts src/connection/definitions/ProjectSnapshot.ts src/providers/github/definitions/GitHubRepositoryReconciliationOptions.ts src/providers/github/definitions/GitHubRepositoryVisibility.ts GitHubBootstrap GitHubPublishedSnapshot GitHubRemoteRepository GitHubRepositoryGateway GitHubRepositoryReconciliationGateway GitHubRepositoryTarget">
+  </article><article class="item" data-search="src/providers/github/ports/GitHubRepositoryGateway.ts src/connection/definitions/ProjectSnapshot.ts src/providers/github/definitions/GitHubRepositoryReconciliationOptions.ts src/providers/github/definitions/GitHubRepositoryVisibility.ts GitHubBootstrap GitHubPublishedSnapshot GitHubRemoteRepository GitHubRepositoryGateway GitHubRepositoryReconciliationGateway GitHubRepositoryTarget GitInitialPublicationState">
     <h3>src/providers/github/ports/GitHubRepositoryGateway.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/connection/definitions/ProjectSnapshot.ts</code>, <code>src/providers/github/definitions/GitHubRepositoryReconciliationOptions.ts</code>, <code>src/providers/github/definitions/GitHubRepositoryVisibility.ts</code></p>
-    <p><strong>Exports:</strong> <code>GitHubBootstrap</code>, <code>GitHubPublishedSnapshot</code>, <code>GitHubRemoteRepository</code>, <code>GitHubRepositoryGateway</code>, <code>GitHubRepositoryReconciliationGateway</code>, <code>GitHubRepositoryTarget</code></p>
+    <p><strong>Exports:</strong> <code>GitHubBootstrap</code>, <code>GitHubPublishedSnapshot</code>, <code>GitHubRemoteRepository</code>, <code>GitHubRepositoryGateway</code>, <code>GitHubRepositoryReconciliationGateway</code>, <code>GitHubRepositoryTarget</code>, <code>GitInitialPublicationState</code></p>
   </article><article class="item" data-search="src/providers/github/ports/GitHubRepositoryReadGateway.ts GitHubRepositoryReadGateway GitHubRepositoryReadMetadata GitHubRepositoryReadTarget GitHubRepositoryRevision GitHubRepositoryTree GitHubRepositoryTreeEntry">
     <h3>src/providers/github/ports/GitHubRepositoryReadGateway.ts</h3>
     <p class="muted">Referenced module</p>
@@ -912,6 +933,16 @@ whether the repository is ready for use.</p>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/connection/definitions/ProjectSnapshot.ts</code>, <code>src/providers/github/ports/GitHubRepositoryGateway.ts</code></p>
     <p><strong>Exports:</strong> <code>GitHubSnapshotPublication</code>, <code>publishGitHubProjectSnapshotAsync</code></p>
+  </article><article class="item" data-search="src/providers/github/services/publishInitialGitRepositoryAsync.test.ts src/providers/github/ports/GitHubRepositoryGateway.ts src/providers/github/services/publishInitialGitRepositoryAsync.ts">
+    <h3>src/providers/github/services/publishInitialGitRepositoryAsync.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/providers/github/ports/GitHubRepositoryGateway.ts</code>, <code>src/providers/github/services/publishInitialGitRepositoryAsync.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
+  </article><article class="item" data-search="src/providers/github/services/publishInitialGitRepositoryAsync.ts src/providers/github/adapters/createGhCliRepositoryGateway.ts src/providers/github/definitions/GitHubInitialGitPublicationOptions.ts src/providers/github/definitions/GitHubInitialGitPublicationResult.ts src/providers/github/ports/GitHubRepositoryGateway.ts src/providers/github/services/reconcileGitHubRepositoryAsync.ts publishInitialGitRepositoryAsync">
+    <h3>src/providers/github/services/publishInitialGitRepositoryAsync.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/providers/github/adapters/createGhCliRepositoryGateway.ts</code>, <code>src/providers/github/definitions/GitHubInitialGitPublicationOptions.ts</code>, <code>src/providers/github/definitions/GitHubInitialGitPublicationResult.ts</code>, <code>src/providers/github/ports/GitHubRepositoryGateway.ts</code>, <code>src/providers/github/services/reconcileGitHubRepositoryAsync.ts</code></p>
+    <p><strong>Exports:</strong> <code>publishInitialGitRepositoryAsync</code></p>
   </article><article class="item" data-search="src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts src/providers/github/ports/GitHubRepositoryGateway.ts src/providers/github/services/reconcileGitHubRepositoryAsync.ts">
     <h3>src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts</h3>
     <p class="muted">Referenced module</p>
@@ -1155,6 +1186,104 @@ whether the repository is ready for use.</p>
             <td><code>repositories</code></td>
             <td>property</td>
             <td><code>readonly GitHubRepositoryDiscoveryRepository[]</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article>
+            </section>
+            <section>
+              <h3>src/providers/github/definitions/GitHubInitialGitPublicationOptions.ts</h3>
+              <article class="item" id="symbol-githubinitialgitpublicationoptions" data-search="GitHubInitialGitPublicationOptions  type src/providers/github/definitions/GitHubInitialGitPublicationOptions.ts Describe Devtools-authorized initial files for one native Git publication after reconciliation.">
+    <h4>GitHubInitialGitPublicationOptions</h4>
+    
+    <p class="muted">type • <code>src/providers/github/definitions/GitHubInitialGitPublicationOptions.ts:2:1</code></p>
+    <p>Describe Devtools-authorized initial files for one native Git publication after reconciliation.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/github/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>branch</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>commitMessage</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>name</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>owner</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>paths</code></td>
+            <td>property</td>
+            <td><code>readonly string[]</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>projectPath</code></td>
+            <td>property</td>
+            <td><code>string | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article>
+            </section>
+            <section>
+              <h3>src/providers/github/definitions/GitHubInitialGitPublicationResult.ts</h3>
+              <article class="item" id="symbol-githubinitialgitpublicationresult" data-search="GitHubInitialGitPublicationResult  type src/providers/github/definitions/GitHubInitialGitPublicationResult.ts Report a verified native initial Git publication without exposing local Git identity.">
+    <h4>GitHubInitialGitPublicationResult</h4>
+    
+    <p class="muted">type • <code>src/providers/github/definitions/GitHubInitialGitPublicationResult.ts:2:1</code></p>
+    <p>Report a verified native initial Git publication without exposing local Git identity.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/github/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>branch</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>commitSha</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>repository</code></td>
+            <td>property</td>
+            <td><code>{ readonly owner: string; readonly name: string; readonly url: string; }</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>status</code></td>
+            <td>property</td>
+            <td><code>&quot;published&quot; | &quot;recovered&quot;</code></td>
             <td>yes</td>
             <td></td>
           </tr>
@@ -2050,6 +2179,40 @@ organization approval, SSO, or repository permissions restrict visibility.</p>
   </article>
             </section>
             <section>
+              <h3>src/providers/github/services/publishInitialGitRepositoryAsync.ts</h3>
+              <article class="item" id="symbol-publishinitialgitrepositoryasync" data-search="publishInitialGitRepositoryAsync  function src/providers/github/services/publishInitialGitRepositoryAsync.ts Commit, push, and verify Devtools-authorized initial content after canonical repository reconciliation. GitHubInitialGitPublicationOptions GitHubInitialGitPublicationResult (options: GitHubInitialGitPublicationOptions, dependencies?: { readonly gateway?: GitHubRepositoryReconciliationGateway; }) =&gt; Promise&lt;GitHubInitialGitPublicationResult&gt;">
+    <h4>publishInitialGitRepositoryAsync</h4>
+    
+    <p class="muted">function • <code>src/providers/github/services/publishInitialGitRepositoryAsync.ts:13:1</code></p>
+    <p>Commit, push, and verify Devtools-authorized initial content after canonical repository reconciliation.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/github/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">GitHubInitialGitPublicationOptions</li><li class="chip">GitHubInitialGitPublicationResult</li></ul></div>
+    <div>
+        <h5>Signature</h5>
+        <pre>(options: GitHubInitialGitPublicationOptions, dependencies?: { readonly gateway?: GitHubRepositoryReconciliationGateway; }) =&gt; Promise&lt;GitHubInitialGitPublicationResult&gt;</pre>
+        <table>
+                <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr>
+                        <td><code>dependencies</code></td>
+                        <td><code>{ readonly gateway?: GitHubRepositoryReconciliationGateway; }</code></td>
+                        <td>no</td>
+                        <td></td>
+                      </tr><tr>
+                        <td><code>options</code></td>
+                        <td><code>GitHubInitialGitPublicationOptions</code></td>
+                        <td>yes</td>
+                        <td></td>
+                      </tr>
+                </tbody>
+              </table>
+        <p><strong>Returns:</strong> <code>Promise&lt;GitHubInitialGitPublicationResult&gt;</code></p>
+      </div>
+    
+  </article>
+            </section>
+            <section>
               <h3>src/providers/github/services/reconcileGitHubRepositoryAsync.ts</h3>
               <article class="item" id="symbol-reconcilegithubrepositoryasync" data-search="reconcileGitHubRepositoryAsync  function src/providers/github/services/reconcileGitHubRepositoryAsync.ts Create or adopt a GitHub repository and reconcile only explicitly requested local and remote state. GitHubRepositoryReconciliationOptions GitHubRepositoryReconciliationResult (options: GitHubRepositoryReconciliationOptions, dependencies?: { readonly gateway?: GitHubRepositoryReconciliationGateway; }) =&gt; Promise&lt;GitHubRepositoryReconciliationResult&gt;">
     <h4>reconcileGitHubRepositoryAsync</h4>
@@ -2320,6 +2483,10 @@ organization approval, SSO, or repository permissions restrict visibility.</p>
   module_src_providers_github_definitions_GitHubAuthenticatedUserRepositoryInventoryResult_ts[&quot;src/providers/github/definitions/GitHubAuthenticatedUserRepositoryInventoryResult.ts&quot;]
   package__ankhorage_repository -.-&gt; module_src_providers_github_definitions_GitHubAuthenticatedUserRepositoryInventoryResult_ts
   module_src_providers_github_definitions_GitHubAuthenticatedUserRepositoryInventoryResult_ts --&gt; module_src_providers_github_definitions_GitHubRepositoryDiscoveryResult_ts
+  module_src_providers_github_definitions_GitHubInitialGitPublicationOptions_ts[&quot;src/providers/github/definitions/GitHubInitialGitPublicationOptions.ts&quot;]
+  package__ankhorage_repository -.-&gt; module_src_providers_github_definitions_GitHubInitialGitPublicationOptions_ts
+  module_src_providers_github_definitions_GitHubInitialGitPublicationResult_ts[&quot;src/providers/github/definitions/GitHubInitialGitPublicationResult.ts&quot;]
+  package__ankhorage_repository -.-&gt; module_src_providers_github_definitions_GitHubInitialGitPublicationResult_ts
   module_src_providers_github_definitions_GitHubRepositoryBranchDiscoveryOptions_ts[&quot;src/providers/github/definitions/GitHubRepositoryBranchDiscoveryOptions.ts&quot;]
   package__ankhorage_repository -.-&gt; module_src_providers_github_definitions_GitHubRepositoryBranchDiscoveryOptions_ts
   module_src_providers_github_definitions_GitHubRepositoryBranchDiscoveryOptions_ts --&gt; module_src_providers_github_definitions_GitHubRepositoryDiscoveryOptions_ts
@@ -2468,6 +2635,17 @@ organization approval, SSO, or repository permissions restrict visibility.</p>
   package__ankhorage_repository -.-&gt; module_src_providers_github_services_publishGitHubProjectSnapshotAsync_ts
   module_src_providers_github_services_publishGitHubProjectSnapshotAsync_ts --&gt; module_src_connection_definitions_ProjectSnapshot_ts
   module_src_providers_github_services_publishGitHubProjectSnapshotAsync_ts --&gt; module_src_providers_github_ports_GitHubRepositoryGateway_ts
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_test_ts[&quot;src/providers/github/services/publishInitialGitRepositoryAsync.test.ts&quot;]
+  package__ankhorage_repository -.-&gt; module_src_providers_github_services_publishInitialGitRepositoryAsync_test_ts
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_test_ts --&gt; module_src_providers_github_ports_GitHubRepositoryGateway_ts
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_test_ts --&gt; module_src_providers_github_services_publishInitialGitRepositoryAsync_ts
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_ts[&quot;src/providers/github/services/publishInitialGitRepositoryAsync.ts&quot;]
+  package__ankhorage_repository -.-&gt; module_src_providers_github_services_publishInitialGitRepositoryAsync_ts
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_ts --&gt; module_src_providers_github_adapters_createGhCliRepositoryGateway_ts
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_ts --&gt; module_src_providers_github_definitions_GitHubInitialGitPublicationOptions_ts
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_ts --&gt; module_src_providers_github_definitions_GitHubInitialGitPublicationResult_ts
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_ts --&gt; module_src_providers_github_ports_GitHubRepositoryGateway_ts
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_ts --&gt; module_src_providers_github_services_reconcileGitHubRepositoryAsync_ts
   module_src_providers_github_services_reconcileGitHubRepositoryAsync_test_ts[&quot;src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts&quot;]
   package__ankhorage_repository -.-&gt; module_src_providers_github_services_reconcileGitHubRepositoryAsync_test_ts
   module_src_providers_github_services_reconcileGitHubRepositoryAsync_test_ts --&gt; module_src_providers_github_ports_GitHubRepositoryGateway_ts
@@ -2702,6 +2880,10 @@ organization approval, SSO, or repository permissions restrict visibility.</p>
   module_src_providers_github_definitions_GitHubAuthenticatedUserRepositoryInventoryResult_ts[&quot;src/providers/github/definitions/GitHubAuthenticatedUserRepositoryInventoryResult.ts&quot;]
   package__ankhorage_repository -.-&gt; module_src_providers_github_definitions_GitHubAuthenticatedUserRepositoryInventoryResult_ts
   module_src_providers_github_definitions_GitHubAuthenticatedUserRepositoryInventoryResult_ts --&gt; module_src_providers_github_definitions_GitHubRepositoryDiscoveryResult_ts
+  module_src_providers_github_definitions_GitHubInitialGitPublicationOptions_ts[&quot;src/providers/github/definitions/GitHubInitialGitPublicationOptions.ts&quot;]
+  package__ankhorage_repository -.-&gt; module_src_providers_github_definitions_GitHubInitialGitPublicationOptions_ts
+  module_src_providers_github_definitions_GitHubInitialGitPublicationResult_ts[&quot;src/providers/github/definitions/GitHubInitialGitPublicationResult.ts&quot;]
+  package__ankhorage_repository -.-&gt; module_src_providers_github_definitions_GitHubInitialGitPublicationResult_ts
   module_src_providers_github_definitions_GitHubRepositoryBranchDiscoveryOptions_ts[&quot;src/providers/github/definitions/GitHubRepositoryBranchDiscoveryOptions.ts&quot;]
   package__ankhorage_repository -.-&gt; module_src_providers_github_definitions_GitHubRepositoryBranchDiscoveryOptions_ts
   module_src_providers_github_definitions_GitHubRepositoryBranchDiscoveryOptions_ts --&gt; module_src_providers_github_definitions_GitHubRepositoryDiscoveryOptions_ts
@@ -2850,6 +3032,17 @@ organization approval, SSO, or repository permissions restrict visibility.</p>
   package__ankhorage_repository -.-&gt; module_src_providers_github_services_publishGitHubProjectSnapshotAsync_ts
   module_src_providers_github_services_publishGitHubProjectSnapshotAsync_ts --&gt; module_src_connection_definitions_ProjectSnapshot_ts
   module_src_providers_github_services_publishGitHubProjectSnapshotAsync_ts --&gt; module_src_providers_github_ports_GitHubRepositoryGateway_ts
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_test_ts[&quot;src/providers/github/services/publishInitialGitRepositoryAsync.test.ts&quot;]
+  package__ankhorage_repository -.-&gt; module_src_providers_github_services_publishInitialGitRepositoryAsync_test_ts
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_test_ts --&gt; module_src_providers_github_ports_GitHubRepositoryGateway_ts
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_test_ts --&gt; module_src_providers_github_services_publishInitialGitRepositoryAsync_ts
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_ts[&quot;src/providers/github/services/publishInitialGitRepositoryAsync.ts&quot;]
+  package__ankhorage_repository -.-&gt; module_src_providers_github_services_publishInitialGitRepositoryAsync_ts
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_ts --&gt; module_src_providers_github_adapters_createGhCliRepositoryGateway_ts
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_ts --&gt; module_src_providers_github_definitions_GitHubInitialGitPublicationOptions_ts
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_ts --&gt; module_src_providers_github_definitions_GitHubInitialGitPublicationResult_ts
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_ts --&gt; module_src_providers_github_ports_GitHubRepositoryGateway_ts
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_ts --&gt; module_src_providers_github_services_reconcileGitHubRepositoryAsync_ts
   module_src_providers_github_services_reconcileGitHubRepositoryAsync_test_ts[&quot;src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts&quot;]
   package__ankhorage_repository -.-&gt; module_src_providers_github_services_reconcileGitHubRepositoryAsync_test_ts
   module_src_providers_github_services_reconcileGitHubRepositoryAsync_test_ts --&gt; module_src_providers_github_ports_GitHubRepositoryGateway_ts
@@ -2944,6 +3137,8 @@ organization approval, SSO, or repository permissions restrict visibility.</p>
   module_src_providers_github_adapters_reconcileGitHubRepositoryAsync_ts[&quot;src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts&quot;]
   module_src_providers_github_definitions_GitHubAuthenticatedUserRepositoryInventoryOptions_ts[&quot;src/providers/github/definitions/GitHubAuthenticatedUserRepositoryInventoryOptions.ts&quot;]
   module_src_providers_github_definitions_GitHubAuthenticatedUserRepositoryInventoryResult_ts[&quot;src/providers/github/definitions/GitHubAuthenticatedUserRepositoryInventoryResult.ts&quot;]
+  module_src_providers_github_definitions_GitHubInitialGitPublicationOptions_ts[&quot;src/providers/github/definitions/GitHubInitialGitPublicationOptions.ts&quot;]
+  module_src_providers_github_definitions_GitHubInitialGitPublicationResult_ts[&quot;src/providers/github/definitions/GitHubInitialGitPublicationResult.ts&quot;]
   module_src_providers_github_definitions_GitHubRepositoryBranchDiscoveryOptions_ts[&quot;src/providers/github/definitions/GitHubRepositoryBranchDiscoveryOptions.ts&quot;]
   module_src_providers_github_definitions_GitHubRepositoryBranchDiscoveryResult_ts[&quot;src/providers/github/definitions/GitHubRepositoryBranchDiscoveryResult.ts&quot;]
   module_src_providers_github_definitions_GitHubRepositoryConnectionOptions_ts[&quot;src/providers/github/definitions/GitHubRepositoryConnectionOptions.ts&quot;]
@@ -2980,6 +3175,8 @@ organization approval, SSO, or repository permissions restrict visibility.</p>
   module_src_providers_github_services_materializeGitHubRepositoryWithGatewayAsync_ts[&quot;src/providers/github/services/materializeGitHubRepositoryWithGatewayAsync.ts&quot;]
   module_src_providers_github_services_parseGitHubRepositoryUrl_ts[&quot;src/providers/github/services/parseGitHubRepositoryUrl.ts&quot;]
   module_src_providers_github_services_publishGitHubProjectSnapshotAsync_ts[&quot;src/providers/github/services/publishGitHubProjectSnapshotAsync.ts&quot;]
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_test_ts[&quot;src/providers/github/services/publishInitialGitRepositoryAsync.test.ts&quot;]
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_ts[&quot;src/providers/github/services/publishInitialGitRepositoryAsync.ts&quot;]
   module_src_providers_github_services_reconcileGitHubRepositoryAsync_test_ts[&quot;src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts&quot;]
   module_src_providers_github_services_reconcileGitHubRepositoryAsync_ts[&quot;src/providers/github/services/reconcileGitHubRepositoryAsync.ts&quot;]
   module_src_providers_github_services_resolveGitHubRepositoryRevisionAsync_ts[&quot;src/providers/github/services/resolveGitHubRepositoryRevisionAsync.ts&quot;]
@@ -3145,6 +3342,13 @@ organization approval, SSO, or repository permissions restrict visibility.</p>
   module_src_providers_github_services_parseGitHubRepositoryUrl_ts --&gt; module_src_providers_github_ports_GitHubRepositoryReadGateway_ts
   module_src_providers_github_services_publishGitHubProjectSnapshotAsync_ts --&gt; module_src_connection_definitions_ProjectSnapshot_ts
   module_src_providers_github_services_publishGitHubProjectSnapshotAsync_ts --&gt; module_src_providers_github_ports_GitHubRepositoryGateway_ts
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_test_ts --&gt; module_src_providers_github_ports_GitHubRepositoryGateway_ts
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_test_ts --&gt; module_src_providers_github_services_publishInitialGitRepositoryAsync_ts
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_ts --&gt; module_src_providers_github_adapters_createGhCliRepositoryGateway_ts
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_ts --&gt; module_src_providers_github_definitions_GitHubInitialGitPublicationOptions_ts
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_ts --&gt; module_src_providers_github_definitions_GitHubInitialGitPublicationResult_ts
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_ts --&gt; module_src_providers_github_ports_GitHubRepositoryGateway_ts
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_ts --&gt; module_src_providers_github_services_reconcileGitHubRepositoryAsync_ts
   module_src_providers_github_services_reconcileGitHubRepositoryAsync_test_ts --&gt; module_src_providers_github_ports_GitHubRepositoryGateway_ts
   module_src_providers_github_services_reconcileGitHubRepositoryAsync_test_ts --&gt; module_src_providers_github_services_reconcileGitHubRepositoryAsync_ts
   module_src_providers_github_services_reconcileGitHubRepositoryAsync_ts --&gt; module_src_providers_github_adapters_createGhCliRepositoryGateway_ts
@@ -3225,6 +3429,8 @@ organization approval, SSO, or repository permissions restrict visibility.</p>
   module_src_providers_github_adapters_reconcileGitHubRepositoryAsync_ts[&quot;src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts&quot;]
   module_src_providers_github_definitions_GitHubAuthenticatedUserRepositoryInventoryOptions_ts[&quot;src/providers/github/definitions/GitHubAuthenticatedUserRepositoryInventoryOptions.ts&quot;]
   module_src_providers_github_definitions_GitHubAuthenticatedUserRepositoryInventoryResult_ts[&quot;src/providers/github/definitions/GitHubAuthenticatedUserRepositoryInventoryResult.ts&quot;]
+  module_src_providers_github_definitions_GitHubInitialGitPublicationOptions_ts[&quot;src/providers/github/definitions/GitHubInitialGitPublicationOptions.ts&quot;]
+  module_src_providers_github_definitions_GitHubInitialGitPublicationResult_ts[&quot;src/providers/github/definitions/GitHubInitialGitPublicationResult.ts&quot;]
   module_src_providers_github_definitions_GitHubRepositoryBranchDiscoveryOptions_ts[&quot;src/providers/github/definitions/GitHubRepositoryBranchDiscoveryOptions.ts&quot;]
   module_src_providers_github_definitions_GitHubRepositoryBranchDiscoveryResult_ts[&quot;src/providers/github/definitions/GitHubRepositoryBranchDiscoveryResult.ts&quot;]
   module_src_providers_github_definitions_GitHubRepositoryConnectionOptions_ts[&quot;src/providers/github/definitions/GitHubRepositoryConnectionOptions.ts&quot;]
@@ -3261,6 +3467,8 @@ organization approval, SSO, or repository permissions restrict visibility.</p>
   module_src_providers_github_services_materializeGitHubRepositoryWithGatewayAsync_ts[&quot;src/providers/github/services/materializeGitHubRepositoryWithGatewayAsync.ts&quot;]
   module_src_providers_github_services_parseGitHubRepositoryUrl_ts[&quot;src/providers/github/services/parseGitHubRepositoryUrl.ts&quot;]
   module_src_providers_github_services_publishGitHubProjectSnapshotAsync_ts[&quot;src/providers/github/services/publishGitHubProjectSnapshotAsync.ts&quot;]
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_test_ts[&quot;src/providers/github/services/publishInitialGitRepositoryAsync.test.ts&quot;]
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_ts[&quot;src/providers/github/services/publishInitialGitRepositoryAsync.ts&quot;]
   module_src_providers_github_services_reconcileGitHubRepositoryAsync_test_ts[&quot;src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts&quot;]
   module_src_providers_github_services_reconcileGitHubRepositoryAsync_ts[&quot;src/providers/github/services/reconcileGitHubRepositoryAsync.ts&quot;]
   module_src_providers_github_services_resolveGitHubRepositoryRevisionAsync_ts[&quot;src/providers/github/services/resolveGitHubRepositoryRevisionAsync.ts&quot;]
@@ -3426,6 +3634,13 @@ organization approval, SSO, or repository permissions restrict visibility.</p>
   module_src_providers_github_services_parseGitHubRepositoryUrl_ts --&gt; module_src_providers_github_ports_GitHubRepositoryReadGateway_ts
   module_src_providers_github_services_publishGitHubProjectSnapshotAsync_ts --&gt; module_src_connection_definitions_ProjectSnapshot_ts
   module_src_providers_github_services_publishGitHubProjectSnapshotAsync_ts --&gt; module_src_providers_github_ports_GitHubRepositoryGateway_ts
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_test_ts --&gt; module_src_providers_github_ports_GitHubRepositoryGateway_ts
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_test_ts --&gt; module_src_providers_github_services_publishInitialGitRepositoryAsync_ts
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_ts --&gt; module_src_providers_github_adapters_createGhCliRepositoryGateway_ts
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_ts --&gt; module_src_providers_github_definitions_GitHubInitialGitPublicationOptions_ts
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_ts --&gt; module_src_providers_github_definitions_GitHubInitialGitPublicationResult_ts
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_ts --&gt; module_src_providers_github_ports_GitHubRepositoryGateway_ts
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_ts --&gt; module_src_providers_github_services_reconcileGitHubRepositoryAsync_ts
   module_src_providers_github_services_reconcileGitHubRepositoryAsync_test_ts --&gt; module_src_providers_github_ports_GitHubRepositoryGateway_ts
   module_src_providers_github_services_reconcileGitHubRepositoryAsync_test_ts --&gt; module_src_providers_github_services_reconcileGitHubRepositoryAsync_ts
   module_src_providers_github_services_reconcileGitHubRepositoryAsync_ts --&gt; module_src_providers_github_adapters_createGhCliRepositoryGateway_ts
@@ -3508,6 +3723,8 @@ organization approval, SSO, or repository permissions restrict visibility.</p>
   module_src_providers_github_adapters_reconcileGitHubRepositoryAsync_ts[&quot;src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts&quot;]
   module_src_providers_github_definitions_GitHubAuthenticatedUserRepositoryInventoryOptions_ts[&quot;src/providers/github/definitions/GitHubAuthenticatedUserRepositoryInventoryOptions.ts&quot;]
   module_src_providers_github_definitions_GitHubAuthenticatedUserRepositoryInventoryResult_ts[&quot;src/providers/github/definitions/GitHubAuthenticatedUserRepositoryInventoryResult.ts&quot;]
+  module_src_providers_github_definitions_GitHubInitialGitPublicationOptions_ts[&quot;src/providers/github/definitions/GitHubInitialGitPublicationOptions.ts&quot;]
+  module_src_providers_github_definitions_GitHubInitialGitPublicationResult_ts[&quot;src/providers/github/definitions/GitHubInitialGitPublicationResult.ts&quot;]
   module_src_providers_github_definitions_GitHubRepositoryBranchDiscoveryOptions_ts[&quot;src/providers/github/definitions/GitHubRepositoryBranchDiscoveryOptions.ts&quot;]
   module_src_providers_github_definitions_GitHubRepositoryBranchDiscoveryResult_ts[&quot;src/providers/github/definitions/GitHubRepositoryBranchDiscoveryResult.ts&quot;]
   module_src_providers_github_definitions_GitHubRepositoryConnectionOptions_ts[&quot;src/providers/github/definitions/GitHubRepositoryConnectionOptions.ts&quot;]
@@ -3544,6 +3761,8 @@ organization approval, SSO, or repository permissions restrict visibility.</p>
   module_src_providers_github_services_materializeGitHubRepositoryWithGatewayAsync_ts[&quot;src/providers/github/services/materializeGitHubRepositoryWithGatewayAsync.ts&quot;]
   module_src_providers_github_services_parseGitHubRepositoryUrl_ts[&quot;src/providers/github/services/parseGitHubRepositoryUrl.ts&quot;]
   module_src_providers_github_services_publishGitHubProjectSnapshotAsync_ts[&quot;src/providers/github/services/publishGitHubProjectSnapshotAsync.ts&quot;]
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_test_ts[&quot;src/providers/github/services/publishInitialGitRepositoryAsync.test.ts&quot;]
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_ts[&quot;src/providers/github/services/publishInitialGitRepositoryAsync.ts&quot;]
   module_src_providers_github_services_reconcileGitHubRepositoryAsync_test_ts[&quot;src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts&quot;]
   module_src_providers_github_services_reconcileGitHubRepositoryAsync_ts[&quot;src/providers/github/services/reconcileGitHubRepositoryAsync.ts&quot;]
   module_src_providers_github_services_resolveGitHubRepositoryRevisionAsync_ts[&quot;src/providers/github/services/resolveGitHubRepositoryRevisionAsync.ts&quot;]
@@ -3576,6 +3795,10 @@ organization approval, SSO, or repository permissions restrict visibility.</p>
   export_GitHubAuthenticatedUserRepositoryInventoryResult[&quot;GitHubAuthenticatedUserRepositoryInventoryResult&quot;]
   module_src_providers_github_definitions_GitHubAuthenticatedUserRepositoryInventoryResult_ts --&gt; export_GitHubAuthenticatedUserRepositoryInventoryResult
   export_GitHubAuthenticatedUserRepositoryInventoryResult -.-&gt; export_GitHubRepositoryDiscoveryRepository
+  export_GitHubInitialGitPublicationOptions[&quot;GitHubInitialGitPublicationOptions&quot;]
+  module_src_providers_github_definitions_GitHubInitialGitPublicationOptions_ts --&gt; export_GitHubInitialGitPublicationOptions
+  export_GitHubInitialGitPublicationResult[&quot;GitHubInitialGitPublicationResult&quot;]
+  module_src_providers_github_definitions_GitHubInitialGitPublicationResult_ts --&gt; export_GitHubInitialGitPublicationResult
   export_GitHubOwnerType[&quot;GitHubOwnerType&quot;]
   module_src_providers_github_definitions_GitHubRepositoryDiscoveryResult_ts --&gt; export_GitHubOwnerType
   export_GitHubRepositoryAuthentication[&quot;GitHubRepositoryAuthentication&quot;]
@@ -3637,6 +3860,10 @@ organization approval, SSO, or repository permissions restrict visibility.</p>
   module_src_providers_github_services_materializeGitHubRepositoryAsync_ts --&gt; export_materializeGitHubRepositoryAsync
   export_materializeGitHubRepositoryAsync -.-&gt; export_GitHubRepositoryMaterializationOptions
   export_materializeGitHubRepositoryAsync -.-&gt; export_GitHubRepositoryMaterializationResult
+  export_publishInitialGitRepositoryAsync[&quot;publishInitialGitRepositoryAsync&quot;]
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_ts --&gt; export_publishInitialGitRepositoryAsync
+  export_publishInitialGitRepositoryAsync -.-&gt; export_GitHubInitialGitPublicationOptions
+  export_publishInitialGitRepositoryAsync -.-&gt; export_GitHubInitialGitPublicationResult
   export_reconcileGitHubRepositoryAsync[&quot;reconcileGitHubRepositoryAsync&quot;]
   module_src_providers_github_services_reconcileGitHubRepositoryAsync_ts --&gt; export_reconcileGitHubRepositoryAsync
   export_reconcileGitHubRepositoryAsync -.-&gt; export_GitHubRepositoryReconciliationOptions
@@ -3717,6 +3944,8 @@ organization approval, SSO, or repository permissions restrict visibility.</p>
   module_src_providers_github_adapters_reconcileGitHubRepositoryAsync_ts[&quot;src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts&quot;]
   module_src_providers_github_definitions_GitHubAuthenticatedUserRepositoryInventoryOptions_ts[&quot;src/providers/github/definitions/GitHubAuthenticatedUserRepositoryInventoryOptions.ts&quot;]
   module_src_providers_github_definitions_GitHubAuthenticatedUserRepositoryInventoryResult_ts[&quot;src/providers/github/definitions/GitHubAuthenticatedUserRepositoryInventoryResult.ts&quot;]
+  module_src_providers_github_definitions_GitHubInitialGitPublicationOptions_ts[&quot;src/providers/github/definitions/GitHubInitialGitPublicationOptions.ts&quot;]
+  module_src_providers_github_definitions_GitHubInitialGitPublicationResult_ts[&quot;src/providers/github/definitions/GitHubInitialGitPublicationResult.ts&quot;]
   module_src_providers_github_definitions_GitHubRepositoryBranchDiscoveryOptions_ts[&quot;src/providers/github/definitions/GitHubRepositoryBranchDiscoveryOptions.ts&quot;]
   module_src_providers_github_definitions_GitHubRepositoryBranchDiscoveryResult_ts[&quot;src/providers/github/definitions/GitHubRepositoryBranchDiscoveryResult.ts&quot;]
   module_src_providers_github_definitions_GitHubRepositoryConnectionOptions_ts[&quot;src/providers/github/definitions/GitHubRepositoryConnectionOptions.ts&quot;]
@@ -3753,6 +3982,8 @@ organization approval, SSO, or repository permissions restrict visibility.</p>
   module_src_providers_github_services_materializeGitHubRepositoryWithGatewayAsync_ts[&quot;src/providers/github/services/materializeGitHubRepositoryWithGatewayAsync.ts&quot;]
   module_src_providers_github_services_parseGitHubRepositoryUrl_ts[&quot;src/providers/github/services/parseGitHubRepositoryUrl.ts&quot;]
   module_src_providers_github_services_publishGitHubProjectSnapshotAsync_ts[&quot;src/providers/github/services/publishGitHubProjectSnapshotAsync.ts&quot;]
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_test_ts[&quot;src/providers/github/services/publishInitialGitRepositoryAsync.test.ts&quot;]
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_ts[&quot;src/providers/github/services/publishInitialGitRepositoryAsync.ts&quot;]
   module_src_providers_github_services_reconcileGitHubRepositoryAsync_test_ts[&quot;src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts&quot;]
   module_src_providers_github_services_reconcileGitHubRepositoryAsync_ts[&quot;src/providers/github/services/reconcileGitHubRepositoryAsync.ts&quot;]
   module_src_providers_github_services_resolveGitHubRepositoryRevisionAsync_ts[&quot;src/providers/github/services/resolveGitHubRepositoryRevisionAsync.ts&quot;]
@@ -3785,6 +4016,10 @@ organization approval, SSO, or repository permissions restrict visibility.</p>
   export_GitHubAuthenticatedUserRepositoryInventoryResult[&quot;GitHubAuthenticatedUserRepositoryInventoryResult&quot;]
   module_src_providers_github_definitions_GitHubAuthenticatedUserRepositoryInventoryResult_ts --&gt; export_GitHubAuthenticatedUserRepositoryInventoryResult
   export_GitHubAuthenticatedUserRepositoryInventoryResult -.-&gt; export_GitHubRepositoryDiscoveryRepository
+  export_GitHubInitialGitPublicationOptions[&quot;GitHubInitialGitPublicationOptions&quot;]
+  module_src_providers_github_definitions_GitHubInitialGitPublicationOptions_ts --&gt; export_GitHubInitialGitPublicationOptions
+  export_GitHubInitialGitPublicationResult[&quot;GitHubInitialGitPublicationResult&quot;]
+  module_src_providers_github_definitions_GitHubInitialGitPublicationResult_ts --&gt; export_GitHubInitialGitPublicationResult
   export_GitHubOwnerType[&quot;GitHubOwnerType&quot;]
   module_src_providers_github_definitions_GitHubRepositoryDiscoveryResult_ts --&gt; export_GitHubOwnerType
   export_GitHubRepositoryAuthentication[&quot;GitHubRepositoryAuthentication&quot;]
@@ -3846,6 +4081,10 @@ organization approval, SSO, or repository permissions restrict visibility.</p>
   module_src_providers_github_services_materializeGitHubRepositoryAsync_ts --&gt; export_materializeGitHubRepositoryAsync
   export_materializeGitHubRepositoryAsync -.-&gt; export_GitHubRepositoryMaterializationOptions
   export_materializeGitHubRepositoryAsync -.-&gt; export_GitHubRepositoryMaterializationResult
+  export_publishInitialGitRepositoryAsync[&quot;publishInitialGitRepositoryAsync&quot;]
+  module_src_providers_github_services_publishInitialGitRepositoryAsync_ts --&gt; export_publishInitialGitRepositoryAsync
+  export_publishInitialGitRepositoryAsync -.-&gt; export_GitHubInitialGitPublicationOptions
+  export_publishInitialGitRepositoryAsync -.-&gt; export_GitHubInitialGitPublicationResult
   export_reconcileGitHubRepositoryAsync[&quot;reconcileGitHubRepositoryAsync&quot;]
   module_src_providers_github_services_reconcileGitHubRepositoryAsync_ts --&gt; export_reconcileGitHubRepositoryAsync
   export_reconcileGitHubRepositoryAsync -.-&gt; export_GitHubRepositoryReconciliationOptions
@@ -4117,11 +4356,15 @@ organization approval, SSO, or repository permissions restrict visibility.</p>
       <h2>src/providers/github/adapters/createGhCliRepositoryGateway.test.ts</h2>
       <article class="item" data-search="expectFailureAsync src/providers/github/adapters/createGhCliRepositoryGateway.test.ts Assert that a local Git inspection failure is preserved exactly.">
     <h3>expectFailureAsync</h3>
-    <p class="muted"><code>src/providers/github/adapters/createGhCliRepositoryGateway.test.ts:218:1</code></p>
+    <p class="muted"><code>src/providers/github/adapters/createGhCliRepositoryGateway.test.ts:272:1</code></p>
     <p>Assert that a local Git inspection failure is preserved exactly.</p>
+</article><article class="item" data-search="runGitAsync src/providers/github/adapters/createGhCliRepositoryGateway.test.ts ">
+    <h3>runGitAsync</h3>
+    <p class="muted"><code>src/providers/github/adapters/createGhCliRepositoryGateway.test.ts:283:1</code></p>
+    <p class="empty">No description available.</p>
 </article><article class="item" data-search="createVerificationGateway src/providers/github/adapters/createGhCliRepositoryGateway.test.ts ">
     <h3>createVerificationGateway</h3>
-    <p class="muted"><code>src/providers/github/adapters/createGhCliRepositoryGateway.test.ts:228:1</code></p>
+    <p class="muted"><code>src/providers/github/adapters/createGhCliRepositoryGateway.test.ts:298:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>
@@ -4130,35 +4373,35 @@ organization approval, SSO, or repository permissions restrict visibility.</p>
       <h2>src/providers/github/adapters/createGhCliRepositoryGateway.ts</h2>
       <article class="item" data-search="createGhCliRepositoryGateway src/providers/github/adapters/createGhCliRepositoryGateway.ts ">
     <h3>createGhCliRepositoryGateway</h3>
-    <p class="muted"><code>src/providers/github/adapters/createGhCliRepositoryGateway.ts:48:1</code></p>
+    <p class="muted"><code>src/providers/github/adapters/createGhCliRepositoryGateway.ts:51:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="createSnapshotGateway src/providers/github/adapters/createGhCliRepositoryGateway.ts Compose the preserved snapshot connection gateway independently from non-destructive setup.">
     <h3>createSnapshotGateway</h3>
-    <p class="muted"><code>src/providers/github/adapters/createGhCliRepositoryGateway.ts:62:1</code></p>
+    <p class="muted"><code>src/providers/github/adapters/createGhCliRepositoryGateway.ts:68:1</code></p>
     <p>Compose the preserved snapshot connection gateway independently from non-destructive setup.</p>
 </article><article class="item" data-search="createGhRunner src/providers/github/adapters/createGhCliRepositoryGateway.ts ">
     <h3>createGhRunner</h3>
-    <p class="muted"><code>src/providers/github/adapters/createGhCliRepositoryGateway.ts:109:1</code></p>
+    <p class="muted"><code>src/providers/github/adapters/createGhCliRepositoryGateway.ts:115:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="assertSafeArguments src/providers/github/adapters/createGhCliRepositoryGateway.ts ">
     <h3>assertSafeArguments</h3>
-    <p class="muted"><code>src/providers/github/adapters/createGhCliRepositoryGateway.ts:148:1</code></p>
+    <p class="muted"><code>src/providers/github/adapters/createGhCliRepositoryGateway.ts:154:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="inspectRepositoryAsync src/providers/github/adapters/createGhCliRepositoryGateway.ts ">
     <h3>inspectRepositoryAsync</h3>
-    <p class="muted"><code>src/providers/github/adapters/createGhCliRepositoryGateway.ts:156:1</code></p>
+    <p class="muted"><code>src/providers/github/adapters/createGhCliRepositoryGateway.ts:162:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="initializeBootstrapAsync src/providers/github/adapters/createGhCliRepositoryGateway.ts ">
     <h3>initializeBootstrapAsync</h3>
-    <p class="muted"><code>src/providers/github/adapters/createGhCliRepositoryGateway.ts:205:1</code></p>
+    <p class="muted"><code>src/providers/github/adapters/createGhCliRepositoryGateway.ts:211:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="publishSnapshotAsync src/providers/github/adapters/createGhCliRepositoryGateway.ts ">
     <h3>publishSnapshotAsync</h3>
-    <p class="muted"><code>src/providers/github/adapters/createGhCliRepositoryGateway.ts:225:1</code></p>
+    <p class="muted"><code>src/providers/github/adapters/createGhCliRepositoryGateway.ts:231:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="verifyPublishedSnapshotAsync src/providers/github/adapters/createGhCliRepositoryGateway.ts ">
     <h3>verifyPublishedSnapshotAsync</h3>
-    <p class="muted"><code>src/providers/github/adapters/createGhCliRepositoryGateway.ts:277:1</code></p>
+    <p class="muted"><code>src/providers/github/adapters/createGhCliRepositoryGateway.ts:283:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>
@@ -4527,35 +4770,79 @@ organization approval, SSO, or repository permissions restrict visibility.</p>
       <h2>src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts</h2>
       <article class="item" data-search="inspectLocalGitRepositoryAsync src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts Inspect local Git initialization and the optional origin without provider mutation.">
     <h3>inspectLocalGitRepositoryAsync</h3>
-    <p class="muted"><code>src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts:11:1</code></p>
+    <p class="muted"><code>src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts:15:1</code></p>
     <p>Inspect local Git initialization and the optional origin without provider mutation.</p>
 </article><article class="item" data-search="initializeLocalGitRepositoryAsync src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts Initialize local Git only when reconciliation has already cleared every identity conflict.">
     <h3>initializeLocalGitRepositoryAsync</h3>
-    <p class="muted"><code>src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts:44:1</code></p>
+    <p class="muted"><code>src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts:48:1</code></p>
     <p>Initialize local Git only when reconciliation has already cleared every identity conflict.</p>
 </article><article class="item" data-search="setLocalGitOriginAsync src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts Add the sole canonical GitHub origin without rewriting a pre-existing remote.">
     <h3>setLocalGitOriginAsync</h3>
-    <p class="muted"><code>src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts:49:1</code></p>
+    <p class="muted"><code>src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts:53:1</code></p>
     <p>Add the sole canonical GitHub origin without rewriting a pre-existing remote.</p>
+</article><article class="item" data-search="inspectInitialGitPublicationAsync src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts Inspect native initial-publication recovery state without changing the worktree or remote.">
+    <h3>inspectInitialGitPublicationAsync</h3>
+    <p class="muted"><code>src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts:58:1</code></p>
+    <p>Inspect native initial-publication recovery state without changing the worktree or remote.</p>
+</article><article class="item" data-search="createInitialGitCommitAsync src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts Stage only the validated allowlist and create one native initial commit.">
+    <h3>createInitialGitCommitAsync</h3>
+    <p class="muted"><code>src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts:108:1</code></p>
+    <p>Stage only the validated allowlist and create one native initial commit.</p>
+</article><article class="item" data-search="pushInitialGitBranchAsync src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts Push one exact commit to the selected initial branch without force semantics.">
+    <h3>pushInitialGitBranchAsync</h3>
+    <p class="muted"><code>src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts:134:1</code></p>
+    <p>Push one exact commit to the selected initial branch without force semantics.</p>
 </article><article class="item" data-search="reconcileGitHubRepositoryMetadataAsync src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts Reconcile only requested repository metadata and preserve every other GitHub setting.">
     <h3>reconcileGitHubRepositoryMetadataAsync</h3>
-    <p class="muted"><code>src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts:54:1</code></p>
+    <p class="muted"><code>src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts:143:1</code></p>
     <p>Reconcile only requested repository metadata and preserve every other GitHub setting.</p>
 </article><article class="item" data-search="runGitAsync src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts Run one local Git command without shell interpolation.">
     <h3>runGitAsync</h3>
-    <p class="muted"><code>src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts:92:1</code></p>
+    <p class="muted"><code>src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts:181:1</code></p>
     <p>Run one local Git command without shell interpolation.</p>
+</article><article class="item" data-search="hasGitIdentityAsync src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts Check that Git can resolve the configured author identity without revealing its values.">
+    <h3>hasGitIdentityAsync</h3>
+    <p class="muted"><code>src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts:186:1</code></p>
+    <p>Check that Git can resolve the configured author identity without revealing its values.</p>
+</article><article class="item" data-search="readHeadAsync src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts Read a missing HEAD as initial state while preserving all unrelated Git failures.">
+    <h3>readHeadAsync</h3>
+    <p class="muted"><code>src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts:197:1</code></p>
+    <p>Read a missing HEAD as initial state while preserving all unrelated Git failures.</p>
+</article><article class="item" data-search="readLocalBranchAsync src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts Read the current symbolic branch without treating a detached HEAD as a branch selection.">
+    <h3>readLocalBranchAsync</h3>
+    <p class="muted"><code>src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts:208:1</code></p>
+    <p>Read the current symbolic branch without treating a detached HEAD as a branch selection.</p>
+</article><article class="item" data-search="matchesHeadAuthorizedFilesAsync src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts Verify that every authorized worktree file still has the content committed at HEAD.">
+    <h3>matchesHeadAuthorizedFilesAsync</h3>
+    <p class="muted"><code>src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts:220:1</code></p>
+    <p>Verify that every authorized worktree file still has the content committed at HEAD.</p>
+</article><article class="item" data-search="readGitPathsAsync src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts Read a null-delimited Git path list exactly as Git reports it.">
+    <h3>readGitPathsAsync</h3>
+    <p class="muted"><code>src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts:240:1</code></p>
+    <p>Read a null-delimited Git path list exactly as Git reports it.</p>
+</article><article class="item" data-search="readHistoryCommitCountAsync src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts Count local commits only after a HEAD is known to exist.">
+    <h3>readHistoryCommitCountAsync</h3>
+    <p class="muted"><code>src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts:250:1</code></p>
+    <p>Count local commits only after a HEAD is known to exist.</p>
+</article><article class="item" data-search="readRemoteBranchesAsync src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts Read every remote branch SHA before publication so no history can be overwritten.">
+    <h3>readRemoteBranchesAsync</h3>
+    <p class="muted"><code>src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts:260:1</code></p>
+    <p>Read every remote branch SHA before publication so no history can be overwritten.</p>
+</article><article class="item" data-search="samePaths src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts Compare Git path sets while preserving the caller&#39;s explicit authorization semantics.">
+    <h3>samePaths</h3>
+    <p class="muted"><code>src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts:277:1</code></p>
+    <p>Compare Git path sets while preserving the caller&#39;s explicit authorization semantics.</p>
 </article><article class="item" data-search="readGitRootAsync src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts Resolve the exact Git root and reject inspection failures that are not an absent repository.">
     <h3>readGitRootAsync</h3>
-    <p class="muted"><code>src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts:97:1</code></p>
+    <p class="muted"><code>src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts:281:1</code></p>
     <p>Resolve the exact Git root and reject inspection failures that are not an absent repository.</p>
 </article><article class="item" data-search="readOptionalGitValuesAsync src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts Read an optional origin endpoint while preserving unexpected Git inspection failures.">
     <h3>readOptionalGitValuesAsync</h3>
-    <p class="muted"><code>src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts:111:1</code></p>
+    <p class="muted"><code>src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts:294:1</code></p>
     <p>Read an optional origin endpoint while preserving unexpected Git inspection failures.</p>
 </article><article class="item" data-search="runProcessAsync src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts Execute a local process with no shell and no interactive input.">
     <h3>runProcessAsync</h3>
-    <p class="muted"><code>src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts:128:1</code></p>
+    <p class="muted"><code>src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts:311:1</code></p>
     <p>Execute a local process with no shell and no interactive input.</p>
 </article>
     </section>
@@ -4864,16 +5151,70 @@ organization approval, SSO, or repository permissions restrict visibility.</p>
     <p class="empty">No description available.</p>
 </article>
     </section>
+  </section><section id="view-src-providers-github-services-publishinitialgitrepositoryasync-test-ts" class="view" data-view="src/providers/github/services/publishInitialGitRepositoryAsync.test.ts" hidden>
+    <section class="panel">
+      <h2>src/providers/github/services/publishInitialGitRepositoryAsync.test.ts</h2>
+      <article class="item" data-search="createGateway src/providers/github/services/publishInitialGitRepositoryAsync.test.ts Create a deterministic reconciled Git gateway with observable native publication boundaries.">
+    <h3>createGateway</h3>
+    <p class="muted"><code>src/providers/github/services/publishInitialGitRepositoryAsync.test.ts:169:1</code></p>
+    <p>Create a deterministic reconciled Git gateway with observable native publication boundaries.</p>
+</article><article class="item" data-search="expectFailureAsync src/providers/github/services/publishInitialGitRepositoryAsync.test.ts Assert that one publication operation rejects with its stable safety diagnostic.">
+    <h3>expectFailureAsync</h3>
+    <p class="muted"><code>src/providers/github/services/publishInitialGitRepositoryAsync.test.ts:195:1</code></p>
+    <p>Assert that one publication operation rejects with its stable safety diagnostic.</p>
+</article>
+    </section>
+  </section><section id="view-src-providers-github-services-publishinitialgitrepositoryasync-ts" class="view" data-view="src/providers/github/services/publishInitialGitRepositoryAsync.ts" hidden>
+    <section class="panel">
+      <h2>src/providers/github/services/publishInitialGitRepositoryAsync.ts</h2>
+      <article class="item" data-search="publishInitialGitRepositoryAsync src/providers/github/services/publishInitialGitRepositoryAsync.ts Commit, push, and verify Devtools-authorized initial content after canonical repository reconciliation.">
+    <h3>publishInitialGitRepositoryAsync</h3>
+    <p class="muted"><code>src/providers/github/services/publishInitialGitRepositoryAsync.ts:13:1</code></p>
+    <p>Commit, push, and verify Devtools-authorized initial content after canonical repository reconciliation.</p>
+</article><article class="item" data-search="assertPublicationOptions src/providers/github/services/publishInitialGitRepositoryAsync.ts Reject malformed authorization before any reconciliation or Git mutation occurs.">
+    <h3>assertPublicationOptions</h3>
+    <p class="muted"><code>src/providers/github/services/publishInitialGitRepositoryAsync.ts:47:1</code></p>
+    <p>Reject malformed authorization before any reconciliation or Git mutation occurs.</p>
+</article><article class="item" data-search="resolveInitialCommitAsync src/providers/github/services/publishInitialGitRepositoryAsync.ts Create the first commit or recognize only the exact one-commit state left by a failed push.">
+    <h3>resolveInitialCommitAsync</h3>
+    <p class="muted"><code>src/providers/github/services/publishInitialGitRepositoryAsync.ts:61:1</code></p>
+    <p>Create the first commit or recognize only the exact one-commit state left by a failed push.</p>
+</article><article class="item" data-search="pushAndVerifyAsync src/providers/github/services/publishInitialGitRepositoryAsync.ts Push once without force, then require the selected remote branch to name the exact local commit.">
+    <h3>pushAndVerifyAsync</h3>
+    <p class="muted"><code>src/providers/github/services/publishInitialGitRepositoryAsync.ts:95:1</code></p>
+    <p>Push once without force, then require the selected remote branch to name the exact local commit.</p>
+</article><article class="item" data-search="isConventionalCommit src/providers/github/services/publishInitialGitRepositoryAsync.ts Accept the portable one-line Conventional Commit form required for the native initial commit.">
+    <h3>isConventionalCommit</h3>
+    <p class="muted"><code>src/providers/github/services/publishInitialGitRepositoryAsync.ts:131:1</code></p>
+    <p>Accept the portable one-line Conventional Commit form required for the native initial commit.</p>
+</article><article class="item" data-search="isGitBranch src/providers/github/services/publishInitialGitRepositoryAsync.ts Reject Git ref syntax that could select an unexpected remote ref.">
+    <h3>isGitBranch</h3>
+    <p class="muted"><code>src/providers/github/services/publishInitialGitRepositoryAsync.ts:138:1</code></p>
+    <p>Reject Git ref syntax that could select an unexpected remote ref.</p>
+</article><article class="item" data-search="isProjectPath src/providers/github/services/publishInitialGitRepositoryAsync.ts Allow only plain project-relative paths so Git pathspec syntax cannot widen the staged set.">
+    <h3>isProjectPath</h3>
+    <p class="muted"><code>src/providers/github/services/publishInitialGitRepositoryAsync.ts:143:1</code></p>
+    <p>Allow only plain project-relative paths so Git pathspec syntax cannot widen the staged set.</p>
+</article><article class="item" data-search="samePaths src/providers/github/services/publishInitialGitRepositoryAsync.ts Compare sets because Git reports its own stable ordering rather than caller argument order.">
+    <h3>samePaths</h3>
+    <p class="muted"><code>src/providers/github/services/publishInitialGitRepositoryAsync.ts:153:1</code></p>
+    <p>Compare sets because Git reports its own stable ordering rather than caller argument order.</p>
+</article><article class="item" data-search="getRemoteBranchSha src/providers/github/services/publishInitialGitRepositoryAsync.ts Read one branch SHA without using caller-controlled property access.">
+    <h3>getRemoteBranchSha</h3>
+    <p class="muted"><code>src/providers/github/services/publishInitialGitRepositoryAsync.ts:158:1</code></p>
+    <p>Read one branch SHA without using caller-controlled property access.</p>
+</article>
+    </section>
   </section><section id="view-src-providers-github-services-reconcilegithubrepositoryasync-test-ts" class="view" data-view="src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts" hidden>
     <section class="panel">
       <h2>src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts</h2>
       <article class="item" data-search="expectFailureAsync src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts Assert one rejected operation without leaving the test runner to infer promise support.">
     <h3>expectFailureAsync</h3>
-    <p class="muted"><code>src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts:245:1</code></p>
+    <p class="muted"><code>src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts:249:1</code></p>
     <p>Assert one rejected operation without leaving the test runner to infer promise support.</p>
 </article><article class="item" data-search="createGateway src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts Create a deterministic provider gateway fixture that records only mutation boundaries.">
     <h3>createGateway</h3>
-    <p class="muted"><code>src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts:256:1</code></p>
+    <p class="muted"><code>src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts:260:1</code></p>
     <p>Create a deterministic provider gateway fixture that records only mutation boundaries.</p>
 </article>
     </section>

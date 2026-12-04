@@ -95,6 +95,42 @@ Source: `src/providers/github/definitions/GitHubAuthenticatedUserRepositoryInven
 | --- | --- | --- | --- | --- |
 | repositories | property | `readonly GitHubRepositoryDiscoveryRepository[]` | yes |  |
 
+## GitHubInitialGitPublicationOptions
+
+Kind: `type`
+Module: `src/providers/github/definitions/GitHubInitialGitPublicationOptions.ts`
+Source: `src/providers/github/definitions/GitHubInitialGitPublicationOptions.ts:2:1`
+
+Describe Devtools-authorized initial files for one native Git publication after reconciliation.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| branch | property | `string` | yes |  |
+| commitMessage | property | `string` | yes |  |
+| name | property | `string` | yes |  |
+| owner | property | `string` | yes |  |
+| paths | property | `readonly string[]` | yes |  |
+| projectPath | property | `string \| undefined` | no |  |
+
+## GitHubInitialGitPublicationResult
+
+Kind: `type`
+Module: `src/providers/github/definitions/GitHubInitialGitPublicationResult.ts`
+Source: `src/providers/github/definitions/GitHubInitialGitPublicationResult.ts:2:1`
+
+Report a verified native initial Git publication without exposing local Git identity.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| branch | property | `string` | yes |  |
+| commitSha | property | `string` | yes |  |
+| repository | property | `{ readonly owner: string; readonly name: string; readonly url: string; }` | yes |  |
+| status | property | `"published" \| "recovered"` | yes |  |
+
 ## GitHubOwnerType
 
 Kind: `unknown`
@@ -394,6 +430,21 @@ Materialize one GitHub repository URL into an isolated local filesystem snapshot
 - `(options: GitHubRepositoryMaterializationOptions) => Promise<GitHubRepositoryMaterializationResult>`
   - options: `GitHubRepositoryMaterializationOptions`
   - returns: `Promise<GitHubRepositoryMaterializationResult>`
+
+## publishInitialGitRepositoryAsync
+
+Kind: `function`
+Module: `src/providers/github/services/publishInitialGitRepositoryAsync.ts`
+Source: `src/providers/github/services/publishInitialGitRepositoryAsync.ts:13:1`
+
+Commit, push, and verify Devtools-authorized initial content after canonical repository reconciliation.
+
+### Signatures
+
+- `(options: GitHubInitialGitPublicationOptions, dependencies?: { readonly gateway?: GitHubRepositoryReconciliationGateway; }) => Promise<GitHubInitialGitPublicationResult>`
+  - dependencies: `{ readonly gateway?: GitHubRepositoryReconciliationGateway; }` (optional)
+  - options: `GitHubInitialGitPublicationOptions`
+  - returns: `Promise<GitHubInitialGitPublicationResult>`
 
 ## reconcileGitHubRepositoryAsync
 

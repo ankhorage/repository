@@ -3,7 +3,7 @@
 
 # @ankhorage/repository
 
-![license: MIT](./paradox/badges/license.svg) ![npm: v0.13.0](./paradox/badges/npm.svg) ![runtime: bun](./paradox/badges/runtime.svg) ![typescript: strict](./paradox/badges/typescript.svg) ![eslint: checked](./paradox/badges/eslint.svg) ![prettier: checked](./paradox/badges/prettier.svg) ![build: checked](./paradox/badges/build.svg) ![tests: configured](./paradox/badges/tests.svg) ![paradox: warnings](./paradox/badges/docs.svg)
+![license: MIT](./paradox/badges/license.svg) ![npm: v0.14.0](./paradox/badges/npm.svg) ![runtime: bun](./paradox/badges/runtime.svg) ![typescript: strict](./paradox/badges/typescript.svg) ![eslint: checked](./paradox/badges/eslint.svg) ![prettier: checked](./paradox/badges/prettier.svg) ![build: checked](./paradox/badges/build.svg) ![tests: configured](./paradox/badges/tests.svg) ![paradox: warnings](./paradox/badges/docs.svg)
 
 Connects an application project to a source repository through portable manifests, local snapshot boundaries, and GitHub provider operations.
 
@@ -25,13 +25,14 @@ ankh repository --help
 
 ### Connect a repository
 
-Connect a project folder to its source repository.
+Reconcile and natively publish a project folder to its source repository.
 
-This example creates a missing GitHub repository, publishes the project snapshot, and reports
-whether the repository is ready for use.
+Devtools validates the initial file list before this call. Repository reconciles the selected
+GitHub repository, stages only those paths, creates a native commit, and verifies the branch
+head without using snapshot publication.
 
 ```ts
-import { connectRepositoryAsync } from '@ankhorage/repository';
+import { publishInitialGitRepositoryAsync } from '@ankhorage/repository/github';
 ```
 
 ## Documentation

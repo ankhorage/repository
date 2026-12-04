@@ -274,6 +274,122 @@
     "structuredRows": []
   },
   {
+    "name": "GitHubInitialGitPublicationOptions",
+    "title": null,
+    "description": "Describe Devtools-authorized initial files for one native Git publication after reconciliation.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/providers/github/definitions/GitHubInitialGitPublicationOptions.ts",
+    "sourceLocation": {
+      "filePath": "src/providers/github/definitions/GitHubInitialGitPublicationOptions.ts",
+      "line": 2,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/github/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "branch",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "commitMessage",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "owner",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "paths",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "projectPath",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "GitHubInitialGitPublicationResult",
+    "title": null,
+    "description": "Report a verified native initial Git publication without exposing local Git identity.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/providers/github/definitions/GitHubInitialGitPublicationResult.ts",
+    "sourceLocation": {
+      "filePath": "src/providers/github/definitions/GitHubInitialGitPublicationResult.ts",
+      "line": 2,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/github/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "branch",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "commitSha",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "repository",
+        "kind": "property",
+        "type": "{ readonly owner: string; readonly name: string; readonly url: string; }",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "status",
+        "kind": "property",
+        "type": "\"published\" | \"recovered\"",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "GitHubOwnerType",
     "title": null,
     "description": null,
@@ -1282,6 +1398,51 @@
           }
         ],
         "returnType": "Promise<GitHubRepositoryMaterializationResult>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "publishInitialGitRepositoryAsync",
+    "title": null,
+    "description": "Commit, push, and verify Devtools-authorized initial content after canonical repository reconciliation.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/providers/github/services/publishInitialGitRepositoryAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/providers/github/services/publishInitialGitRepositoryAsync.ts",
+      "line": 13,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/github/index.ts"
+    ],
+    "relatedSymbols": [
+      "GitHubInitialGitPublicationOptions",
+      "GitHubInitialGitPublicationResult"
+    ],
+    "signatures": [
+      {
+        "label": "(options: GitHubInitialGitPublicationOptions, dependencies?: { readonly gateway?: GitHubRepositoryReconciliationGateway; }) => Promise<GitHubInitialGitPublicationResult>",
+        "parameters": [
+          {
+            "name": "dependencies",
+            "type": "{ readonly gateway?: GitHubRepositoryReconciliationGateway; }",
+            "required": false,
+            "description": null
+          },
+          {
+            "name": "options",
+            "type": "GitHubInitialGitPublicationOptions",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<GitHubInitialGitPublicationResult>",
         "returnDescription": null
       }
     ],

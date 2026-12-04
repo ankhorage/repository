@@ -1,5 +1,11 @@
 # @ankhorage/repository
 
+## 0.14.0
+
+### Minor Changes
+
+- 7ff5db3: Add verified native initial Git publication for explicitly authorized project files.
+
 ## 0.13.0
 
 ### Minor Changes
