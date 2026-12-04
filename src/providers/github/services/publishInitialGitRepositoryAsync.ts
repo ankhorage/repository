@@ -21,9 +21,16 @@ export async function publishInitialGitRepositoryAsync(
     { projectPath, owner: options.owner, name: options.name },
     { gateway },
   );
-  const before = await gateway.inspectInitialGitPublicationAsync(projectPath);
+  const before = await gateway.inspectInitialGitPublicationAsync(projectPath, options.paths);
   const commitSha = await resolveInitialCommitAsync(gateway, projectPath, options, before);
-  const status = await pushAndVerifyAsync(gateway, projectPath, options.branch, commitSha, before);
+  const status = await pushAndVerifyAsync(
+    gateway,
+    projectPath,
+    options.branch,
+    options.paths,
+    commitSha,
+    before,
+  );
   return {
     status,
     repository: {
@@ -64,13 +71,20 @@ async function resolveInitialCommitAsync(
     if (Object.keys(state.remoteBranches).length > 0) {
       throw new Error('Remote repository already contains branch history.');
     }
-    return gateway.createInitialGitCommitAsync(projectPath, options.commitMessage, options.paths);
+    return gateway.createInitialGitCommitAsync(
+      projectPath,
+      options.commitMessage,
+      options.branch,
+      options.paths,
+    );
   }
   if (
     state.historyCommitCount === 1 &&
     state.headCommitSha !== undefined &&
+    state.localBranch === options.branch &&
     state.headCommitMessage === options.commitMessage &&
-    samePaths(state.headCommitPaths, options.paths)
+    samePaths(state.headCommitPaths, options.paths) &&
+    state.headMatchesAuthorizedFiles
   ) {
     return state.headCommitSha;
   }
@@ -82,6 +96,7 @@ async function pushAndVerifyAsync(
   gateway: GitHubRepositoryReconciliationGateway,
   projectPath: string,
   branch: string,
+  authorizedPaths: readonly string[],
   commitSha: string,
   before: GitInitialPublicationState,
 ): Promise<'published' | 'recovered'> {
@@ -98,7 +113,7 @@ async function pushAndVerifyAsync(
   }
   if (remoteBranchSha === undefined)
     await gateway.pushInitialGitBranchAsync(projectPath, branch, commitSha);
-  const after = await gateway.inspectInitialGitPublicationAsync(projectPath);
+  const after = await gateway.inspectInitialGitPublicationAsync(projectPath, authorizedPaths);
   if (getRemoteBranchSha(after.remoteBranches, branch) !== commitSha) {
     throw new Error('Remote initial branch does not match the local initial commit.');
   }

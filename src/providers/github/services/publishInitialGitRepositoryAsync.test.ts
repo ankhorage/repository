@@ -53,10 +53,12 @@ test('recovers only the exact initial commit and its verified remote branch', as
   const calls: string[] = [];
   const recoveredState = {
     identityConfigured: true,
+    localBranch: 'main',
     headCommitSha: 'initial-commit',
     historyCommitCount: 1,
     headCommitMessage: 'chore: initialize repository',
     headCommitPaths: ['package.json', 'src/index.ts'],
+    headMatchesAuthorizedFiles: true,
     stagedPaths: [],
     remoteBranches: { main: 'initial-commit' },
   };
@@ -66,6 +68,26 @@ test('recovers only the exact initial commit and its verified remote branch', as
 
   expect(result.status).toBe('recovered');
   expect(calls).toEqual(['inspect', 'inspect']);
+});
+
+test('rejects recovery when the local branch or committed authorized content differs', async () => {
+  const wrongBranch = {
+    ...publishedPublicationState,
+    localBranch: 'master',
+  };
+  const changedContent = {
+    ...publishedPublicationState,
+    headMatchesAuthorizedFiles: false,
+  };
+
+  await expectFailureAsync(
+    publishInitialGitRepositoryAsync(options, { gateway: createGateway([], [wrongBranch]) }),
+    'Local Git history does not match a recoverable initial publication.',
+  );
+  await expectFailureAsync(
+    publishInitialGitRepositoryAsync(options, { gateway: createGateway([], [changedContent]) }),
+    'Local Git history does not match a recoverable initial publication.',
+  );
 });
 
 test('rejects staged files and invalid commit messages before any native publication mutation', async () => {
@@ -89,8 +111,10 @@ test('rejects staged files and invalid commit messages before any native publica
 
 const emptyPublicationState: GitInitialPublicationState = {
   identityConfigured: true,
+  localBranch: 'main',
   historyCommitCount: 0,
   headCommitPaths: [],
+  headMatchesAuthorizedFiles: false,
   stagedPaths: [],
   remoteBranches: {},
 };
@@ -101,6 +125,7 @@ const publishedPublicationState = {
   historyCommitCount: 1,
   headCommitMessage: 'chore: initialize repository',
   headCommitPaths: ['package.json', 'src/index.ts'],
+  headMatchesAuthorizedFiles: true,
   remoteBranches: { main: 'initial-commit' },
 };
 
@@ -155,7 +180,7 @@ function createGateway(
         return Promise.reject(new Error('Unexpected publication inspection.'));
       return Promise.resolve(state);
     },
-    createInitialGitCommitAsync: (_projectPath, _message, paths) => {
+    createInitialGitCommitAsync: (_projectPath, _message, _branch, paths) => {
       calls.push(`commit:${paths.join(',')}`);
       return Promise.resolve('initial-commit');
     },

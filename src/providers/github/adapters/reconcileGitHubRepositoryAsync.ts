@@ -57,40 +57,48 @@ export async function setLocalGitOriginAsync(projectPath: string, url: string): 
 /*** Inspect native initial-publication recovery state without changing the worktree or remote. */
 export async function inspectInitialGitPublicationAsync(
   projectPath: string,
+  authorizedPaths: readonly string[],
 ): Promise<GitInitialPublicationState> {
-  const [identityConfigured, stagedPaths, remoteBranches, head] = await Promise.all([
+  const [identityConfigured, localBranch, stagedPaths, remoteBranches, head] = await Promise.all([
     hasGitIdentityAsync(projectPath),
+    readLocalBranchAsync(projectPath),
     readGitPathsAsync(projectPath, ['diff', '--cached', '--name-only', '-z']),
     readRemoteBranchesAsync(projectPath),
     readHeadAsync(projectPath),
   ]);
-  if (head === undefined) {
+  if (head === undefined)
     return {
       identityConfigured,
+      localBranch,
       historyCommitCount: 0,
       headCommitPaths: [],
+      headMatchesAuthorizedFiles: false,
       stagedPaths,
       remoteBranches,
     };
-  }
-  const [historyCommitCount, headCommitMessage, headCommitPaths] = await Promise.all([
-    readHistoryCommitCountAsync(projectPath),
-    runGitAsync(projectPath, ['log', '-1', '--format=%B']).then((result) => result.stdout.trim()),
-    readGitPathsAsync(projectPath, [
-      'diff-tree',
-      '--no-commit-id',
-      '--name-only',
-      '-r',
-      '-z',
-      'HEAD',
-    ]),
-  ]);
+  const [historyCommitCount, headCommitMessage, headCommitPaths, headMatchesAuthorizedFiles] =
+    await Promise.all([
+      readHistoryCommitCountAsync(projectPath),
+      runGitAsync(projectPath, ['log', '-1', '--format=%B']).then((result) => result.stdout.trim()),
+      readGitPathsAsync(projectPath, [
+        'diff-tree',
+        '--root',
+        '--no-commit-id',
+        '--name-only',
+        '-r',
+        '-z',
+        'HEAD',
+      ]),
+      matchesHeadAuthorizedFilesAsync(projectPath, authorizedPaths),
+    ]);
   return {
     identityConfigured,
+    localBranch,
     headCommitSha: head,
     historyCommitCount,
     headCommitMessage,
     headCommitPaths,
+    headMatchesAuthorizedFiles,
     stagedPaths,
     remoteBranches,
   };
@@ -100,10 +108,15 @@ export async function inspectInitialGitPublicationAsync(
 export async function createInitialGitCommitAsync(
   projectPath: string,
   message: string,
+  branch: string,
   paths: readonly string[],
 ): Promise<string> {
-  await assertAuthorizedFilesAsync(projectPath, paths);
-  await runGitAsync(projectPath, ['add', '--', ...paths]);
+  const fileStats = await Promise.all(paths.map((path) => lstat(resolve(projectPath, path))));
+  if (fileStats.some((entry) => !entry.isFile())) {
+    throw new Error('Initial publication paths must each identify a regular file.');
+  }
+  await runGitAsync(projectPath, ['switch', '-c', branch]);
+  await runGitAsync(projectPath, ['add', '--', ...paths.map((path) => `:(literal)${path}`)]);
   const stagedPaths = await readGitPathsAsync(projectPath, [
     'diff',
     '--cached',
@@ -115,17 +128,6 @@ export async function createInitialGitCommitAsync(
   }
   await runGitAsync(projectPath, ['commit', '-m', message]);
   return (await runGitAsync(projectPath, ['rev-parse', 'HEAD'])).stdout.trim();
-}
-
-/*** Reject directory and symbolic-link pathspecs before staging can widen the authorized file set. */
-async function assertAuthorizedFilesAsync(
-  projectPath: string,
-  paths: readonly string[],
-): Promise<void> {
-  const stats = await Promise.all(paths.map((path) => lstat(resolve(projectPath, path))));
-  if (stats.some((entry) => !entry.isFile())) {
-    throw new Error('Initial publication paths must each identify a regular file.');
-  }
 }
 
 /*** Push one exact commit to the selected initial branch without force semantics. */
@@ -202,6 +204,38 @@ async function readHeadAsync(projectPath: string): Promise<string | undefined> {
   }
 }
 
+/*** Read the current symbolic branch without treating a detached HEAD as a branch selection. */
+async function readLocalBranchAsync(projectPath: string): Promise<string | undefined> {
+  try {
+    return (
+      await runGitAsync(projectPath, ['symbolic-ref', '--quiet', '--short', 'HEAD'])
+    ).stdout.trim();
+  } catch (error) {
+    if (error instanceof Error && error.message.includes('command failed (1)')) return undefined;
+    throw error;
+  }
+}
+
+/*** Verify that every authorized worktree file still has the content committed at HEAD. */
+async function matchesHeadAuthorizedFilesAsync(
+  projectPath: string,
+  authorizedPaths: readonly string[],
+): Promise<boolean> {
+  try {
+    await runGitAsync(projectPath, [
+      'diff',
+      '--quiet',
+      'HEAD',
+      '--',
+      ...authorizedPaths.map((path) => `:(literal)${path}`),
+    ]);
+    return true;
+  } catch (error) {
+    if (error instanceof Error && error.message.includes('command failed (1)')) return false;
+    throw error;
+  }
+}
+
 /*** Read a null-delimited Git path list exactly as Git reports it. */
 async function readGitPathsAsync(
   projectPath: string,
@@ -243,7 +277,6 @@ async function readRemoteBranchesAsync(
 function samePaths(actual: readonly string[], expected: readonly string[]): boolean {
   return actual.length === expected.length && actual.every((path) => expected.includes(path));
 }
-
 /*** Resolve the exact Git root and reject inspection failures that are not an absent repository. */
 async function readGitRootAsync(
   projectPath: string,
@@ -257,7 +290,6 @@ async function readGitRootAsync(
     throw error;
   }
 }
-
 /*** Read an optional origin endpoint while preserving unexpected Git inspection failures. */
 async function readOptionalGitValuesAsync(
   projectPath: string,

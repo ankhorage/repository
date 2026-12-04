@@ -1,10 +1,18 @@
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
 import type { RepositoryManifest } from '@ankhorage/contracts/repository';
 import { expect, test } from 'bun:test';
 
 import type { ProjectSnapshot } from '../../../connection/definitions/ProjectSnapshot.js';
 import type { GitHubRepositoryTarget } from '../ports/GitHubRepositoryGateway.js';
 import { createGhCliRepositoryGateway } from './createGhCliRepositoryGateway.js';
-import { inspectLocalGitRepositoryAsync } from './reconcileGitHubRepositoryAsync.js';
+import {
+  createInitialGitCommitAsync,
+  inspectInitialGitPublicationAsync,
+  inspectLocalGitRepositoryAsync,
+} from './reconcileGitHubRepositoryAsync.js';
 
 const repository: RepositoryManifest = {
   provider: 'github',
@@ -214,6 +222,52 @@ test('propagates unexpected local Git inspection failures', async () => {
   );
 });
 
+test('inspects a literal-path root commit on the selected branch and rejects changed authorized content', async () => {
+  const projectPath = await mkdtemp(join(tmpdir(), 'ankhorage-repository-git-'));
+  try {
+    const remotePath = join(projectPath, 'remote.git');
+    await runGitAsync(projectPath, ['init', '--quiet', '--initial-branch=master']);
+    await runGitAsync(projectPath, ['config', 'user.name', 'Test User']);
+    await runGitAsync(projectPath, ['config', 'user.email', 'test@example.test']);
+    await runGitAsync(projectPath, ['init', '--bare', '--quiet', remotePath]);
+    await runGitAsync(projectPath, ['remote', 'add', 'origin', remotePath]);
+    await writeFile(join(projectPath, 'package.json'), '{"name":"demo"}\n');
+    await writeFile(join(projectPath, 'release*.txt'), 'authorized\n');
+    await writeFile(join(projectPath, 'release-copy.txt'), 'not authorized\n');
+
+    const paths = ['package.json', 'release*.txt'];
+    const commitSha = await createInitialGitCommitAsync(
+      projectPath,
+      'chore: initialize repository',
+      'release/initial',
+      paths,
+    );
+    const state = await inspectInitialGitPublicationAsync(projectPath, paths);
+
+    expect(state).toMatchObject({
+      localBranch: 'release/initial',
+      headCommitSha: commitSha,
+      historyCommitCount: 1,
+      headCommitMessage: 'chore: initialize repository',
+      headCommitPaths: ['package.json', 'release*.txt'],
+      headMatchesAuthorizedFiles: true,
+      stagedPaths: [],
+      remoteBranches: {},
+    });
+    expect(await runGitAsync(projectPath, ['show', '--format=', '--name-only', 'HEAD'])).toBe(
+      'package.json\nrelease*.txt\n',
+    );
+
+    await writeFile(join(projectPath, 'package.json'), '{"name":"changed"}\n');
+
+    expect(
+      (await inspectInitialGitPublicationAsync(projectPath, paths)).headMatchesAuthorizedFiles,
+    ).toBe(false);
+  } finally {
+    await rm(projectPath, { recursive: true, force: true });
+  }
+});
+
 /*** Assert that a local Git inspection failure is preserved exactly. */
 async function expectFailureAsync(operation: Promise<unknown>, message: string): Promise<void> {
   try {
@@ -223,6 +277,22 @@ async function expectFailureAsync(operation: Promise<unknown>, message: string):
     return;
   }
   throw new Error(`Expected failure: ${message}`);
+}
+
+/** Run native Git against the task-owned fixture repository without a shell. */
+async function runGitAsync(projectPath: string, args: readonly string[]): Promise<string> {
+  const process = Bun.spawn(['git', ...args], {
+    cwd: projectPath,
+    stdout: 'pipe',
+    stderr: 'pipe',
+  });
+  const [stdout, stderr, exitCode] = await Promise.all([
+    new Response(process.stdout).text(),
+    new Response(process.stderr).text(),
+    process.exited,
+  ]);
+  if (exitCode !== 0) throw new Error(`git ${args.join(' ')} failed: ${stderr}`);
+  return stdout;
 }
 
 function createVerificationGateway(tree: readonly Record<string, unknown>[]) {
