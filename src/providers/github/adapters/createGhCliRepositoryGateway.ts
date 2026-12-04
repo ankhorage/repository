@@ -26,8 +26,11 @@ import {
   readGitHubRepositoryTextAsync,
 } from './readGitHubRepositoryContentsAsync.js';
 import {
+  createInitialGitCommitAsync,
   initializeLocalGitRepositoryAsync,
+  inspectInitialGitPublicationAsync,
   inspectLocalGitRepositoryAsync,
+  pushInitialGitBranchAsync,
   reconcileGitHubRepositoryMetadataAsync,
   setLocalGitOriginAsync,
 } from './reconcileGitHubRepositoryAsync.js';
@@ -51,7 +54,10 @@ export function createGhCliRepositoryGateway(
   return {
     ...createSnapshotGateway(runner),
     inspectLocalRepositoryAsync: inspectLocalGitRepositoryAsync,
+    inspectInitialGitPublicationAsync,
     initializeLocalRepositoryAsync: initializeLocalGitRepositoryAsync,
+    createInitialGitCommitAsync,
+    pushInitialGitBranchAsync,
     setOriginAsync: setLocalGitOriginAsync,
     reconcileRepositoryMetadataAsync: (target, desired) =>
       reconcileGitHubRepositoryMetadataAsync(runner, target, desired),

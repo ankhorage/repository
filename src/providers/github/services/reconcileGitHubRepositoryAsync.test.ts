@@ -20,6 +20,10 @@ const unexpectedSnapshotMethods = {
   verifyPublishedSnapshotAsync: () => Promise.reject(new Error('Unexpected snapshot verify.')),
   setDefaultBranchAsync: () => Promise.reject(new Error('Unexpected default branch mutation.')),
   deleteBootstrapAsync: () => Promise.reject(new Error('Unexpected bootstrap cleanup.')),
+  inspectInitialGitPublicationAsync: () =>
+    Promise.reject(new Error('Unexpected initial Git publication inspection.')),
+  createInitialGitCommitAsync: () => Promise.reject(new Error('Unexpected initial Git commit.')),
+  pushInitialGitBranchAsync: () => Promise.reject(new Error('Unexpected initial Git push.')),
 };
 
 interface TestRemote {
