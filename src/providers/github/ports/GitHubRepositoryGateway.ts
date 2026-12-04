@@ -36,6 +36,16 @@ interface LocalGitRepository {
   readonly pushOriginUrls: readonly string[];
 }
 
+export interface GitInitialPublicationState {
+  readonly identityConfigured: boolean;
+  readonly headCommitSha?: string;
+  readonly historyCommitCount: number;
+  readonly headCommitMessage?: string;
+  readonly headCommitPaths: readonly string[];
+  readonly stagedPaths: readonly string[];
+  readonly remoteBranches: Readonly<Record<string, string>>;
+}
+
 export interface GitHubBootstrap {
   readonly commitSha: string;
   readonly branch: 'ankh-bootstrap';
@@ -80,4 +90,11 @@ export interface GitHubRepositoryReconciliationGateway extends GitHubRepositoryG
       readonly settings?: GitHubRepositorySettings;
     },
   ): Promise<void>;
+  inspectInitialGitPublicationAsync(projectPath: string): Promise<GitInitialPublicationState>;
+  createInitialGitCommitAsync(
+    projectPath: string,
+    message: string,
+    paths: readonly string[],
+  ): Promise<string>;
+  pushInitialGitBranchAsync(projectPath: string, branch: string, commitSha: string): Promise<void>;
 }

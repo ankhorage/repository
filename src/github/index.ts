@@ -1,5 +1,7 @@
 export type { GitHubAuthenticatedUserRepositoryInventoryOptions } from '../providers/github/definitions/GitHubAuthenticatedUserRepositoryInventoryOptions.js';
 export type { GitHubAuthenticatedUserRepositoryInventoryResult } from '../providers/github/definitions/GitHubAuthenticatedUserRepositoryInventoryResult.js';
+export type { GitHubInitialGitPublicationOptions } from '../providers/github/definitions/GitHubInitialGitPublicationOptions.js';
+export type { GitHubInitialGitPublicationResult } from '../providers/github/definitions/GitHubInitialGitPublicationResult.js';
 export type { GitHubRepositoryBranchDiscoveryOptions } from '../providers/github/definitions/GitHubRepositoryBranchDiscoveryOptions.js';
 export type { GitHubRepositoryBranchDiscoveryResult } from '../providers/github/definitions/GitHubRepositoryBranchDiscoveryResult.js';
 export type { GitHubRepositoryConnectionOptions } from '../providers/github/definitions/GitHubRepositoryConnectionOptions.js';
@@ -38,5 +40,6 @@ export { discoverGitHubAuthenticatedUserRepositoriesAsync } from '../providers/g
 export { discoverGitHubRepositoriesAsync } from '../providers/github/services/discoverGitHubRepositoriesAsync.js';
 export { discoverGitHubRepositoryBranchesAsync } from '../providers/github/services/discoverGitHubRepositoryBranchesAsync.js';
 export { materializeGitHubRepositoryAsync } from '../providers/github/services/materializeGitHubRepositoryAsync.js';
+export { publishInitialGitRepositoryAsync } from '../providers/github/services/publishInitialGitRepositoryAsync.js';
 export { reconcileGitHubRepositoryAsync } from '../providers/github/services/reconcileGitHubRepositoryAsync.js';
 export { resolveGitHubRepositoryRevisionAsync } from '../providers/github/services/resolveGitHubRepositoryRevisionAsync.js';

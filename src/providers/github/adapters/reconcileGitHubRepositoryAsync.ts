@@ -1,7 +1,11 @@
 import { spawn } from 'node:child_process';
+import { lstat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
-import type { GitHubRepositoryTarget } from '../ports/GitHubRepositoryGateway.js';
+import type {
+  GitHubRepositoryTarget,
+  GitInitialPublicationState,
+} from '../ports/GitHubRepositoryGateway.js';
 import type { GhResult, GhRunner } from './createGhCliRepositoryGateway.js';
 import { sanitizeGhError } from './ghCliJson.js';
 
@@ -50,6 +54,89 @@ export async function setLocalGitOriginAsync(projectPath: string, url: string): 
   await runGitAsync(projectPath, ['remote', 'add', 'origin', url]);
 }
 
+/*** Inspect native initial-publication recovery state without changing the worktree or remote. */
+export async function inspectInitialGitPublicationAsync(
+  projectPath: string,
+): Promise<GitInitialPublicationState> {
+  const [identityConfigured, stagedPaths, remoteBranches, head] = await Promise.all([
+    hasGitIdentityAsync(projectPath),
+    readGitPathsAsync(projectPath, ['diff', '--cached', '--name-only', '-z']),
+    readRemoteBranchesAsync(projectPath),
+    readHeadAsync(projectPath),
+  ]);
+  if (head === undefined) {
+    return {
+      identityConfigured,
+      historyCommitCount: 0,
+      headCommitPaths: [],
+      stagedPaths,
+      remoteBranches,
+    };
+  }
+  const [historyCommitCount, headCommitMessage, headCommitPaths] = await Promise.all([
+    readHistoryCommitCountAsync(projectPath),
+    runGitAsync(projectPath, ['log', '-1', '--format=%B']).then((result) => result.stdout.trim()),
+    readGitPathsAsync(projectPath, [
+      'diff-tree',
+      '--no-commit-id',
+      '--name-only',
+      '-r',
+      '-z',
+      'HEAD',
+    ]),
+  ]);
+  return {
+    identityConfigured,
+    headCommitSha: head,
+    historyCommitCount,
+    headCommitMessage,
+    headCommitPaths,
+    stagedPaths,
+    remoteBranches,
+  };
+}
+
+/*** Stage only the validated allowlist and create one native initial commit. */
+export async function createInitialGitCommitAsync(
+  projectPath: string,
+  message: string,
+  paths: readonly string[],
+): Promise<string> {
+  await assertAuthorizedFilesAsync(projectPath, paths);
+  await runGitAsync(projectPath, ['add', '--', ...paths]);
+  const stagedPaths = await readGitPathsAsync(projectPath, [
+    'diff',
+    '--cached',
+    '--name-only',
+    '-z',
+  ]);
+  if (!samePaths(stagedPaths, paths)) {
+    throw new Error('Staged files do not match the authorized initial publication paths.');
+  }
+  await runGitAsync(projectPath, ['commit', '-m', message]);
+  return (await runGitAsync(projectPath, ['rev-parse', 'HEAD'])).stdout.trim();
+}
+
+/*** Reject directory and symbolic-link pathspecs before staging can widen the authorized file set. */
+async function assertAuthorizedFilesAsync(
+  projectPath: string,
+  paths: readonly string[],
+): Promise<void> {
+  const stats = await Promise.all(paths.map((path) => lstat(resolve(projectPath, path))));
+  if (stats.some((entry) => !entry.isFile())) {
+    throw new Error('Initial publication paths must each identify a regular file.');
+  }
+}
+
+/*** Push one exact commit to the selected initial branch without force semantics. */
+export async function pushInitialGitBranchAsync(
+  projectPath: string,
+  branch: string,
+  commitSha: string,
+): Promise<void> {
+  await runGitAsync(projectPath, ['push', 'origin', `${commitSha}:refs/heads/${branch}`]);
+}
+
 /*** Reconcile only requested repository metadata and preserve every other GitHub setting. */
 export async function reconcileGitHubRepositoryMetadataAsync(
   runner: GhRunner,
@@ -91,6 +178,70 @@ export async function reconcileGitHubRepositoryMetadataAsync(
 /*** Run one local Git command without shell interpolation. */
 function runGitAsync(projectPath: string, args: readonly string[]): Promise<GhResult> {
   return runProcessAsync('git', ['-C', projectPath, ...args]);
+}
+
+/*** Check that Git can resolve the configured author identity without revealing its values. */
+async function hasGitIdentityAsync(projectPath: string): Promise<boolean> {
+  try {
+    await runGitAsync(projectPath, ['var', 'GIT_AUTHOR_IDENT']);
+    return true;
+  } catch (error) {
+    if (error instanceof Error && error.message.includes('Author identity unknown')) return false;
+    throw error;
+  }
+}
+
+/*** Read a missing HEAD as initial state while preserving all unrelated Git failures. */
+async function readHeadAsync(projectPath: string): Promise<string | undefined> {
+  try {
+    return (await runGitAsync(projectPath, ['rev-parse', '--verify', 'HEAD'])).stdout.trim();
+  } catch (error) {
+    if (error instanceof Error && error.message.includes('Needed a single revision'))
+      return undefined;
+    throw error;
+  }
+}
+
+/*** Read a null-delimited Git path list exactly as Git reports it. */
+async function readGitPathsAsync(
+  projectPath: string,
+  args: readonly string[],
+): Promise<readonly string[]> {
+  return (await runGitAsync(projectPath, args)).stdout
+    .split('\0')
+    .filter((path) => path.length > 0);
+}
+
+/*** Count local commits only after a HEAD is known to exist. */
+async function readHistoryCommitCountAsync(projectPath: string): Promise<number> {
+  const count = Number(
+    (await runGitAsync(projectPath, ['rev-list', '--count', 'HEAD'])).stdout.trim(),
+  );
+  if (!Number.isSafeInteger(count) || count < 1)
+    throw new Error('Git returned an invalid history count.');
+  return count;
+}
+
+/*** Read every remote branch SHA before publication so no history can be overwritten. */
+async function readRemoteBranchesAsync(
+  projectPath: string,
+): Promise<Readonly<Record<string, string>>> {
+  const output = (await runGitAsync(projectPath, ['ls-remote', '--heads', 'origin'])).stdout;
+  const entries = output
+    .split('\n')
+    .filter((line) => line.length > 0)
+    .map((line) => line.split('\t'));
+  if (entries.some(([sha, ref]) => !sha || !ref?.startsWith('refs/heads/'))) {
+    throw new Error('Git returned an invalid remote branch reference.');
+  }
+  return Object.fromEntries(
+    entries.map(([sha, ref]) => [ref?.slice('refs/heads/'.length) ?? '', sha ?? '']),
+  );
+}
+
+/*** Compare Git path sets while preserving the caller's explicit authorization semantics. */
+function samePaths(actual: readonly string[], expected: readonly string[]): boolean {
+  return actual.length === expected.length && actual.every((path) => expected.includes(path));
 }
 
 /*** Resolve the exact Git root and reject inspection failures that are not an absent repository. */

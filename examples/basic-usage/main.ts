@@ -1,30 +1,23 @@
 /***
- * Connect a project folder to its source repository.
+ * Reconcile and natively publish a project folder to its source repository.
  *
- * This example creates a missing GitHub repository, publishes the project snapshot, and reports
- * whether the repository is ready for use.
+ * Devtools validates the initial file list before this call. Repository reconciles the selected
+ * GitHub repository, stages only those paths, creates a native commit, and verifies the branch
+ * head without using snapshot publication.
  *
  * @title Connect a repository
  * @usage
  * @readme
  */
-import { connectRepositoryAsync } from '@ankhorage/repository';
+import { publishInitialGitRepositoryAsync } from '@ankhorage/repository/github';
 
-const result = await connectRepositoryAsync({
+const result = await publishInitialGitRepositoryAsync({
   projectPath: './my-project',
-  repository: {
-    provider: 'github',
-    owner: 'ankhorage',
-    name: 'my-project',
-    url: 'https://github.com/ankhorage/my-project',
-    defaultBranch: 'main',
-  },
-  visibility: 'private',
+  owner: 'ankhorage',
+  name: 'my-project',
+  branch: 'main',
+  commitMessage: 'chore: initialize repository',
+  paths: ['package.json', 'src/index.ts'],
 });
 
-if (result.status === 'conflict' || result.status === 'recoverable-failure') {
-  console.error(`${result.status}: ${result.message}`);
-  process.exitCode = 1;
-} else {
-  console.log(JSON.stringify(result));
-}
+console.log(JSON.stringify(result));
