@@ -1,5 +1,11 @@
 # @ankhorage/repository
 
+## 0.14.4
+
+### Patch Changes
+
+- bcc9efb: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.14.3
 
 ### Patch Changes
