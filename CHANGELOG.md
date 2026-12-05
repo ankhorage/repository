@@ -1,5 +1,11 @@
 # @ankhorage/repository
 
+## 0.14.3
+
+### Patch Changes
+
+- 60edac2: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.14.2
 
 ### Patch Changes
