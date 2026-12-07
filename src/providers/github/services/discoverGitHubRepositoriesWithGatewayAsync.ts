@@ -28,7 +28,7 @@ export async function discoverGitHubRepositoriesWithGatewayAsync(
       )
     : undefined;
   return {
-    owner,
+    owner: { login: owner.login, type: owner.type, url: owner.url },
     repositories,
     repositoryOptions: repositories.map((repository) => ({
       label: repository.name,

@@ -100,6 +100,7 @@ async function resolveOwnerAsync(
     );
   }
   return {
+    id: String(requirePositiveSafeInteger(record.id, 'owner ID')),
     login: requireString(record.login, 'owner login'),
     type: type === 'Organization' ? 'organization' : 'user',
     url: requireString(record.html_url, 'owner URL'),
@@ -116,7 +117,11 @@ async function listOwnerRepositoriesAsync(
   return listRepositoriesAsync(
     requestJsonResponseAsync,
     `${API_ORIGIN}/${route}/${encodeURIComponent(owner.login)}/repos?per_page=100&type=all&sort=full_name&direction=asc`,
-    { path: `/${route}/${encodeURIComponent(owner.login)}/repos` },
+    {
+      path: `/${route}/${encodeURIComponent(owner.login)}/repos`,
+      organizationPath:
+        owner.type === 'organization' ? `/organizations/${owner.id}/repos` : undefined,
+    },
     signal,
   );
 }
@@ -179,16 +184,9 @@ async function listRepositoriesAsync(
 /** Parse one listed repository without exposing API-only response data to callers. */
 function parseDiscoveredRepository(value: unknown): GitHubDiscoveredRepository {
   const record = requireRecord(value, 'repository');
-  const { id } = record;
-  if (typeof id !== 'number' || !Number.isSafeInteger(id) || id < 1) {
-    throw new GitHubRepositoryDiscoveryError(
-      'api-failure',
-      'GitHub returned an invalid repository ID.',
-    );
-  }
   const owner = requireRecord(record.owner, 'repository owner');
   return {
-    id: String(id),
+    id: String(requirePositiveSafeInteger(record.id, 'repository ID')),
     name: requireString(record.name, 'repository name'),
     owner: requireString(owner.login, 'repository owner login'),
     url: requireString(record.html_url, 'repository URL'),
@@ -213,7 +211,7 @@ function nextPageUrl(
   const url = new URL(match[1]);
   if (
     url.origin !== API_ORIGIN ||
-    url.pathname !== pagination.path ||
+    (url.pathname !== pagination.path && url.pathname !== pagination.organizationPath) ||
     !hasExpectedPaginationFilters(url, pagination.filters) ||
     pageNumber(url) <= previousPage
   ) {
@@ -251,7 +249,19 @@ function pageNumber(url: URL): number {
 
 interface RepositoryPagination {
   readonly path: string;
+  readonly organizationPath?: string;
   readonly filters?: Readonly<Record<string, string>>;
+}
+
+/*** Require a positive GitHub numeric resource identifier before trusting its canonical path. */
+function requirePositiveSafeInteger(value: unknown, subject: string): number {
+  if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < 1) {
+    throw new GitHubRepositoryDiscoveryError(
+      'api-failure',
+      `GitHub returned an invalid ${subject}.`,
+    );
+  }
+  return value;
 }
 
 /** Map GitHub's documented repository visibility fields without misclassifying internal repositories. */

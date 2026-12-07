@@ -59,7 +59,7 @@ test('keeps public GitHub entrypoints request-scoped across user and anonymous o
 function responseForUrl(url: string): Response {
   if (url.includes('/users') && url.includes('/repos')) return Response.json([]);
   if (url.includes('/users/'))
-    return Response.json({ login: url.split('/').at(-1), type: 'User', html_url: url });
+    return Response.json({ id: 1, login: url.split('/').at(-1), type: 'User', html_url: url });
   if (url.includes('/commits/'))
     return Response.json({ sha: 'commit-sha', commit: { tree: { sha: 'tree-sha' } } });
   if (url.includes('/git/trees/'))

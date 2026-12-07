@@ -61,6 +61,7 @@ function createGateway(requests: string[]): GitHubRepositoryDiscoveryGateway {
     resolveOwnerAsync: (owner) => {
       requests.push(owner);
       return Promise.resolve({
+        id: '261310314',
         login: 'Ankhorage',
         type: 'organization',
         url: 'https://github.com/Ankhorage',
