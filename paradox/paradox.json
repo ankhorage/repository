@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.14.6",
+      "value": "v0.14.7",
       "color": "cb3837"
     },
     {
@@ -3077,7 +3077,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/provider/createRepositoryRuntimeProvider.test.ts",
-        "line": 148,
+        "line": 149,
         "column": 1
       }
     },
@@ -3880,7 +3880,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpRepositoryDiscoveryGateway.ts",
-        "line": 110,
+        "line": 111,
         "column": 1
       }
     },
@@ -3891,7 +3891,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpRepositoryDiscoveryGateway.ts",
-        "line": 125,
+        "line": 130,
         "column": 1
       }
     },
@@ -3902,7 +3902,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpRepositoryDiscoveryGateway.ts",
-        "line": 138,
+        "line": 143,
         "column": 1
       }
     },
@@ -3913,7 +3913,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpRepositoryDiscoveryGateway.ts",
-        "line": 180,
+        "line": 185,
         "column": 1
       }
     },
@@ -3924,7 +3924,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpRepositoryDiscoveryGateway.ts",
-        "line": 200,
+        "line": 198,
         "column": 1
       }
     },
@@ -3935,7 +3935,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpRepositoryDiscoveryGateway.ts",
-        "line": 205,
+        "line": 203,
         "column": 1
       }
     },
@@ -3946,7 +3946,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpRepositoryDiscoveryGateway.ts",
-        "line": 229,
+        "line": 227,
         "column": 1
       }
     },
@@ -3957,7 +3957,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpRepositoryDiscoveryGateway.ts",
-        "line": 247,
+        "line": 245,
+        "column": 1
+      }
+    },
+    {
+      "name": "requirePositiveSafeInteger",
+      "description": "Require a positive GitHub numeric resource identifier before trusting its canonical path.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/adapters/createGitHubHttpRepositoryDiscoveryGateway.ts",
+        "line": 257,
         "column": 1
       }
     },
@@ -3968,7 +3979,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpRepositoryDiscoveryGateway.ts",
-        "line": 258,
+        "line": 268,
         "column": 1
       }
     },
@@ -3979,7 +3990,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpRepositoryDiscoveryGateway.ts",
-        "line": 271,
+        "line": 281,
         "column": 1
       }
     },
@@ -3990,7 +4001,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpRepositoryDiscoveryGateway.ts",
-        "line": 281,
+        "line": 291,
         "column": 1
       }
     },
@@ -4001,7 +4012,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpRepositoryDiscoveryGateway.ts",
-        "line": 289,
+        "line": 299,
         "column": 1
       }
     },
@@ -4034,7 +4045,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpRepositoryReadGateway.test.ts",
-        "line": 207,
+        "line": 214,
         "column": 1
       }
     },
@@ -4045,7 +4056,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpRepositoryReadGateway.test.ts",
-        "line": 211,
+        "line": 218,
         "column": 1
       }
     },
@@ -4056,7 +4067,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpRepositoryReadGateway.test.ts",
-        "line": 219,
+        "line": 226,
         "column": 1
       }
     },
@@ -4067,7 +4078,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpRepositoryReadGateway.test.ts",
-        "line": 225,
+        "line": 232,
         "column": 1
       }
     },
@@ -4078,7 +4089,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpRepositoryReadGateway.test.ts",
-        "line": 261,
+        "line": 268,
         "column": 1
       }
     },
@@ -8185,6 +8196,12 @@
         "sourcePath": "src/providers/github/adapters/createGitHubHttpRepositoryDiscoveryGateway.test.ts"
       },
       {
+        "fromSymbol": "src/providers/github/adapters/createGitHubHttpRepositoryDiscoveryGateway.test.ts",
+        "toSymbol": "listOwnerRepositoriesAsync",
+        "callExpression": "gateway.listOwnerRepositoriesAsync",
+        "sourcePath": "src/providers/github/adapters/createGitHubHttpRepositoryDiscoveryGateway.test.ts"
+      },
+      {
         "fromSymbol": "resolveOwnerAsync",
         "toSymbol": "resolveOwnerAsync",
         "callExpression": "resolveOwnerAsync",
@@ -8251,6 +8268,12 @@
         "sourcePath": "src/providers/github/adapters/createGitHubHttpRepositoryDiscoveryGateway.ts"
       },
       {
+        "fromSymbol": "resolveOwnerAsync",
+        "toSymbol": "requirePositiveSafeInteger",
+        "callExpression": "requirePositiveSafeInteger",
+        "sourcePath": "src/providers/github/adapters/createGitHubHttpRepositoryDiscoveryGateway.ts"
+      },
+      {
         "fromSymbol": "listOwnerRepositoriesAsync",
         "toSymbol": "listRepositoriesAsync",
         "callExpression": "listRepositoriesAsync",
@@ -8290,6 +8313,12 @@
         "fromSymbol": "parseDiscoveredRepository",
         "toSymbol": "requireRecord",
         "callExpression": "requireRecord",
+        "sourcePath": "src/providers/github/adapters/createGitHubHttpRepositoryDiscoveryGateway.ts"
+      },
+      {
+        "fromSymbol": "parseDiscoveredRepository",
+        "toSymbol": "requirePositiveSafeInteger",
+        "callExpression": "requirePositiveSafeInteger",
         "sourcePath": "src/providers/github/adapters/createGitHubHttpRepositoryDiscoveryGateway.ts"
       },
       {
