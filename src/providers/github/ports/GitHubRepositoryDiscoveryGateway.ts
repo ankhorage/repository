@@ -1,4 +1,5 @@
 export interface GitHubRepositoryOwner {
+  readonly id: string;
   readonly login: string;
   readonly type: 'organization' | 'user';
   readonly url: string;

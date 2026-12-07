@@ -51,6 +51,7 @@ test('resolves an organization and returns every sorted repository page', async 
   const repositories = await gateway.listOwnerRepositoriesAsync(owner);
 
   expect(owner).toEqual({
+    id: '261310314',
     login: 'Ankhorage',
     type: 'organization',
     url: 'https://github.com/Ankhorage',
@@ -71,7 +72,11 @@ test('resolves an organization and returns every sorted repository page', async 
       visibility: 'public',
     },
   ]);
-  expect(urls).toHaveLength(3);
+  expect(urls).toEqual([
+    'https://api.github.com/users/ankhorage',
+    'https://api.github.com/orgs/Ankhorage/repos?per_page=100&type=all&sort=full_name&direction=asc',
+    'https://api.github.com/organizations/261310314/repos?per_page=100&type=all&sort=full_name&direction=asc&page=2',
+  ]);
 });
 
 test('retries a GitHub rate limit and returns a stable rate-limit error after its retry budget', async () => {
@@ -83,6 +88,7 @@ test('retries a GitHub rate limit and returns a stable rate-limit error after it
         calls === 1
           ? new Response('', { status: 429, headers: { 'retry-after': '0' } })
           : Response.json({
+              id: 261310314,
               login: 'Ankhorage',
               type: 'Organization',
               html_url: 'https://github.com/Ankhorage',
@@ -155,6 +161,7 @@ test('retries a secondary rate limit but does not retry a permission-only 403', 
         secondaryCalls === 1
           ? new Response('', { status: 403, headers: { 'retry-after': '0' } })
           : Response.json({
+              id: 261310314,
               login: 'Ankhorage',
               type: 'Organization',
               html_url: 'https://github.com/Ankhorage',
@@ -265,6 +272,7 @@ function createDiscoveryFetchFixture(urls: string[]): typeof fetch {
     if (url.endsWith('/users/ankhorage')) {
       return Promise.resolve(
         Response.json({
+          id: 261310314,
           login: 'Ankhorage',
           type: 'Organization',
           html_url: 'https://github.com/Ankhorage',
@@ -297,7 +305,7 @@ function createDiscoveryFetchFixture(urls: string[]): typeof fetch {
         ],
         {
           headers: {
-            link: '<https://api.github.com/orgs/Ankhorage/repos?per_page=100&type=all&sort=full_name&direction=asc&page=2>; rel="next"',
+            link: '<https://api.github.com/organizations/261310314/repos?per_page=100&type=all&sort=full_name&direction=asc&page=2>; rel="next"',
           },
         },
       ),
