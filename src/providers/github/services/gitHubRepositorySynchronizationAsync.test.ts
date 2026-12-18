@@ -127,7 +127,7 @@ test('fast-forwards a clean branch from the known base but rejects diverged inbo
   });
 
   expect(result).toEqual({ branch: 'main', status: 'fast-forwarded', commitSha: remoteCommitSha });
-  expect(calls).toEqual(['inspect:main', 'fast-forward:main', 'inspect:main']);
+  expect(calls).toEqual(['inspect:main', `fast-forward:main:${remoteCommitSha}`, 'inspect:main']);
 
   const divergentCalls: string[] = [];
   await expectFailureAsync(
@@ -137,6 +137,27 @@ test('fast-forwards a clean branch from the known base but rejects diverged inbo
     'Remote history diverged from the local branch; resolve conflicts before pull.',
   );
   expect(divergentCalls).toEqual(['inspect:main']);
+});
+
+test('rejects an unreviewed inbound remote commit before requesting a fast-forward', async () => {
+  const calls: string[] = [];
+  const changedRemoteCommitSha = 'd'.repeat(40);
+
+  await expectFailureAsync(
+    pullGitHubRepositoryAsync(pullOptions, {
+      gateway: createGateway(calls, [
+        {
+          ...cleanState,
+          remoteCommitSha: changedRemoteCommitSha,
+          mergeBaseCommitSha: baseCommitSha,
+          relation: 'behind',
+        },
+      ]),
+    }),
+    'Inbound remote revision no longer matches the reviewed commit.',
+  );
+
+  expect(calls).toEqual(['inspect:main']);
 });
 
 const checkpointOptions = {
@@ -151,7 +172,8 @@ const pullOptions = {
   projectPath: '/workspace/demo',
   branch: 'main',
   expectedLocalCommitSha: baseCommitSha,
-  expectedRemoteCommitSha: baseCommitSha,
+  expectedSharedBaseCommitSha: baseCommitSha,
+  expectedRemoteCommitSha: remoteCommitSha,
 };
 
 const cleanState: GitRepositorySynchronizationState = {
@@ -186,9 +208,9 @@ function createGateway(
       calls.push(`push:${branch}:${commitSha}`);
       return Promise.resolve();
     },
-    fastForwardGitBranchAsync: (_projectPath, branch) => {
-      calls.push(`fast-forward:${branch}`);
-      return Promise.resolve(remoteCommitSha);
+    fastForwardGitBranchAsync: (_projectPath, branch, commitSha) => {
+      calls.push(`fast-forward:${branch}:${commitSha}`);
+      return Promise.resolve(commitSha);
     },
   };
 }

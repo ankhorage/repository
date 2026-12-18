@@ -5,7 +5,7 @@ import type { GitHubRepositoryPullOptions } from '../definitions/GitHubRepositor
 import type { GitHubRepositoryPullResult } from '../definitions/GitHubRepositoryPullResult.js';
 import type { GitHubRepositorySynchronizationGateway } from '../ports/GitHubRepositoryGateway.js';
 
-/*** Fast-forward a clean branch only when its shared base proves remote changes cannot conflict. */
+/*** Fast-forward a clean branch only to the reviewed inbound commit sharing the expected base. */
 export async function pullGitHubRepositoryAsync(
   options: GitHubRepositoryPullOptions,
   dependencies: { readonly gateway?: GitHubRepositorySynchronizationGateway } = {},
@@ -22,19 +22,29 @@ export async function pullGitHubRepositoryAsync(
       commitSha: options.expectedLocalCommitSha,
     };
   }
-  const commitSha = await gateway.fastForwardGitBranchAsync(projectPath, options.branch);
+  const commitSha = await gateway.fastForwardGitBranchAsync(
+    projectPath,
+    options.branch,
+    options.expectedRemoteCommitSha,
+  );
   const after = await gateway.inspectGitSynchronizationAsync(projectPath, options.branch);
-  if (commitSha !== after.remoteCommitSha || after.relation !== 'equal') {
+  if (
+    commitSha !== options.expectedRemoteCommitSha ||
+    after.localCommitSha !== options.expectedRemoteCommitSha ||
+    after.remoteCommitSha !== options.expectedRemoteCommitSha ||
+    after.relation !== 'equal'
+  ) {
     throw new Error('Remote branch changed during controlled pull.');
   }
   return { branch: options.branch, status: 'fast-forwarded', commitSha };
 }
 
-/*** Validate a known local and remote revision pair before inspecting inbound history. */
+/*** Validate known local, shared-base, and reviewed inbound revisions before inspecting history. */
 function assertPullOptions(options: GitHubRepositoryPullOptions): void {
   if (!isGitBranch(options.branch)) throw new Error('GitHub branch is invalid.');
   if (
     !isGitCommitSha(options.expectedLocalCommitSha) ||
+    !isGitCommitSha(options.expectedSharedBaseCommitSha) ||
     !isGitCommitSha(options.expectedRemoteCommitSha)
   ) {
     throw new Error('Expected Git commit SHA is invalid.');
@@ -53,7 +63,10 @@ function assertPullState(
   if (state.localCommitSha !== options.expectedLocalCommitSha) {
     throw new Error('Local revision no longer matches the expected pull base.');
   }
-  if (state.mergeBaseCommitSha !== options.expectedRemoteCommitSha) {
+  if (state.remoteCommitSha !== options.expectedRemoteCommitSha) {
+    throw new Error('Inbound remote revision no longer matches the reviewed commit.');
+  }
+  if (state.mergeBaseCommitSha !== options.expectedSharedBaseCommitSha) {
     throw new Error('Remote history no longer shares the expected pull base.');
   }
   if (!state.worktreeClean || state.hasStagedChanges) {
@@ -69,7 +82,7 @@ function assertPullState(
       'Local branch is ahead of the remote branch; push or resolve divergence before pull.',
     );
   }
-  if (state.relation === undefined || state.remoteCommitSha === undefined) {
+  if (state.relation === undefined) {
     throw new Error('Remote branch is unavailable for controlled pull.');
   }
 }

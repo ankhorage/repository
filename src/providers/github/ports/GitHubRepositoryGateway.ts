@@ -127,5 +127,9 @@ export interface GitHubRepositorySynchronizationGateway {
     paths: readonly string[],
   ): Promise<string>;
   pushGitCheckpointAsync(projectPath: string, branch: string, commitSha: string): Promise<void>;
-  fastForwardGitBranchAsync(projectPath: string, branch: string): Promise<string>;
+  fastForwardGitBranchAsync(
+    projectPath: string,
+    branch: string,
+    commitSha: string,
+  ): Promise<string>;
 }

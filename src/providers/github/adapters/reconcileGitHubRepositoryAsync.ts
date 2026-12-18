@@ -207,12 +207,13 @@ export async function pushGitCheckpointAsync(
   await runGitAsync(projectPath, ['push', 'origin', `${commitSha}:refs/heads/${branch}`]);
 }
 
-/*** Fast-forward only after the caller has rejected dirty, divergent, or conflicting state. */
+/*** Fast-forward only to the caller-approved immutable commit after validating synchronization state. */
 export async function fastForwardGitBranchAsync(
   projectPath: string,
-  branch: string,
+  _branch: string,
+  commitSha: string,
 ): Promise<string> {
-  await runGitAsync(projectPath, ['merge', '--ff-only', `refs/remotes/origin/${branch}`]);
+  await runGitAsync(projectPath, ['merge', '--ff-only', commitSha]);
   return (await runGitAsync(projectPath, ['rev-parse', 'HEAD'])).stdout.trim();
 }
 
