@@ -8,6 +8,7 @@ import type {
   GitHubRemoteRepository,
   GitHubRepositoryGateway,
   GitHubRepositoryReconciliationGateway,
+  GitHubRepositorySynchronizationGateway,
   GitHubRepositoryTarget,
 } from '../ports/GitHubRepositoryGateway.js';
 import {
@@ -27,10 +28,14 @@ import {
 } from './readGitHubRepositoryContentsAsync.js';
 import {
   createInitialGitCommitAsync,
+  createGitCheckpointAsync,
+  fastForwardGitBranchAsync,
+  inspectGitSynchronizationAsync,
   initializeLocalGitRepositoryAsync,
   inspectInitialGitPublicationAsync,
   inspectLocalGitRepositoryAsync,
   pushInitialGitBranchAsync,
+  pushGitCheckpointAsync,
   reconcileGitHubRepositoryMetadataAsync,
   setLocalGitOriginAsync,
 } from './reconcileGitHubRepositoryAsync.js';
@@ -50,14 +55,18 @@ const bootstrapMarker = 'ankhorage bootstrap marker';
 /** Create the GitHub gateway backed exclusively by the local `gh` executable. */
 export function createGhCliRepositoryGateway(
   runner: GhRunner = createGhRunner(),
-): GitHubRepositoryReconciliationGateway {
+): GitHubRepositoryReconciliationGateway & GitHubRepositorySynchronizationGateway {
   return {
     ...createSnapshotGateway(runner),
     inspectLocalRepositoryAsync: inspectLocalGitRepositoryAsync,
     inspectInitialGitPublicationAsync,
     initializeLocalRepositoryAsync: initializeLocalGitRepositoryAsync,
     createInitialGitCommitAsync,
+    createGitCheckpointAsync,
+    inspectGitSynchronizationAsync,
     pushInitialGitBranchAsync,
+    pushGitCheckpointAsync,
+    fastForwardGitBranchAsync,
     setOriginAsync: setLocalGitOriginAsync,
     reconcileRepositoryMetadataAsync: (target, desired) =>
       reconcileGitHubRepositoryMetadataAsync(runner, target, desired),

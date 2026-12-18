@@ -10,4 +10,7 @@ test('exports public GitHub operations', () => {
   expect(github.discoverGitHubAuthenticatedUserRepositoriesAsync).toBeFunction();
   expect(github.reconcileGitHubRepositoryAsync).toBeFunction();
   expect(github.publishInitialGitRepositoryAsync).toBeFunction();
+  expect(github.checkpointGitHubRepositoryAsync).toBeFunction();
+  expect(github.pushGitHubRepositoryCheckpointAsync).toBeFunction();
+  expect(github.pullGitHubRepositoryAsync).toBeFunction();
 });

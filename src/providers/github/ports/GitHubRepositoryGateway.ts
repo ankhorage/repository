@@ -104,3 +104,28 @@ export interface GitHubRepositoryReconciliationGateway extends GitHubRepositoryG
   ): Promise<string>;
   pushInitialGitBranchAsync(projectPath: string, branch: string, commitSha: string): Promise<void>;
 }
+
+export interface GitRepositorySynchronizationState {
+  readonly localBranch?: string;
+  readonly localCommitSha?: string;
+  readonly remoteCommitSha?: string;
+  readonly mergeBaseCommitSha?: string;
+  readonly relation?: 'ahead' | 'behind' | 'diverged' | 'equal';
+  readonly hasStagedChanges: boolean;
+  readonly worktreeClean: boolean;
+}
+
+/*** Isolate native Git checkpoint, push, and fast-forward operations behind an explicit sync boundary. */
+export interface GitHubRepositorySynchronizationGateway {
+  inspectGitSynchronizationAsync(
+    projectPath: string,
+    branch: string,
+  ): Promise<GitRepositorySynchronizationState>;
+  createGitCheckpointAsync(
+    projectPath: string,
+    message: string,
+    paths: readonly string[],
+  ): Promise<string>;
+  pushGitCheckpointAsync(projectPath: string, branch: string, commitSha: string): Promise<void>;
+  fastForwardGitBranchAsync(projectPath: string, branch: string): Promise<string>;
+}
