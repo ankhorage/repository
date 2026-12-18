@@ -2,6 +2,7 @@ import { createGitHubHttpRepositoryReadGateway } from '../adapters/createGitHubH
 import type { GitHubAuthenticatedUserRepositoryInventoryOptions } from '../definitions/GitHubAuthenticatedUserRepositoryInventoryOptions.js';
 import type { GitHubAuthenticatedUserRepositoryInventoryResult } from '../definitions/GitHubAuthenticatedUserRepositoryInventoryResult.js';
 import { GitHubRepositoryDiscoveryError } from '../definitions/GitHubRepositoryDiscoveryResult.js';
+
 import { discoverGitHubAuthenticatedUserRepositoriesWithGatewayAsync } from './discoverGitHubAuthenticatedUserRepositoriesWithGatewayAsync.js';
 
 /***
@@ -26,7 +27,7 @@ export async function discoverGitHubAuthenticatedUserRepositoriesAsync(
 function requireUserAuthentication(
   options: GitHubAuthenticatedUserRepositoryInventoryOptions,
 ): GitHubAuthenticatedUserRepositoryInventoryOptions['authentication'] {
-  const authentication = (options as { readonly authentication?: unknown } | null)?.authentication;
+  const authentication = (options as null | { readonly authentication?: unknown })?.authentication;
   if (
     typeof authentication !== 'object' ||
     authentication === null ||

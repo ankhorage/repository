@@ -1,24 +1,24 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
   "compilerOptions": {
-    "target": "ES2022",
+    "baseUrl": ".",
+    "exactOptionalPropertyTypes": false,
+    "forceConsistentCasingInFileNames": true,
+    "ignoreDeprecations": "6.0",
     "lib": ["ES2022"],
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "strict": true,
-    "noUncheckedIndexedAccess": true,
-    "exactOptionalPropertyTypes": false,
-    "forceConsistentCasingInFileNames": true,
-    "skipLibCheck": true,
-    "verbatimModuleSyntax": true,
     "noEmit": true,
-    "ignoreDeprecations": "6.0",
-    "types": ["bun", "node"],
-    "baseUrl": ".",
+    "noUncheckedIndexedAccess": true,
     "paths": {
       "@ankhorage/repository": ["src/index.ts"]
-    }
+    },
+    "skipLibCheck": true,
+    "strict": true,
+    "target": "ES2022",
+    "types": ["bun", "node"],
+    "verbatimModuleSyntax": true
   },
-  "include": ["examples/**/*.ts", "eslint.examples.config.mjs"],
-  "exclude": ["dist", "node_modules"]
+  "exclude": ["dist", "node_modules"],
+  "include": ["examples/**/*.ts", "eslint.examples.config.mjs"]
 }

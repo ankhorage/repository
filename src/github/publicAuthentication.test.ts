@@ -9,9 +9,9 @@ import {
 test('keeps public GitHub entrypoints request-scoped across user and anonymous operations', async () => {
   const originalFetch = globalThis.fetch;
   const originalToken = process.env.GITHUB_TOKEN;
-  const requests: { readonly authorization: string | null; readonly url: string }[] = [];
+  const requests: { readonly authorization: null | string; readonly url: string }[] = [];
   process.env.GITHUB_TOKEN = 'ambient-server-token';
-  globalThis.fetch = ((input: string | URL | Request, init?: RequestInit) => {
+  globalThis.fetch = ((input: Request | string | URL, init?: RequestInit) => {
     const url = requestUrl(input);
     requests.push({ url, authorization: new Headers(init?.headers).get('authorization') });
     return Promise.resolve(responseForUrl(url));
@@ -19,15 +19,15 @@ test('keeps public GitHub entrypoints request-scoped across user and anonymous o
   try {
     await discoverGitHubRepositoriesAsync({
       source: 'user-a',
-      authentication: { kind: 'user', accessToken: 'token-a' },
+      authentication: { accessToken: 'token-a', kind: 'user' },
     });
     await resolveGitHubRepositoryRevisionAsync({
       url: 'https://github.com/user-b/demo',
-      authentication: { kind: 'user', accessToken: 'token-b' },
+      authentication: { accessToken: 'token-b', kind: 'user' },
     });
     const materialized = await materializeGitHubRepositoryAsync({
       url: 'https://github.com/user-a/demo',
-      authentication: { kind: 'user', accessToken: 'token-a' },
+      authentication: { accessToken: 'token-a', kind: 'user' },
     });
     await materialized.cleanupAsync();
     await discoverGitHubRepositoriesAsync({ source: 'anonymous' });
@@ -79,11 +79,11 @@ function responseForUrl(url: string): Response {
 }
 
 /*** Read the URL from a Fetch invocation without changing the request passed to GitHub. */
-function requestUrl(input: string | URL | Request): string {
+function requestUrl(input: Request | string | URL): string {
   return typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
 }
 
 /*** Project recorded authorization headers without ever recording credentials in test diagnostics. */
-function header(request: { readonly authorization: string | null }): string | null {
+function header(request: { readonly authorization: null | string }): null | string {
   return request.authorization;
 }

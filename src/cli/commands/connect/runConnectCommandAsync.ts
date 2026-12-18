@@ -1,11 +1,12 @@
 import type { GitHubRepositoryConnectionResult } from '../../../providers/github/definitions/GitHubRepositoryConnectionResult.js';
 import { connectGitHubRepositoryAsync } from '../../../providers/github/services/connectGitHubRepositoryAsync.js';
+
 import { parseConnectCommandOptions } from './parseConnectCommandOptions.js';
 
 export interface ConnectCommandRequest {
   readonly argv?: readonly string[];
-  readonly stdout?: (line: string) => void;
   readonly stderr?: (line: string) => void;
+  readonly stdout?: (line: string) => void;
 }
 
 /** Run the connect command and map structured results to deterministic CLI exit codes. */

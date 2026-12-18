@@ -4,8 +4,9 @@ import { extname, join } from 'node:path';
 import { expect, test } from 'bun:test';
 
 import { CAPABILITIES } from './capabilities/index.js';
-import * as packageApi from './index.js';
 import { REPOSITORY_PACKAGE_METADATA } from './metadata/index.js';
+
+import * as packageApi from './index.js';
 
 test('exports only the provider-neutral repository API', () => {
   expect(Object.keys(packageApi).sort()).toEqual(['connectRepositoryAsync']);

@@ -8,7 +8,7 @@ test('omits inherited environment credentials for explicit anonymous requests', 
   const headers: Headers[] = [];
   try {
     const client = createGitHubHttpClient(
-      ((_input: string | URL | Request, init?: RequestInit) => {
+      ((_input: Request | string | URL, init?: RequestInit) => {
         headers.push(new Headers(init?.headers));
         return Promise.resolve(Response.json({ owner: 'public' }));
       }) as typeof fetch,
@@ -29,11 +29,11 @@ test('sends only the request-scoped user access token for user-authorized reques
   const headers: Headers[] = [];
   try {
     const client = createGitHubHttpClient(
-      ((_input: string | URL | Request, init?: RequestInit) => {
+      ((_input: Request | string | URL, init?: RequestInit) => {
         headers.push(new Headers(init?.headers));
         return Promise.resolve(Response.json({ owner: 'private' }));
       }) as typeof fetch,
-      { authentication: { kind: 'user', accessToken: 'user-token' } },
+      { authentication: { accessToken: 'user-token', kind: 'user' } },
     );
     await client.requestJsonResponseAsync('https://api.github.com/users/ankhorage', 'owner');
     expect(headers[0]?.get('authorization')).toBe('Bearer user-token');
@@ -46,11 +46,11 @@ test('sends only the request-scoped user access token for user-authorized reques
 test('rejects a blank request-scoped user access token before an HTTP request', async () => {
   let requests = 0;
   const client = createGitHubHttpClient(
-    ((_input: string | URL | Request) => {
+    ((_input: Request | string | URL) => {
       requests += 1;
       return Promise.resolve(Response.json({}));
     }) as typeof fetch,
-    { authentication: { kind: 'user', accessToken: ' ' } },
+    { authentication: { accessToken: ' ', kind: 'user' } },
   );
   const failure = await requestFailureAsync(client);
   expect(failure).toMatchObject({ code: 'permission-denied' });
@@ -60,7 +60,7 @@ test('rejects a blank request-scoped user access token before an HTTP request', 
 test('cancels an in-flight request through its combined fetch signal', () => {
   const controller = new AbortController();
   const client = createGitHubHttpClient(
-    ((_input: string | URL | Request, init?: RequestInit) =>
+    ((_input: Request | string | URL, init?: RequestInit) =>
       new Promise<Response>((_resolve, reject) => {
         init?.signal?.addEventListener('abort', () =>
           reject(new DOMException('Aborted', 'AbortError')),
@@ -79,7 +79,7 @@ test('cancels an in-flight request through its combined fetch signal', () => {
 test('keeps a permission denial with available primary quota distinct from rate limiting', async () => {
   let calls = 0;
   const client = createGitHubHttpClient(
-    ((_input: string | URL | Request) => {
+    ((_input: Request | string | URL) => {
       calls += 1;
       return Promise.resolve(
         Response.json(
@@ -101,7 +101,7 @@ test('does not replace a provider-required rate-limit wait beyond the retry budg
   let calls = 0;
   const waits: number[] = [];
   const client = createGitHubHttpClient(
-    ((_input: string | URL | Request) => {
+    ((_input: Request | string | URL) => {
       calls += 1;
       return Promise.resolve(new Response('', { status: 429, headers: { 'retry-after': '120' } }));
     }) as typeof fetch,
@@ -120,7 +120,7 @@ test('keeps an exhausted-primary reset deadline for HTTP 429 when it is later th
   let calls = 0;
   const waits: number[] = [];
   const client = createGitHubHttpClient(
-    ((_input: string | URL | Request) => {
+    ((_input: Request | string | URL) => {
       calls += 1;
       return Promise.resolve(
         new Response('', {
@@ -151,7 +151,7 @@ test('keeps Retry-After for HTTP 429 when it is later than an exhausted-primary 
   let calls = 0;
   const waits: number[] = [];
   const client = createGitHubHttpClient(
-    ((_input: string | URL | Request) => {
+    ((_input: Request | string | URL) => {
       calls += 1;
       return Promise.resolve(
         new Response('', {
@@ -182,7 +182,7 @@ test('retries HTTP 429 after an exhausted-primary reset deadline when Retry-Afte
   let calls = 0;
   const waits: number[] = [];
   const client = createGitHubHttpClient(
-    ((_input: string | URL | Request) => {
+    ((_input: Request | string | URL) => {
       calls += 1;
       return Promise.resolve(
         calls === 1
@@ -209,7 +209,7 @@ test('retries HTTP 429 after an exhausted-primary reset deadline when Retry-Afte
 test('identifies a secondary limit despite available primary quota and reset metadata', async () => {
   let calls = 0;
   const client = createGitHubHttpClient(
-    ((_input: string | URL | Request) => {
+    ((_input: Request | string | URL) => {
       calls += 1;
       return Promise.resolve(
         Response.json(
@@ -233,7 +233,7 @@ test('identifies a secondary limit despite available primary quota and reset met
 
 test('keeps a genuine GitHub permission denial distinct from a secondary rate limit', async () => {
   let calls = 0;
-  const client = createGitHubHttpClient(((_input: string | URL | Request) => {
+  const client = createGitHubHttpClient(((_input: Request | string | URL) => {
     calls += 1;
     return Promise.resolve(
       Response.json({ message: 'Resource not accessible by integration' }, { status: 403 }),
@@ -247,7 +247,7 @@ test('keeps a genuine GitHub permission denial distinct from a secondary rate li
 test('uses a primary reset delay only after primary quota exhaustion', async () => {
   let calls = 0;
   const client = createGitHubHttpClient(
-    ((_input: string | URL | Request) => {
+    ((_input: Request | string | URL) => {
       calls += 1;
       return Promise.resolve(
         new Response('', {
@@ -270,7 +270,7 @@ test('recognizes Retry-After as rate-limit evidence for HTTP 403', async () => {
   let calls = 0;
   const waits: number[] = [];
   const client = createGitHubHttpClient(
-    ((_input: string | URL | Request) => {
+    ((_input: Request | string | URL) => {
       calls += 1;
       return Promise.resolve(
         calls === 1
@@ -292,7 +292,7 @@ test('recognizes Retry-After as rate-limit evidence for HTTP 403', async () => {
 
 test('times out while GitHub response processing is still pending', () => {
   const client = createGitHubHttpClient(
-    ((_input: string | URL | Request) =>
+    ((_input: Request | string | URL) =>
       Promise.resolve({
         headers: new Headers(),
         json: () => new Promise(() => undefined),

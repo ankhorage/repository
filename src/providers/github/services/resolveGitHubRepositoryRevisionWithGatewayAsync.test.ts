@@ -2,6 +2,7 @@ import { expect, test } from 'bun:test';
 
 import { GitHubRepositoryDiscoveryError } from '../definitions/GitHubRepositoryDiscoveryResult.js';
 import type { GitHubRepositoryReadGateway } from '../ports/GitHubRepositoryReadGateway.js';
+
 import { resolveGitHubRepositoryRevisionWithGatewayAsync } from './resolveGitHubRepositoryRevisionWithGatewayAsync.js';
 
 test.each([
@@ -17,11 +18,11 @@ test.each([
   );
   expect(result).toEqual({
     repository: {
-      id: '42',
-      owner: 'canonical-owner',
-      name: 'renamed-repository',
-      url: 'https://github.com/canonical-owner/renamed-repository',
       defaultBranch: 'main',
+      id: '42',
+      name: 'renamed-repository',
+      owner: 'canonical-owner',
+      url: 'https://github.com/canonical-owner/renamed-repository',
     },
     revision: { commitSha: 'immutable-sha', ref: expectedRef },
   });

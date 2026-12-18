@@ -40,8 +40,8 @@ export async function discoverGitHubRepositoriesWithGatewayAsync(
 
 /** Preserve a deterministic canonical owner/name ordering across gateway implementations. */
 function compareRepositories(
-  left: { readonly owner: string; readonly name: string },
-  right: { readonly owner: string; readonly name: string },
+  left: { readonly name: string; readonly owner: string },
+  right: { readonly name: string; readonly owner: string },
 ): number {
   const leftIdentity = `${left.owner.toLowerCase()}/${left.name.toLowerCase()}`;
   const rightIdentity = `${right.owner.toLowerCase()}/${right.name.toLowerCase()}`;

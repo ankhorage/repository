@@ -3,10 +3,11 @@ import { lstat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 import type {
-  GitRepositorySynchronizationState,
   GitHubRepositoryTarget,
   GitInitialPublicationState,
+  GitRepositorySynchronizationState,
 } from '../ports/GitHubRepositoryGateway.js';
+
 import type { GhResult, GhRunner } from './createGhCliRepositoryGateway.js';
 import { sanitizeGhError } from './ghCliJson.js';
 
@@ -18,9 +19,9 @@ export async function inspectLocalGitRepositoryAsync(
   gitRunner: GitRunner = runGitAsync,
 ): Promise<{
   readonly exists: boolean;
-  readonly root?: string;
   readonly fetchOriginUrls: readonly string[];
   readonly pushOriginUrls: readonly string[];
+  readonly root?: string;
 }> {
   const root = await readGitRootAsync(projectPath, gitRunner);
   if (root === undefined) return { exists: false, fetchOriginUrls: [], pushOriginUrls: [] };
@@ -224,12 +225,12 @@ export async function reconcileGitHubRepositoryMetadataAsync(
   desired: {
     readonly description?: string;
     readonly homepage?: string;
-    readonly topics?: readonly string[];
     readonly settings?: {
       readonly hasIssues?: boolean;
       readonly hasProjects?: boolean;
       readonly hasWiki?: boolean;
     };
+    readonly topics?: readonly string[];
   },
 ): Promise<void> {
   const prefix = `repos/${target.owner}/${target.name}`;

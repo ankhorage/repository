@@ -15,6 +15,7 @@ import type {
   GitHubRepositoryGateway,
   GitHubRepositoryTarget,
 } from '../ports/GitHubRepositoryGateway.js';
+
 import {
   inspectGitHubRepositoryPreflightAsync,
   PreflightError,
@@ -23,8 +24,8 @@ import { publishGitHubProjectSnapshotAsync } from './publishGitHubProjectSnapsho
 
 interface GitHubRepositoryConnectionDependencies {
   readonly gateway?: GitHubRepositoryGateway;
-  readonly snapshotReader?: ProjectSnapshotReader;
   readonly manifestStore?: RepositoryManifestStore;
+  readonly snapshotReader?: ProjectSnapshotReader;
 }
 
 /** Connect a standalone app to GitHub and publish its complete snapshot on `main`. */
@@ -118,7 +119,7 @@ async function publishConnectionAsync(
 function toFailure(
   error: unknown,
   stage: string,
-  repository?: { owner: string; name: string; url: string; defaultBranch: 'main' },
+  repository?: { defaultBranch: 'main'; name: string; owner: string; url: string },
 ): GitHubRepositoryConnectionFailure {
   if (error instanceof PreflightError && error.kind === 'conflict') {
     return { status: 'conflict', stage, code: error.code, message: error.message, repository };

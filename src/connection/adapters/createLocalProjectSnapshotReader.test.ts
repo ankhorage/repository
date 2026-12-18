@@ -2,17 +2,18 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import type { RepositoryManifest } from '@ankhorage/contracts/repository';
 import { expect, test } from 'bun:test';
+
+import type { RepositoryManifest } from '@ankhorage/contracts/repository';
 
 import { createLocalProjectSnapshotReader } from './createLocalProjectSnapshotReader.js';
 
 const REPOSITORY: RepositoryManifest = {
-  provider: 'github',
-  owner: 'ankhorage',
-  name: 'demo',
-  url: 'https://github.com/ankhorage/demo',
   defaultBranch: 'main',
+  name: 'demo',
+  owner: 'ankhorage',
+  provider: 'github',
+  url: 'https://github.com/ankhorage/demo',
 };
 
 test('excludes an ignored secret-like file before validating snapshot candidates', async () => {

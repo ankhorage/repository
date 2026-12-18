@@ -1,8 +1,8 @@
 import type { GitHubRepositoryReadTarget } from '../ports/GitHubRepositoryReadGateway.js';
 
 export interface ParsedGitHubRepositoryUrl {
-  readonly target: GitHubRepositoryReadTarget;
   readonly refCandidates: readonly string[];
+  readonly target: GitHubRepositoryReadTarget;
 }
 
 /** Parse a normal GitHub repository, tree, blob, or commit URL into repository and ref intent. */

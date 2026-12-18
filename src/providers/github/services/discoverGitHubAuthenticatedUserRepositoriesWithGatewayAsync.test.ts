@@ -1,12 +1,13 @@
 import { expect, test } from 'bun:test';
 
 import type { GitHubAuthenticatedUserRepositoryInventoryGateway } from '../ports/GitHubRepositoryDiscoveryGateway.js';
+
 import { discoverGitHubAuthenticatedUserRepositoriesWithGatewayAsync } from './discoverGitHubAuthenticatedUserRepositoriesWithGatewayAsync.js';
 
 test('uses the dedicated authenticated-user inventory boundary without an owner lookup', async () => {
   let calls = 0;
   const result = await discoverGitHubAuthenticatedUserRepositoriesWithGatewayAsync(
-    { authentication: { kind: 'user', accessToken: 'user-token' } },
+    { authentication: { accessToken: 'user-token', kind: 'user' } },
     createGateway(() => {
       calls += 1;
     }),
@@ -24,7 +25,7 @@ test('passes cancellation to the authenticated-user inventory boundary', async (
   const controller = new AbortController();
   let receivedSignal: AbortSignal | undefined;
   await discoverGitHubAuthenticatedUserRepositoriesWithGatewayAsync(
-    { authentication: { kind: 'user', accessToken: 'user-token' }, signal: controller.signal },
+    { authentication: { accessToken: 'user-token', kind: 'user' }, signal: controller.signal },
     {
       listAuthenticatedUserRepositoriesAsync: (signal) => {
         receivedSignal = signal;

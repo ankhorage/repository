@@ -15,11 +15,11 @@ export interface GitHubDiscoveredRepository {
 
 /** Read-only provider boundary for GitHub owner resolution and repository discovery. */
 export interface GitHubRepositoryDiscoveryGateway {
-  resolveOwnerAsync(owner: string, signal?: AbortSignal): Promise<GitHubRepositoryOwner>;
   listOwnerRepositoriesAsync(
     owner: GitHubRepositoryOwner,
     signal?: AbortSignal,
   ): Promise<readonly GitHubDiscoveredRepository[]>;
+  resolveOwnerAsync(owner: string, signal?: AbortSignal): Promise<GitHubRepositoryOwner>;
 }
 
 /** Read-only provider boundary for the authenticated user's GitHub repository inventory. */
@@ -32,7 +32,7 @@ export interface GitHubAuthenticatedUserRepositoryInventoryGateway {
 /** Read-only provider boundary for branch names visible for one repository. */
 export interface GitHubRepositoryBranchDiscoveryGateway {
   listRepositoryBranchesAsync(
-    target: { readonly owner: string; readonly name: string },
+    target: { readonly name: string; readonly owner: string },
     signal?: AbortSignal,
   ): Promise<readonly string[]>;
 }

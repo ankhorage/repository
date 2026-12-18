@@ -11,6 +11,7 @@ import type {
   GitHubRepositorySynchronizationGateway,
   GitHubRepositoryTarget,
 } from '../ports/GitHubRepositoryGateway.js';
+
 import {
   getGhNestedSha,
   type GhJsonRunner,
@@ -27,22 +28,22 @@ import {
   readGitHubRepositoryTextAsync,
 } from './readGitHubRepositoryContentsAsync.js';
 import {
-  createInitialGitCommitAsync,
   createGitCheckpointAsync,
+  createInitialGitCommitAsync,
   fastForwardGitBranchAsync,
-  inspectGitSynchronizationAsync,
   initializeLocalGitRepositoryAsync,
+  inspectGitSynchronizationAsync,
   inspectInitialGitPublicationAsync,
   inspectLocalGitRepositoryAsync,
-  pushInitialGitBranchAsync,
   pushGitCheckpointAsync,
+  pushInitialGitBranchAsync,
   reconcileGitHubRepositoryMetadataAsync,
   setLocalGitOriginAsync,
 } from './reconcileGitHubRepositoryAsync.js';
 
 export interface GhResult {
-  readonly stdout: string;
   readonly stderr: string;
+  readonly stdout: string;
 }
 
 export interface GhRunner extends GhJsonRunner {

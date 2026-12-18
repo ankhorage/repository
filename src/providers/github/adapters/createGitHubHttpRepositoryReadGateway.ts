@@ -11,6 +11,7 @@ import type {
   GitHubRepositoryTree,
   GitHubRepositoryTreeEntry,
 } from '../ports/GitHubRepositoryReadGateway.js';
+
 import type { GitHubHttpClientOptions } from './createGitHubHttpClient.js';
 import { createGitHubHttpClient } from './createGitHubHttpClient.js';
 import { createGitHubHttpRepositoryDiscoveryGateway } from './createGitHubHttpRepositoryDiscoveryGateway.js';

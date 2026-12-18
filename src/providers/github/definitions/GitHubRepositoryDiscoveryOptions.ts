@@ -1,7 +1,7 @@
 /** An explicit, request-scoped GitHub user credential supplied by the consuming host. */
 export interface GitHubRepositoryUserAuthentication {
-  readonly kind: 'user';
   readonly accessToken: string;
+  readonly kind: 'user';
 }
 
 /** Explicit credential policy for GitHub operations that may be exposed through an application endpoint. */

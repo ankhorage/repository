@@ -1,5 +1,6 @@
 import type { GitHubRepositoryAuthentication } from '../definitions/GitHubRepositoryDiscoveryOptions.js';
 import { GitHubRepositoryDiscoveryError } from '../definitions/GitHubRepositoryDiscoveryResult.js';
+
 import { type GitHubRateLimitResponse, rateLimitResponseAsync } from './rateLimitResponseAsync.js';
 
 const REQUEST_TIMEOUT_MILLISECONDS = 30_000;
@@ -13,13 +14,13 @@ export interface GitHubHttpClient {
     url: string,
     subject: string,
     signal?: AbortSignal,
-  ): Promise<{ readonly value: unknown; readonly link: string | null }>;
+  ): Promise<{ readonly link: null | string; readonly value: unknown }>;
 }
 
 export interface GitHubHttpClientOptions {
   readonly authentication?: GitHubRepositoryAuthentication;
-  readonly now?: () => number;
   readonly timeoutMilliseconds?: number;
+  readonly now?: () => number;
   readonly waitAsync?: (milliseconds: number, signal?: AbortSignal) => Promise<void>;
 }
 
@@ -51,8 +52,8 @@ type ResponseReaderAsync<Value> = (response: Response) => Promise<Value>;
 
 interface GitHubHttpClientConfiguration {
   readonly authentication: GitHubRepositoryAuthentication;
-  readonly now: () => number;
   readonly timeoutMilliseconds: number;
+  readonly now: () => number;
   readonly waitAsync: (milliseconds: number, signal?: AbortSignal) => Promise<void>;
 }
 
@@ -158,8 +159,8 @@ function createDeadline(
   signal: AbortSignal | undefined,
   timeoutMilliseconds: number,
 ): {
-  readonly dispose: () => void;
   readonly signal: AbortSignal;
+  readonly dispose: () => void;
   readonly timedOut: () => boolean;
 } {
   const controller = new AbortController();

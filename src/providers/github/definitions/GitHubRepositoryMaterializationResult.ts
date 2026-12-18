@@ -1,19 +1,19 @@
 export interface GitHubRepositoryMaterializationResult {
-  readonly rootPath: string;
-  readonly revision: string;
   readonly diagnostics: readonly GitHubRepositoryMaterializationDiagnostic[];
   readonly repository: {
-    readonly owner: string;
-    readonly name: string;
-    readonly url: string;
     readonly defaultBranch: string;
+    readonly name: string;
+    readonly owner: string;
+    readonly url: string;
   };
+  readonly revision: string;
+  readonly rootPath: string;
   readonly cleanupAsync: () => Promise<void>;
 }
 
 export interface GitHubRepositoryMaterializationDiagnostic {
   readonly code: 'symlink-skipped';
-  readonly severity: 'warning';
-  readonly path: string;
   readonly message: string;
+  readonly path: string;
+  readonly severity: 'warning';
 }

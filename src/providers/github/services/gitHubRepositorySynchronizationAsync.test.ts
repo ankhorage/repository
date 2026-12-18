@@ -4,6 +4,7 @@ import type {
   GitHubRepositorySynchronizationGateway,
   GitRepositorySynchronizationState,
 } from '../ports/GitHubRepositoryGateway.js';
+
 import { checkpointGitHubRepositoryAsync } from './checkpointGitHubRepositoryAsync.js';
 import { pullGitHubRepositoryAsync } from './pullGitHubRepositoryAsync.js';
 import { pushGitHubRepositoryCheckpointAsync } from './pushGitHubRepositoryCheckpointAsync.js';

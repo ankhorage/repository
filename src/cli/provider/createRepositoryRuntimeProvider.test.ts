@@ -1,5 +1,7 @@
 import { fileURLToPath } from 'node:url';
 
+import { expect, test } from 'bun:test';
+
 import {
   type AnkhDiscoveredPackage,
   type AnkhLoadedProvider,
@@ -7,10 +9,10 @@ import {
   createProviderRegistry,
   runCli,
 } from '@ankhorage/ankh';
-import { expect, test } from 'bun:test';
 
 import packageJson from '../../../package.json';
 import { CAPABILITIES } from '../../capabilities/index.js';
+
 import { createRepositoryRuntimeProvider } from './createRepositoryRuntimeProvider.js';
 
 test('uses the canonical catalog and exposes only catalog command capabilities', () => {
@@ -71,7 +73,7 @@ async function runRepositoryCommandAsync(
   command: readonly string[],
   env: Readonly<Record<string, string | undefined>>,
 ): Promise<{
-  readonly authorizations: readonly (string | null)[];
+  readonly authorizations: readonly (null | string)[];
   readonly result: { readonly exitCode: number };
   readonly stderr: readonly string[];
   readonly stdout: readonly string[];
@@ -85,13 +87,13 @@ async function runRepositoryCommandAsync(
     providerModulePath: 'src/cli/index.ts',
     providerModuleUrl: new URL('../index.ts', import.meta.url).href,
   };
-  const authorizations: (string | null)[] = [];
+  const authorizations: (null | string)[] = [];
   const stderr: string[] = [];
   const stdout: string[] = [];
   const originalFetch = globalThis.fetch;
   const originalToken = process.env.GITHUB_TOKEN;
   process.env.GITHUB_TOKEN = AMBIENT_SERVER_TOKEN;
-  globalThis.fetch = ((input: string | URL | Request, init?: RequestInit) => {
+  globalThis.fetch = ((input: Request | string | URL, init?: RequestInit) => {
     authorizations.push(new Headers(init?.headers).get('authorization'));
     return Promise.resolve(githubResponse(input instanceof Request ? input.url : String(input)));
   }) as typeof fetch;

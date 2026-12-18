@@ -2,19 +2,20 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import type { RepositoryManifest } from '@ankhorage/contracts/repository';
 import { expect, test } from 'bun:test';
+
+import type { RepositoryManifest } from '@ankhorage/contracts/repository';
 
 import { createLocalRepositoryManifestStore } from './createLocalRepositoryManifestStore.js';
 
 test('persists the complete slice at the canonical repository manifest path', async () => {
   const projectPath = await mkdtemp(join(tmpdir(), 'repository-manifest-store-'));
   const repository: RepositoryManifest = {
-    provider: 'github',
-    owner: 'ankhorage',
-    name: 'demo',
-    url: 'https://github.com/ankhorage/demo',
     defaultBranch: 'main',
+    name: 'demo',
+    owner: 'ankhorage',
+    provider: 'github',
+    url: 'https://github.com/ankhorage/demo',
   };
 
   try {

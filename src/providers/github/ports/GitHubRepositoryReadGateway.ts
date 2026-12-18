@@ -1,14 +1,14 @@
 export interface GitHubRepositoryReadTarget {
-  readonly owner: string;
   readonly name: string;
+  readonly owner: string;
   readonly url: string;
 }
 
 export interface GitHubRepositoryReadMetadata {
-  readonly id: string;
-  readonly owner: string;
-  readonly name: string;
   readonly defaultBranch: string;
+  readonly id: string;
+  readonly name: string;
+  readonly owner: string;
   readonly url: string;
 }
 
@@ -21,8 +21,8 @@ export interface GitHubRepositoryTreeEntry {
   readonly mode: string;
   readonly path: string;
   readonly sha: string;
+  readonly type: 'blob' | 'commit' | 'tree';
   readonly size?: number;
-  readonly type: 'blob' | 'tree' | 'commit';
 }
 
 export interface GitHubRepositoryTree {
@@ -35,20 +35,20 @@ export interface GitHubRepositoryReadGateway {
     target: GitHubRepositoryReadTarget,
     signal?: AbortSignal,
   ): Promise<GitHubRepositoryReadMetadata>;
-  resolveRevisionAsync(
-    target: GitHubRepositoryReadTarget,
-    ref: string,
-    signal?: AbortSignal,
-  ): Promise<GitHubRepositoryRevision>;
-  readTreeAsync(
-    target: GitHubRepositoryReadTarget,
-    treeSha: string,
-    signal?: AbortSignal,
-  ): Promise<GitHubRepositoryTree>;
   readFileAsync(
     target: GitHubRepositoryReadTarget,
     revision: string,
     path: string,
     signal?: AbortSignal,
   ): Promise<Uint8Array>;
+  readTreeAsync(
+    target: GitHubRepositoryReadTarget,
+    treeSha: string,
+    signal?: AbortSignal,
+  ): Promise<GitHubRepositoryTree>;
+  resolveRevisionAsync(
+    target: GitHubRepositoryReadTarget,
+    ref: string,
+    signal?: AbortSignal,
+  ): Promise<GitHubRepositoryRevision>;
 }

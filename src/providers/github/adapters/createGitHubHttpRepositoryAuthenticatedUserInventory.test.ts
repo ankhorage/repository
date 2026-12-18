@@ -1,17 +1,18 @@
 import { expect, test } from 'bun:test';
 
 import type { GitHubDiscoveredRepository } from '../ports/GitHubRepositoryDiscoveryGateway.js';
+
 import { createGitHubHttpRepositoryReadGateway } from './createGitHubHttpRepositoryReadGateway.js';
 
 interface Request {
-  readonly authorization: string | null;
+  readonly authorization: null | string;
   readonly url: string;
 }
 
 test('lists the authenticated user inventory across pages with stable ID deduplication and ordering', async () => {
   const requests: Request[] = [];
   const gateway = createGitHubHttpRepositoryReadGateway(createInventoryFetch(requests), {
-    authentication: { kind: 'user', accessToken: 'user-token' },
+    authentication: { accessToken: 'user-token', kind: 'user' },
   });
 
   expect(await gateway.listAuthenticatedUserRepositoriesAsync()).toEqual(expectedRepositories());
@@ -56,13 +57,13 @@ test.each([
   'https://api.github.com/user/repos?visibility=all&affiliation=owner%2Ccollaborator%2Corganization_member&per_page=100&page=1',
 ])('rejects an incomplete or non-forward authenticated inventory pagination link', async (next) => {
   const gateway = createGitHubHttpRepositoryReadGateway(
-    ((_input: string | URL | Request, _init?: RequestInit) =>
+    ((_input: Request | string | URL, _init?: RequestInit) =>
       Promise.resolve(
         Response.json([], {
           headers: { link: `<${next}>; rel="next"` },
         }),
       )) as typeof fetch,
-    { authentication: { kind: 'user', accessToken: 'user-token' } },
+    { authentication: { accessToken: 'user-token', kind: 'user' } },
   );
 
   try {
@@ -75,7 +76,7 @@ test.each([
 
 /** Create a request-capturing paginated inventory HTTP adapter fixture. */
 function createInventoryFetch(requests: Request[]): typeof fetch {
-  return ((input: string | URL | Request, init?: RequestInit) => {
+  return ((input: Request | string | URL, init?: RequestInit) => {
     const url = requestUrl(input);
     requests.push({ authorization: new Headers(init?.headers).get('authorization'), url });
     return Promise.resolve(url.includes('page=2') ? secondInventoryPage() : firstInventoryPage());
@@ -85,7 +86,7 @@ function createInventoryFetch(requests: Request[]): typeof fetch {
 /** Create an inventory gateway whose empty response records only its effective authorization header. */
 function createEmptyInventoryGateway(accessToken: string | undefined, authorizations: string[]) {
   return createGitHubHttpRepositoryReadGateway(
-    ((_input: string | URL | Request, init?: RequestInit) => {
+    ((_input: Request | string | URL, init?: RequestInit) => {
       authorizations.push(new Headers(init?.headers).get('authorization') ?? 'missing');
       return Promise.resolve(Response.json([]));
     }) as typeof fetch,
@@ -155,6 +156,6 @@ function discoveredRepository(
 }
 
 /** Extract the URL without modifying the fetch request under test. */
-function requestUrl(input: string | URL | Request): string {
+function requestUrl(input: Request | string | URL): string {
   return typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
 }

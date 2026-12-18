@@ -5,13 +5,13 @@ import { createGitHubHttpRepositoryReadGateway } from './createGitHubHttpReposit
 test('uses request-scoped authorization for metadata, revision, tree, and raw file reads', async () => {
   const headers: Headers[] = [];
   const gateway = createGitHubHttpRepositoryReadGateway(
-    ((input: string | URL | Request, init?: RequestInit) => {
+    ((input: Request | string | URL, init?: RequestInit) => {
       headers.push(new Headers(init?.headers));
       return Promise.resolve(responseForUrl(requestUrl(input)));
     }) as typeof fetch,
-    { authentication: { kind: 'user', accessToken: 'user-token' } },
+    { authentication: { accessToken: 'user-token', kind: 'user' } },
   );
-  const target = { owner: 'ankhorage', name: 'demo', url: 'https://github.com/ankhorage/demo' };
+  const target = { name: 'demo', owner: 'ankhorage', url: 'https://github.com/ankhorage/demo' };
 
   await gateway.inspectRepositoryAsync(target);
   await gateway.resolveRevisionAsync(target, 'main');
@@ -43,6 +43,6 @@ function responseForUrl(url: string): Response {
 }
 
 /*** Extract a URL from the fetch input without changing the request under test. */
-function requestUrl(input: string | URL | Request): string {
+function requestUrl(input: Request | string | URL): string {
   return typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
 }
