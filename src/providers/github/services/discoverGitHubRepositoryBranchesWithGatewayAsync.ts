@@ -2,6 +2,7 @@ import type { GitHubRepositoryBranchDiscoveryOptions } from '../definitions/GitH
 import type { GitHubRepositoryBranchDiscoveryResult } from '../definitions/GitHubRepositoryBranchDiscoveryResult.js';
 import type { GitHubRepositoryBranchDiscoveryGateway } from '../ports/GitHubRepositoryDiscoveryGateway.js';
 import type { GitHubRepositoryReadGateway } from '../ports/GitHubRepositoryReadGateway.js';
+
 import { parseGitHubRepositoryUrl } from './parseGitHubRepositoryUrl.js';
 
 /** Discover branches against verified repository metadata rather than caller-provided identity. */

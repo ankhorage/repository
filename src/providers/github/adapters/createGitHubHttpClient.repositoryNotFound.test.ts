@@ -3,7 +3,7 @@ import { expect, test } from 'bun:test';
 import { createGitHubHttpClient } from './createGitHubHttpClient.js';
 
 test('keeps a missing repository distinct from permission and rate-limit failures', async () => {
-  const client = createGitHubHttpClient(((_input: string | URL | Request) =>
+  const client = createGitHubHttpClient(((_input: Request | string | URL) =>
     Promise.resolve(new Response('', { status: 404 }))) as typeof fetch);
   const failure = await requestFailureAsync(client);
   expect(failure).toMatchObject({ code: 'repository-not-found' });

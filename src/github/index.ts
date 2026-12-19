@@ -4,6 +4,8 @@ export type { GitHubInitialGitPublicationOptions } from '../providers/github/def
 export type { GitHubInitialGitPublicationResult } from '../providers/github/definitions/GitHubInitialGitPublicationResult.js';
 export type { GitHubRepositoryBranchDiscoveryOptions } from '../providers/github/definitions/GitHubRepositoryBranchDiscoveryOptions.js';
 export type { GitHubRepositoryBranchDiscoveryResult } from '../providers/github/definitions/GitHubRepositoryBranchDiscoveryResult.js';
+export type { GitHubRepositoryCheckpointOptions } from '../providers/github/definitions/GitHubRepositoryCheckpointOptions.js';
+export type { GitHubRepositoryCheckpointResult } from '../providers/github/definitions/GitHubRepositoryCheckpointResult.js';
 export type { GitHubRepositoryConnectionOptions } from '../providers/github/definitions/GitHubRepositoryConnectionOptions.js';
 export type {
   GitHubRepositoryConnectionFailure,
@@ -27,6 +29,10 @@ export type {
   GitHubRepositoryMaterializationDiagnostic,
   GitHubRepositoryMaterializationResult,
 } from '../providers/github/definitions/GitHubRepositoryMaterializationResult.js';
+export type { GitHubRepositoryPullOptions } from '../providers/github/definitions/GitHubRepositoryPullOptions.js';
+export type { GitHubRepositoryPullResult } from '../providers/github/definitions/GitHubRepositoryPullResult.js';
+export type { GitHubRepositoryPushOptions } from '../providers/github/definitions/GitHubRepositoryPushOptions.js';
+export type { GitHubRepositoryPushResult } from '../providers/github/definitions/GitHubRepositoryPushResult.js';
 export type {
   GitHubRepositoryReconciliationOptions,
   GitHubRepositorySettings,
@@ -35,11 +41,14 @@ export type { GitHubRepositoryReconciliationResult } from '../providers/github/d
 export type { GitHubRepositoryRevisionResolutionOptions } from '../providers/github/definitions/GitHubRepositoryRevisionResolutionOptions.js';
 export type { GitHubRepositoryRevisionResolutionResult } from '../providers/github/definitions/GitHubRepositoryRevisionResolutionResult.js';
 export type { GitHubRepositoryVisibility } from '../providers/github/definitions/GitHubRepositoryVisibility.js';
+export { checkpointGitHubRepositoryAsync } from '../providers/github/services/checkpointGitHubRepositoryAsync.js';
 export { connectGitHubRepositoryAsync } from '../providers/github/services/connectGitHubRepositoryAsync.js';
 export { discoverGitHubAuthenticatedUserRepositoriesAsync } from '../providers/github/services/discoverGitHubAuthenticatedUserRepositoriesAsync.js';
 export { discoverGitHubRepositoriesAsync } from '../providers/github/services/discoverGitHubRepositoriesAsync.js';
 export { discoverGitHubRepositoryBranchesAsync } from '../providers/github/services/discoverGitHubRepositoryBranchesAsync.js';
 export { materializeGitHubRepositoryAsync } from '../providers/github/services/materializeGitHubRepositoryAsync.js';
 export { publishInitialGitRepositoryAsync } from '../providers/github/services/publishInitialGitRepositoryAsync.js';
+export { pullGitHubRepositoryAsync } from '../providers/github/services/pullGitHubRepositoryAsync.js';
+export { pushGitHubRepositoryCheckpointAsync } from '../providers/github/services/pushGitHubRepositoryCheckpointAsync.js';
 export { reconcileGitHubRepositoryAsync } from '../providers/github/services/reconcileGitHubRepositoryAsync.js';
 export { resolveGitHubRepositoryRevisionAsync } from '../providers/github/services/resolveGitHubRepositoryRevisionAsync.js';

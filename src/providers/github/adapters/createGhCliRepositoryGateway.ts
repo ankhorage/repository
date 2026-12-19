@@ -8,8 +8,11 @@ import type {
   GitHubRemoteRepository,
   GitHubRepositoryGateway,
   GitHubRepositoryReconciliationGateway,
+  GitHubRepositorySynchronizationGateway,
   GitHubRepositoryTarget,
 } from '../ports/GitHubRepositoryGateway.js';
+
+import { createGitRepositorySynchronizationGateway } from './createGitRepositorySynchronizationGateway.js';
 import {
   getGhNestedSha,
   type GhJsonRunner,
@@ -36,8 +39,8 @@ import {
 } from './reconcileGitHubRepositoryAsync.js';
 
 export interface GhResult {
-  readonly stdout: string;
   readonly stderr: string;
+  readonly stdout: string;
 }
 
 export interface GhRunner extends GhJsonRunner {
@@ -50,7 +53,7 @@ const bootstrapMarker = 'ankhorage bootstrap marker';
 /** Create the GitHub gateway backed exclusively by the local `gh` executable. */
 export function createGhCliRepositoryGateway(
   runner: GhRunner = createGhRunner(),
-): GitHubRepositoryReconciliationGateway {
+): GitHubRepositoryReconciliationGateway & GitHubRepositorySynchronizationGateway {
   return {
     ...createSnapshotGateway(runner),
     inspectLocalRepositoryAsync: inspectLocalGitRepositoryAsync,
@@ -58,6 +61,7 @@ export function createGhCliRepositoryGateway(
     initializeLocalRepositoryAsync: initializeLocalGitRepositoryAsync,
     createInitialGitCommitAsync,
     pushInitialGitBranchAsync,
+    ...createGitRepositorySynchronizationGateway(),
     setOriginAsync: setLocalGitOriginAsync,
     reconcileRepositoryMetadataAsync: (target, desired) =>
       reconcileGitHubRepositoryMetadataAsync(runner, target, desired),

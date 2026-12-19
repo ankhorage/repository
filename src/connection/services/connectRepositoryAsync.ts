@@ -13,10 +13,10 @@ import type {
 
 /*** Add the provider discriminant to the canonical repository identity returned by GitHub. */
 function toRepositoryManifest(repository: {
-  owner: string;
-  name: string;
-  url: string;
   defaultBranch: 'main';
+  name: string;
+  owner: string;
+  url: string;
 }): RepositoryManifest {
   return { provider: 'github', ...repository };
 }
@@ -54,7 +54,7 @@ function toRepositoryConnectionResult(
 /*** Validate provider-specific identity fields before any repository side effect occurs. */
 function validateRepositoryManifest(
   repository: RepositoryManifest,
-): RepositoryConnectionFailure | null {
+): null | RepositoryConnectionFailure {
   const expectedUrl = `https://github.com/${repository.owner}/${repository.name}`;
   if (repository.url === expectedUrl) return null;
 

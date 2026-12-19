@@ -6,8 +6,8 @@ test('reads repository metadata, immutable revision, tree, and raw file content'
   const urls: string[] = [];
   const gateway = createGitHubHttpRepositoryReadGateway(createFetchFixture(urls));
   const target = {
-    owner: 'ankhorage',
     name: 'demo',
+    owner: 'ankhorage',
     url: 'https://github.com/ankhorage/demo',
   };
 
@@ -25,11 +25,11 @@ test('reads repository metadata, immutable revision, tree, and raw file content'
   expect(await gateway.readTreeAsync(target, 'tree-sha')).toEqual({
     entries: [
       {
-        path: 'src/index.ts',
         mode: '100644',
-        type: 'blob',
+        path: 'src/index.ts',
         sha: 'blob-sha',
         size: 10,
+        type: 'blob',
       },
     ],
     truncated: false,
@@ -82,7 +82,7 @@ test('resolves an organization and returns every sorted repository page', async 
 test('retries a GitHub rate limit and returns a stable rate-limit error after its retry budget', async () => {
   let calls = 0;
   const gateway = createGitHubHttpRepositoryReadGateway(
-    ((_input: string | URL | Request) => {
+    ((_input: Request | string | URL) => {
       calls += 1;
       return Promise.resolve(
         calls === 1
@@ -101,7 +101,7 @@ test('retries a GitHub rate limit and returns a stable rate-limit error after it
   expect(calls).toBe(2);
 
   const rateLimitedGateway = createGitHubHttpRepositoryReadGateway(
-    ((_input: string | URL | Request) =>
+    ((_input: Request | string | URL) =>
       Promise.resolve(
         new Response('', { status: 429, headers: { 'retry-after': '0' } }),
       )) as typeof fetch,
@@ -116,7 +116,7 @@ test('retries a GitHub rate limit and returns a stable rate-limit error after it
 test('maps an aborted request to a stable cancellation error', () => {
   const controller = new AbortController();
   controller.abort();
-  const gateway = createGitHubHttpRepositoryReadGateway(((_input: string | URL | Request) =>
+  const gateway = createGitHubHttpRepositoryReadGateway(((_input: Request | string | URL) =>
     Promise.reject(new DOMException('Aborted', 'AbortError'))) as typeof fetch);
   expect(gateway.resolveOwnerAsync('ankhorage', controller.signal)).rejects.toMatchObject({
     code: 'cancelled',
@@ -146,7 +146,7 @@ test.each([
   ],
 ])('times out a hanging %s request', (_subject, request) => {
   const gateway = createGitHubHttpRepositoryReadGateway(
-    ((_input: string | URL | Request) => new Promise<Response>(() => undefined)) as typeof fetch,
+    ((_input: Request | string | URL) => new Promise<Response>(() => undefined)) as typeof fetch,
     { timeoutMilliseconds: 0 },
   );
   expect(request(gateway)).rejects.toMatchObject({ code: 'timeout' });
@@ -155,7 +155,7 @@ test.each([
 test('retries a secondary rate limit but does not retry a permission-only 403', () => {
   let secondaryCalls = 0;
   const secondaryGateway = createGitHubHttpRepositoryReadGateway(
-    ((_input: string | URL | Request) => {
+    ((_input: Request | string | URL) => {
       secondaryCalls += 1;
       return Promise.resolve(
         secondaryCalls === 1
@@ -177,7 +177,7 @@ test('retries a secondary rate limit but does not retry a permission-only 403', 
 
   let permissionCalls = 0;
   const permissionGateway = createGitHubHttpRepositoryReadGateway(((
-    _input: string | URL | Request,
+    _input: Request | string | URL,
   ) => {
     permissionCalls += 1;
     return Promise.resolve(new Response('', { status: 403 }));
@@ -190,7 +190,7 @@ test('retries a secondary rate limit but does not retry a permission-only 403', 
 
 test('cancels during response processing and retry waits', () => {
   const responseController = new AbortController();
-  const responseGateway = createGitHubHttpRepositoryReadGateway(((_input: string | URL | Request) =>
+  const responseGateway = createGitHubHttpRepositoryReadGateway(((_input: Request | string | URL) =>
     Promise.resolve({
       ok: true,
       headers: new Headers(),
@@ -201,7 +201,7 @@ test('cancels during response processing and retry waits', () => {
   expect(responseRequest).rejects.toMatchObject({ code: 'cancelled' });
 
   const retryController = new AbortController();
-  const retryGateway = createGitHubHttpRepositoryReadGateway(((_input: string | URL | Request) =>
+  const retryGateway = createGitHubHttpRepositoryReadGateway(((_input: Request | string | URL) =>
     Promise.resolve(
       new Response('', { status: 429, headers: { 'retry-after': '10' } }),
     )) as typeof fetch);
@@ -211,19 +211,19 @@ test('cancels during response processing and retry waits', () => {
 });
 
 /** Create a stable repository target used by HTTP gateway behavior tests. */
-function target(): { readonly owner: string; readonly name: string; readonly url: string } {
+function target(): { readonly name: string; readonly owner: string; readonly url: string } {
   return { owner: 'ankhorage', name: 'demo', url: 'https://github.com/ankhorage/demo' };
 }
 
 function createFetchFixture(urls: string[]): typeof fetch {
-  return ((input: string | URL | Request) => {
+  return ((input: Request | string | URL) => {
     const url = requestUrl(input);
     urls.push(url);
     return Promise.resolve(responseForUrl(url));
   }) as typeof fetch;
 }
 
-function requestUrl(input: string | URL | Request): string {
+function requestUrl(input: Request | string | URL): string {
   if (typeof input === 'string') return input;
   if (input instanceof URL) return input.href;
   return input.url;
@@ -250,11 +250,11 @@ function responseForUrl(url: string): Response {
       truncated: false,
       tree: [
         {
-          path: 'src/index.ts',
           mode: '100644',
-          type: 'blob',
+          path: 'src/index.ts',
           sha: 'blob-sha',
           size: 10,
+          type: 'blob',
         },
       ],
     });
@@ -266,7 +266,7 @@ function responseForUrl(url: string): Response {
 }
 
 function createDiscoveryFetchFixture(urls: string[]): typeof fetch {
-  return ((input: string | URL | Request) => {
+  return ((input: Request | string | URL) => {
     const url = requestUrl(input);
     urls.push(url);
     if (url.endsWith('/users/ankhorage')) {

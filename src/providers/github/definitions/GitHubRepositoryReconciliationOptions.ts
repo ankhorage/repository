@@ -11,10 +11,10 @@ export interface GitHubRepositorySettings {
 export interface GitHubRepositoryReconciliationOptions {
   readonly name: string;
   readonly owner: string;
-  readonly projectPath?: string;
-  readonly visibility?: GitHubRepositoryVisibility;
   readonly description?: string;
   readonly homepage?: string;
-  readonly topics?: readonly string[];
+  readonly projectPath?: string;
   readonly settings?: GitHubRepositorySettings;
+  readonly topics?: readonly string[];
+  readonly visibility?: GitHubRepositoryVisibility;
 }

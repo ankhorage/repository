@@ -2,14 +2,14 @@ import { isRecord, isString } from './ghCliJson.js';
 
 /*** Read the repository properties that reconciliation may compare without touching other settings. */
 export function readGitHubRemoteMetadata(repository: Record<string, unknown>): {
-  readonly description?: string;
-  readonly homepage?: string;
-  readonly topics?: readonly string[];
   readonly settings: {
     readonly hasIssues?: boolean;
     readonly hasProjects?: boolean;
     readonly hasWiki?: boolean;
   };
+  readonly description?: string;
+  readonly homepage?: string;
+  readonly topics?: readonly string[];
 } {
   return {
     description: typeof repository.description === 'string' ? repository.description : undefined,
@@ -30,8 +30,8 @@ export function readGitHubRemoteMetadata(repository: Record<string, unknown>): {
 
 /*** Read GitHub's canonical repository identity from an API document. */
 export function readGitHubRemoteIdentity(repository: Record<string, unknown>): {
-  readonly owner: string;
   readonly name: string;
+  readonly owner: string;
   readonly url: string;
 } {
   const owner =

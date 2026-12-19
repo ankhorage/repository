@@ -9,6 +9,7 @@ import type {
   GitHubRepositoryReadTarget,
   GitHubRepositoryTreeEntry,
 } from '../ports/GitHubRepositoryReadGateway.js';
+
 import { parseGitHubRepositoryUrl } from './parseGitHubRepositoryUrl.js';
 import { resolveGitHubUrlRevisionAsync } from './resolveGitHubUrlRevisionAsync.js';
 
@@ -83,8 +84,8 @@ function validateTree(
   entries: readonly GitHubRepositoryTreeEntry[],
   truncated: boolean,
 ): {
-  readonly files: readonly GitHubRepositoryTreeEntry[];
   readonly diagnostics: GitHubRepositoryMaterializationResult['diagnostics'];
+  readonly files: readonly GitHubRepositoryTreeEntry[];
 } {
   if (truncated) {
     throw new Error('GitHub repository tree is truncated and cannot be materialized safely.');

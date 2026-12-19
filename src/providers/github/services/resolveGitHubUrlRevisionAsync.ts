@@ -3,6 +3,7 @@ import type {
   GitHubRepositoryReadGateway,
   GitHubRepositoryReadTarget,
 } from '../ports/GitHubRepositoryReadGateway.js';
+
 import type { ParsedGitHubRepositoryUrl } from './parseGitHubRepositoryUrl.js';
 
 /** Resolve URL-derived ref candidates, falling back to the repository default branch. */
@@ -12,7 +13,7 @@ export async function resolveGitHubUrlRevisionAsync(
   target: GitHubRepositoryReadTarget,
   defaultBranch: string,
   signal: AbortSignal | undefined,
-): Promise<{ readonly commitSha: string; readonly treeSha: string; readonly ref: string }> {
+): Promise<{ readonly commitSha: string; readonly ref: string; readonly treeSha: string }> {
   const candidates = parsed.refCandidates.length === 0 ? [defaultBranch] : parsed.refCandidates;
   for (const ref of candidates) {
     try {

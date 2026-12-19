@@ -1,8 +1,9 @@
 import { lstat, readdir, readFile } from 'node:fs/promises';
 import { extname, join, relative, resolve, sep } from 'node:path';
 
-import type { RepositoryManifest } from '@ankhorage/contracts/repository';
 import ignore, { type Ignore } from 'ignore';
+
+import type { RepositoryManifest } from '@ankhorage/contracts/repository';
 
 import type { ProjectSnapshot } from '../definitions/ProjectSnapshot.js';
 import type { ProjectSnapshotEntry } from '../definitions/ProjectSnapshotEntry.js';

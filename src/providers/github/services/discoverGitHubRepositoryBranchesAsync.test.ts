@@ -7,7 +7,7 @@ test('uses only request-scoped authentication for a private repository branch re
   const originalFetch = globalThis.fetch;
   const authorizations: string[] = [];
   process.env.GITHUB_TOKEN = 'ambient-server-token';
-  globalThis.fetch = ((input: string | URL | Request, init?: RequestInit) => {
+  globalThis.fetch = ((input: Request | string | URL, init?: RequestInit) => {
     authorizations.push(new Headers(init?.headers).get('authorization') ?? 'missing');
     const url = input instanceof Request ? input.url : input instanceof URL ? input.href : input;
     return Promise.resolve(
@@ -25,7 +25,7 @@ test('uses only request-scoped authentication for a private repository branch re
   try {
     const result = await discoverGitHubRepositoryBranchesAsync({
       url: 'https://github.com/beindividualworld/com-be-individual',
-      authentication: { kind: 'user', accessToken: 'user-token' },
+      authentication: { accessToken: 'user-token', kind: 'user' },
     });
     expect(result).toMatchObject({ branches: ['draft', 'main'] });
     expect(authorizations).toEqual(['Bearer user-token', 'Bearer user-token']);

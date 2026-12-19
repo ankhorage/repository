@@ -2,11 +2,13 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import type { RepositoryManifest } from '@ankhorage/contracts/repository';
 import { expect, test } from 'bun:test';
+
+import type { RepositoryManifest } from '@ankhorage/contracts/repository';
 
 import type { ProjectSnapshot } from '../../../connection/definitions/ProjectSnapshot.js';
 import type { GitHubRepositoryTarget } from '../ports/GitHubRepositoryGateway.js';
+
 import { createGhCliRepositoryGateway } from './createGhCliRepositoryGateway.js';
 import {
   createInitialGitCommitAsync,
@@ -15,11 +17,11 @@ import {
 } from './reconcileGitHubRepositoryAsync.js';
 
 const repository: RepositoryManifest = {
-  provider: 'github',
-  owner: 'ankhorage',
-  name: 'ankh-demo',
-  url: 'https://github.com/ankhorage/ankh-demo',
   defaultBranch: 'main',
+  name: 'ankh-demo',
+  owner: 'ankhorage',
+  provider: 'github',
+  url: 'https://github.com/ankhorage/ankh-demo',
 };
 
 const target: GitHubRepositoryTarget = {
@@ -38,10 +40,10 @@ const snapshot: ProjectSnapshot = {
       encoding: 'utf-8',
     },
     {
-      path: 'src/index.ts',
-      mode: '100644',
       content: 'export {};\n',
       encoding: 'utf-8',
+      mode: '100644',
+      path: 'src/index.ts',
     },
   ],
 };
@@ -64,7 +66,7 @@ test('publishes a complete snapshot tree without inheriting bootstrap files', as
       if (endpoint.endsWith('/git/commits')) {
         return { stdout: JSON.stringify({ sha: 'commit-sha' }), stderr: '' };
       }
-      return { stdout: '{}', stderr: '' };
+      return { stderr: '', stdout: '{}' };
     },
   });
 
@@ -77,12 +79,12 @@ test('publishes a complete snapshot tree without inheriting bootstrap files', as
   expect(JSON.parse(treeCall?.input ?? '')).toEqual({
     tree: [
       {
-        path: '.ankhorage/repository.json',
         mode: '100644',
-        type: 'blob',
+        path: '.ankhorage/repository.json',
         sha: 'blob-1',
+        type: 'blob',
       },
-      { path: 'src/index.ts', mode: '100644', type: 'blob', sha: 'blob-2' },
+      { mode: '100644', path: 'src/index.ts', sha: 'blob-2', type: 'blob' },
     ],
   });
 });
@@ -111,16 +113,16 @@ test('verifies equivalent path sets with locale-sensitive path ordering', async 
     entries: [
       ...snapshot.entries,
       {
-        path: 'infra/minikube/README.md',
-        mode: '100644',
         content: '# Minikube\n',
         encoding: 'utf-8',
+        mode: '100644',
+        path: 'infra/minikube/README.md',
       },
       {
-        path: 'infra/minikube/app-image/Dockerfile',
-        mode: '100644',
         content: 'FROM scratch\n',
         encoding: 'utf-8',
+        mode: '100644',
+        path: 'infra/minikube/app-image/Dockerfile',
       },
     ],
   };

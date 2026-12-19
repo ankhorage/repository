@@ -11,7 +11,7 @@ type RequestJsonResponseAsync = (
   url: string,
   subject: string,
   signal: AbortSignal | undefined,
-) => Promise<{ readonly value: unknown; readonly link: string | null }>;
+) => Promise<{ readonly link: null | string; readonly value: unknown }>;
 
 const API_ORIGIN = 'https://api.github.com';
 const MAX_REPOSITORY_PAGES = 1_000;
@@ -43,7 +43,7 @@ export function createGitHubHttpRepositoryDiscoveryGateway(
 /** Read every visible branch name from GitHub's repository branch endpoint. */
 async function listRepositoryBranchesAsync(
   requestJsonResponseAsync: RequestJsonResponseAsync,
-  target: { readonly owner: string; readonly name: string },
+  target: { readonly name: string; readonly owner: string },
   signal: AbortSignal | undefined,
 ): Promise<readonly string[]> {
   let nextUrl: string | undefined =
@@ -201,7 +201,7 @@ function parseBranchName(value: unknown): string {
 
 /** Select the next GitHub pagination target while rejecting an unexpected cross-origin link. */
 function nextPageUrl(
-  link: string | null,
+  link: null | string,
   pagination: RepositoryPagination,
   previousPage: number,
 ): string | undefined {
@@ -249,8 +249,8 @@ function pageNumber(url: URL): number {
 
 interface RepositoryPagination {
   readonly path: string;
-  readonly organizationPath?: string;
   readonly filters?: Readonly<Record<string, string>>;
+  readonly organizationPath?: string;
 }
 
 /*** Require a positive GitHub numeric resource identifier before trusting its canonical path. */

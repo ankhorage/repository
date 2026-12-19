@@ -1,19 +1,19 @@
 import type { RepositoryManifest } from '@ankhorage/contracts/repository';
 
-export type RepositoryConnectionStatus = 'connected' | 'already-connected';
+export type RepositoryConnectionStatus = 'already-connected' | 'connected';
 
 interface RepositoryConnectionSuccess {
-  readonly status: RepositoryConnectionStatus;
   readonly repository: RepositoryManifest;
+  readonly status: RepositoryConnectionStatus;
   readonly appCommitSha?: string;
 }
 
 export interface RepositoryConnectionFailure {
-  readonly status: 'recoverable-failure' | 'conflict';
-  readonly stage: string;
   readonly code: string;
   readonly message: string;
+  readonly stage: string;
+  readonly status: 'conflict' | 'recoverable-failure';
   readonly repository?: RepositoryManifest;
 }
 
-export type RepositoryConnectionResult = RepositoryConnectionSuccess | RepositoryConnectionFailure;
+export type RepositoryConnectionResult = RepositoryConnectionFailure | RepositoryConnectionSuccess;

@@ -1,10 +1,11 @@
 import { materializeGitHubRepositoryAsync } from '../../../providers/github/services/materializeGitHubRepositoryAsync.js';
+
 import { parseMaterializeCommandOptions } from './parseMaterializeCommandOptions.js';
 
 export interface MaterializeCommandRequest {
   readonly argv?: readonly string[];
-  readonly stdout?: (line: string) => void;
   readonly stderr?: (line: string) => void;
+  readonly stdout?: (line: string) => void;
 }
 
 /*** Materialize one GitHub repository and print the immutable revision plus local root. */

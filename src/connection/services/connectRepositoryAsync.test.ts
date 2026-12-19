@@ -5,11 +5,11 @@ import { connectRepositoryAsync } from './connectRepositoryAsync.js';
 test('rejects a GitHub repository manifest whose canonical URL does not match identity', async () => {
   const result = await connectRepositoryAsync({
     repository: {
-      provider: 'github',
-      owner: 'ankhorage',
-      name: 'demo',
-      url: 'https://github.com/other/demo',
       defaultBranch: 'main',
+      name: 'demo',
+      owner: 'ankhorage',
+      provider: 'github',
+      url: 'https://github.com/other/demo',
     },
   });
 
@@ -19,11 +19,11 @@ test('rejects a GitHub repository manifest whose canonical URL does not match id
     code: 'repository-url-mismatch',
     message: 'Repository URL must match https://github.com/ankhorage/demo.',
     repository: {
-      provider: 'github',
-      owner: 'ankhorage',
-      name: 'demo',
-      url: 'https://github.com/other/demo',
       defaultBranch: 'main',
+      name: 'demo',
+      owner: 'ankhorage',
+      provider: 'github',
+      url: 'https://github.com/other/demo',
     },
   });
 });

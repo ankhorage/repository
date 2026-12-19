@@ -16,11 +16,11 @@ import type {
 } from '../ports/GitHubRepositoryGateway.js';
 
 export interface GitHubRepositoryPreflight {
-  readonly target: GitHubRepositoryTarget;
   readonly identity: GitHubRepositoryConnectionIdentity;
-  readonly manifest?: RepositoryManifest;
-  readonly snapshot: ProjectSnapshot;
   readonly remote: GitHubRemoteRepository;
+  readonly snapshot: ProjectSnapshot;
+  readonly target: GitHubRepositoryTarget;
+  readonly manifest?: RepositoryManifest;
 }
 
 /** Inspect all local and remote state before allowing a repository mutation. */

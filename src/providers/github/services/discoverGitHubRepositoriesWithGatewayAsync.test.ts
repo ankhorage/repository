@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test';
 
 import type { GitHubRepositoryDiscoveryGateway } from '../ports/GitHubRepositoryDiscoveryGateway.js';
+
 import { discoverGitHubRepositoriesWithGatewayAsync } from './discoverGitHubRepositoriesWithGatewayAsync.js';
 
 test.each(['ankhorage', '@ankhorage', 'github.com/ankhorage', 'https://github.com/ankhorage'])(

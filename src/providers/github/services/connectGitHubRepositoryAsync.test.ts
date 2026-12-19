@@ -1,16 +1,18 @@
-import type { RepositoryManifest } from '@ankhorage/contracts/repository';
 import { expect, test } from 'bun:test';
+
+import type { RepositoryManifest } from '@ankhorage/contracts/repository';
 
 import type { ProjectSnapshot } from '../../../connection/definitions/ProjectSnapshot.js';
 import type { GitHubRepositoryGateway } from '../ports/GitHubRepositoryGateway.js';
+
 import { connectGitHubRepositoryAsync } from './connectGitHubRepositoryAsync.js';
 
 const repository: RepositoryManifest = {
-  provider: 'github',
-  owner: 'ankhorage',
-  name: 'ankh-demo',
-  url: 'https://github.com/ankhorage/ankh-demo',
   defaultBranch: 'main',
+  name: 'ankh-demo',
+  owner: 'ankhorage',
+  provider: 'github',
+  url: 'https://github.com/ankhorage/ankh-demo',
 };
 
 const snapshot: ProjectSnapshot = {

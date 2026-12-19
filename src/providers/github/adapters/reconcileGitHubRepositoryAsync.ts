@@ -1,4 +1,3 @@
-import { spawn } from 'node:child_process';
 import { lstat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
@@ -6,8 +5,9 @@ import type {
   GitHubRepositoryTarget,
   GitInitialPublicationState,
 } from '../ports/GitHubRepositoryGateway.js';
+
 import type { GhResult, GhRunner } from './createGhCliRepositoryGateway.js';
-import { sanitizeGhError } from './ghCliJson.js';
+import { runGitAsync } from './runGitAsync.js';
 
 type GitRunner = (projectPath: string, args: readonly string[]) => Promise<GhResult>;
 
@@ -17,9 +17,9 @@ export async function inspectLocalGitRepositoryAsync(
   gitRunner: GitRunner = runGitAsync,
 ): Promise<{
   readonly exists: boolean;
-  readonly root?: string;
   readonly fetchOriginUrls: readonly string[];
   readonly pushOriginUrls: readonly string[];
+  readonly root?: string;
 }> {
   const root = await readGitRootAsync(projectPath, gitRunner);
   if (root === undefined) return { exists: false, fetchOriginUrls: [], pushOriginUrls: [] };
@@ -146,12 +146,12 @@ export async function reconcileGitHubRepositoryMetadataAsync(
   desired: {
     readonly description?: string;
     readonly homepage?: string;
-    readonly topics?: readonly string[];
     readonly settings?: {
       readonly hasIssues?: boolean;
       readonly hasProjects?: boolean;
       readonly hasWiki?: boolean;
     };
+    readonly topics?: readonly string[];
   },
 ): Promise<void> {
   const prefix = `repos/${target.owner}/${target.name}`;
@@ -177,11 +177,6 @@ export async function reconcileGitHubRepositoryMetadataAsync(
   }
 }
 
-/*** Run one local Git command without shell interpolation. */
-function runGitAsync(projectPath: string, args: readonly string[]): Promise<GhResult> {
-  return runProcessAsync('git', ['-C', projectPath, ...args]);
-}
-
 /*** Check that Git can resolve the configured author identity without revealing its values. */
 async function hasGitIdentityAsync(projectPath: string): Promise<boolean> {
   try {
@@ -192,7 +187,6 @@ async function hasGitIdentityAsync(projectPath: string): Promise<boolean> {
     throw error;
   }
 }
-
 /*** Read a missing HEAD as initial state while preserving all unrelated Git failures. */
 async function readHeadAsync(projectPath: string): Promise<string | undefined> {
   try {
@@ -305,29 +299,4 @@ async function readOptionalGitValuesAsync(
     if (!(error instanceof Error) || !error.message.includes('No such remote')) throw error;
     return [];
   }
-}
-
-/*** Execute a local process with no shell and no interactive input. */
-function runProcessAsync(command: string, args: readonly string[]): Promise<GhResult> {
-  return new Promise((resolve, reject) => {
-    const child = spawn(command, args, { stdio: ['ignore', 'pipe', 'pipe'] });
-    let stdout = '';
-    let stderr = '';
-    child.stdout.on('data', (chunk: Buffer) => {
-      stdout += chunk.toString();
-    });
-    child.stderr.on('data', (chunk: Buffer) => {
-      stderr += chunk.toString();
-    });
-    child.once('error', reject);
-    child.once('close', (code) => {
-      if (code === 0) {
-        resolve({ stdout, stderr });
-      } else {
-        reject(
-          new Error(`${command} command failed (${code ?? 'unknown'}): ${sanitizeGhError(stderr)}`),
-        );
-      }
-    });
-  });
 }

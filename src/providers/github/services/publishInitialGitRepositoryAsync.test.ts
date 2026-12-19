@@ -4,6 +4,7 @@ import type {
   GitHubRepositoryReconciliationGateway,
   GitInitialPublicationState,
 } from '../ports/GitHubRepositoryGateway.js';
+
 import { publishInitialGitRepositoryAsync } from './publishInitialGitRepositoryAsync.js';
 
 const options = {
@@ -23,7 +24,7 @@ test('commits only Devtools-authorized files, pushes without force, and verifies
 
   expect(result).toEqual({
     status: 'published',
-    repository: { owner: 'ankhorage', name: 'demo', url: 'https://github.com/ankhorage/demo' },
+    repository: { name: 'demo', owner: 'ankhorage', url: 'https://github.com/ankhorage/demo' },
     branch: 'main',
     commitSha: 'initial-commit',
   });
@@ -134,8 +135,8 @@ const reconciliationGateway = {
   assertAuthenticatedAsync: () => Promise.resolve(),
   getAuthenticatedOwnerAsync: () => Promise.resolve('ankhorage'),
   inspectRepositoryAsync: (target: {
-    readonly owner: string;
     readonly name: string;
+    readonly owner: string;
     readonly url: string;
   }) =>
     Promise.resolve({

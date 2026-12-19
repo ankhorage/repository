@@ -1,9 +1,9 @@
 type ProjectSnapshotEntryMode = '100644' | '100755';
-type ProjectSnapshotEntryEncoding = 'utf-8' | 'base64';
+type ProjectSnapshotEntryEncoding = 'base64' | 'utf-8';
 
 export interface ProjectSnapshotEntry {
-  readonly path: string;
-  readonly mode: ProjectSnapshotEntryMode;
   readonly content: string;
   readonly encoding: ProjectSnapshotEntryEncoding;
+  readonly mode: ProjectSnapshotEntryMode;
+  readonly path: string;
 }

@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test';
 
 import type { GitHubRepositoryReconciliationGateway } from '../ports/GitHubRepositoryGateway.js';
+
 import { reconcileGitHubRepositoryAsync } from './reconcileGitHubRepositoryAsync.js';
 
 const options = {
@@ -28,22 +29,22 @@ const unexpectedSnapshotMethods = {
 
 interface TestRemote {
   readonly exists: boolean;
-  readonly owner?: string;
-  readonly name?: string;
-  readonly url?: string;
-  readonly visibility?: 'private' | 'public';
+  readonly defaultBranch?: string;
   readonly description?: string;
   readonly homepage?: string;
-  readonly topics?: readonly string[];
+  readonly name?: string;
+  readonly owner?: string;
   readonly settings?: { readonly hasIssues?: boolean };
-  readonly defaultBranch?: string;
+  readonly topics?: readonly string[];
+  readonly url?: string;
+  readonly visibility?: 'private' | 'public';
 }
 
 interface TestLocal {
   readonly exists: boolean;
-  readonly root?: string;
   readonly fetchOriginUrls?: readonly string[];
   readonly pushOriginUrls?: readonly string[];
+  readonly root?: string;
 }
 
 test('initializes local Git, creates a missing remote, and reconciles explicit metadata', async () => {
@@ -56,10 +57,10 @@ test('initializes local Git, creates a missing remote, and reconciles explicit m
   expect(result).toEqual({
     status: 'created',
     repository: {
-      owner: 'ankhorage',
-      name: 'demo',
-      url: 'https://github.com/ankhorage/demo',
       defaultBranch: 'main',
+      name: 'demo',
+      owner: 'ankhorage',
+      url: 'https://github.com/ankhorage/demo',
     },
     initializedLocalGit: true,
   });

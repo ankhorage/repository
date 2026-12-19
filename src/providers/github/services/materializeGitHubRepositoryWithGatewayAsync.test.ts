@@ -5,6 +5,7 @@ import { expect, test } from 'bun:test';
 
 import { GitHubRepositoryDiscoveryError } from '../definitions/GitHubRepositoryDiscoveryResult.js';
 import type { GitHubRepositoryReadGateway } from '../ports/GitHubRepositoryReadGateway.js';
+
 import { materializeGitHubRepositoryWithGatewayAsync } from './materializeGitHubRepositoryWithGatewayAsync.js';
 
 test('materializes an exact explicit GitHub revision and cleans up the isolated root', async () => {
@@ -178,9 +179,9 @@ test('skips symbolic links with warnings without reading their target bytes', as
 
 function createGateway(options: {
   readonly files: Readonly<Record<string, string>>;
-  readonly requestedRefs?: string[];
   readonly acceptedRefs?: readonly string[];
   readonly defaultBranch?: string;
+  readonly requestedRefs?: string[];
   readonly truncated?: boolean;
   readonly onRead?: () => void;
   readonly onReadPath?: (path: string) => void;

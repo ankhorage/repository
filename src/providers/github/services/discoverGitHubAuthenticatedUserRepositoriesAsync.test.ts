@@ -7,7 +7,7 @@ test('fails closed for malformed public authenticated inventory credentials with
   const originalFetch = globalThis.fetch;
   const requests: unknown[] = [];
   process.env.GITHUB_TOKEN = 'ambient-server-token';
-  globalThis.fetch = ((input: string | URL | Request) => {
+  globalThis.fetch = ((input: Request | string | URL) => {
     requests.push(input);
     return Promise.resolve(Response.json([]));
   }) as typeof fetch;
@@ -20,9 +20,9 @@ test('fails closed for malformed public authenticated inventory credentials with
       { authentication: null },
       { authentication: 'anonymous' },
       { authentication: 'environment' },
-      { authentication: { kind: 'user', accessToken: '' } },
-      { authentication: { kind: 'user', accessToken: '   ' } },
-      { authentication: { kind: 'other', accessToken: 'token' } },
+      { authentication: { accessToken: '', kind: 'user' } },
+      { authentication: { accessToken: '   ', kind: 'user' } },
+      { authentication: { accessToken: 'token', kind: 'other' } },
     ]) {
       await expectPermissionDeniedAsync(input);
     }
@@ -51,17 +51,17 @@ test('keeps concurrent public authenticated inventories isolated from ambient cr
   const originalFetch = globalThis.fetch;
   const authorizations: string[] = [];
   process.env.GITHUB_TOKEN = 'ambient-server-token';
-  globalThis.fetch = ((_input: string | URL | Request, init?: RequestInit) => {
+  globalThis.fetch = ((_input: Request | string | URL, init?: RequestInit) => {
     authorizations.push(new Headers(init?.headers).get('authorization') ?? 'missing');
     return Promise.resolve(Response.json([]));
   }) as typeof fetch;
   try {
     await Promise.all([
       discoverGitHubAuthenticatedUserRepositoriesAsync({
-        authentication: { kind: 'user', accessToken: 'user-a-token' },
+        authentication: { accessToken: 'user-a-token', kind: 'user' },
       }),
       discoverGitHubAuthenticatedUserRepositoriesAsync({
-        authentication: { kind: 'user', accessToken: 'user-b-token' },
+        authentication: { accessToken: 'user-b-token', kind: 'user' },
       }),
     ]);
     expect(authorizations).toEqual(['Bearer user-a-token', 'Bearer user-b-token']);
