@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.14.12",
+      "value": "v0.15.0",
       "color": "cb3837"
     },
     {
@@ -88,28 +88,28 @@
       "severity": "warning",
       "message": "Exported function connectGitHubRepositoryAsync has no documentation description.",
       "sourcePath": "src/providers/github/services/connectGitHubRepositoryAsync.ts",
-      "line": 31
+      "line": 32
     },
     {
       "ruleId": "documentation.public-function.description",
       "severity": "warning",
       "message": "Exported function discoverGitHubRepositoriesAsync has no documentation description.",
       "sourcePath": "src/providers/github/services/discoverGitHubRepositoriesAsync.ts",
-      "line": 7
+      "line": 8
     },
     {
       "ruleId": "documentation.public-function.description",
       "severity": "warning",
       "message": "Exported function discoverGitHubRepositoryBranchesAsync has no documentation description.",
       "sourcePath": "src/providers/github/services/discoverGitHubRepositoryBranchesAsync.ts",
-      "line": 7
+      "line": 8
     },
     {
       "ruleId": "documentation.public-function.description",
       "severity": "warning",
       "message": "Exported function resolveGitHubRepositoryRevisionAsync has no documentation description.",
       "sourcePath": "src/providers/github/services/resolveGitHubRepositoryRevisionAsync.ts",
-      "line": 7
+      "line": 8
     }
   ],
   "config": null,
@@ -424,6 +424,7 @@
       "isEntrypoint": true,
       "dependencies": [],
       "exports": [
+        "checkpointGitHubRepositoryAsync",
         "connectGitHubRepositoryAsync",
         "discoverGitHubAuthenticatedUserRepositoriesAsync",
         "discoverGitHubRepositoriesAsync",
@@ -436,6 +437,8 @@
         "GitHubRepositoryAuthentication",
         "GitHubRepositoryBranchDiscoveryOptions",
         "GitHubRepositoryBranchDiscoveryResult",
+        "GitHubRepositoryCheckpointOptions",
+        "GitHubRepositoryCheckpointResult",
         "GitHubRepositoryConnectionFailure",
         "GitHubRepositoryConnectionOptions",
         "GitHubRepositoryConnectionResult",
@@ -448,6 +451,10 @@
         "GitHubRepositoryMaterializationDiagnostic",
         "GitHubRepositoryMaterializationOptions",
         "GitHubRepositoryMaterializationResult",
+        "GitHubRepositoryPullOptions",
+        "GitHubRepositoryPullResult",
+        "GitHubRepositoryPushOptions",
+        "GitHubRepositoryPushResult",
         "GitHubRepositoryReconciliationOptions",
         "GitHubRepositoryReconciliationResult",
         "GitHubRepositoryRevisionResolutionOptions",
@@ -457,6 +464,8 @@
         "GitHubRepositoryVisibility",
         "materializeGitHubRepositoryAsync",
         "publishInitialGitRepositoryAsync",
+        "pullGitHubRepositoryAsync",
+        "pushGitHubRepositoryCheckpointAsync",
         "reconcileGitHubRepositoryAsync",
         "resolveGitHubRepositoryRevisionAsync"
       ]
@@ -528,6 +537,7 @@
       "dependencies": [
         "src/connection/definitions/ProjectSnapshot.ts",
         "src/connection/utils/getProjectSnapshotPaths.ts",
+        "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts",
         "src/providers/github/adapters/ghCliJson.ts",
         "src/providers/github/adapters/readGitHubRemoteMetadata.ts",
         "src/providers/github/adapters/readGitHubRepositoryContentsAsync.ts",
@@ -628,6 +638,17 @@
       ]
     },
     {
+      "path": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/providers/github/adapters/runGitAsync.ts",
+        "src/providers/github/ports/GitHubRepositoryGateway.ts"
+      ],
+      "exports": [
+        "createGitRepositorySynchronizationGateway"
+      ]
+    },
+    {
       "path": "src/providers/github/adapters/ghCliJson.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -679,7 +700,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/providers/github/adapters/createGhCliRepositoryGateway.ts",
-        "src/providers/github/adapters/ghCliJson.ts",
+        "src/providers/github/adapters/runGitAsync.ts",
         "src/providers/github/ports/GitHubRepositoryGateway.ts"
       ],
       "exports": [
@@ -690,6 +711,16 @@
         "pushInitialGitBranchAsync",
         "reconcileGitHubRepositoryMetadataAsync",
         "setLocalGitOriginAsync"
+      ]
+    },
+    {
+      "path": "src/providers/github/adapters/runGitAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/providers/github/adapters/ghCliJson.ts"
+      ],
+      "exports": [
+        "runGitAsync"
       ]
     },
     {
@@ -744,6 +775,22 @@
       "dependencies": [],
       "exports": [
         "GitHubRepositoryBranchDiscoveryResult"
+      ]
+    },
+    {
+      "path": "src/providers/github/definitions/GitHubRepositoryCheckpointOptions.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "GitHubRepositoryCheckpointOptions"
+      ]
+    },
+    {
+      "path": "src/providers/github/definitions/GitHubRepositoryCheckpointResult.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "GitHubRepositoryCheckpointResult"
       ]
     },
     {
@@ -808,6 +855,38 @@
       "exports": [
         "GitHubRepositoryMaterializationDiagnostic",
         "GitHubRepositoryMaterializationResult"
+      ]
+    },
+    {
+      "path": "src/providers/github/definitions/GitHubRepositoryPullOptions.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "GitHubRepositoryPullOptions"
+      ]
+    },
+    {
+      "path": "src/providers/github/definitions/GitHubRepositoryPullResult.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "GitHubRepositoryPullResult"
+      ]
+    },
+    {
+      "path": "src/providers/github/definitions/GitHubRepositoryPushOptions.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "GitHubRepositoryPushOptions"
+      ]
+    },
+    {
+      "path": "src/providers/github/definitions/GitHubRepositoryPushResult.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "GitHubRepositoryPushResult"
       ]
     },
     {
@@ -890,8 +969,10 @@
         "GitHubRemoteRepository",
         "GitHubRepositoryGateway",
         "GitHubRepositoryReconciliationGateway",
+        "GitHubRepositorySynchronizationGateway",
         "GitHubRepositoryTarget",
-        "GitInitialPublicationState"
+        "GitInitialPublicationState",
+        "GitRepositorySynchronizationState"
       ]
     },
     {
@@ -905,6 +986,19 @@
         "GitHubRepositoryRevision",
         "GitHubRepositoryTree",
         "GitHubRepositoryTreeEntry"
+      ]
+    },
+    {
+      "path": "src/providers/github/services/checkpointGitHubRepositoryAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/providers/github/adapters/createGhCliRepositoryGateway.ts",
+        "src/providers/github/definitions/GitHubRepositoryCheckpointOptions.ts",
+        "src/providers/github/definitions/GitHubRepositoryCheckpointResult.ts",
+        "src/providers/github/ports/GitHubRepositoryGateway.ts"
+      ],
+      "exports": [
+        "checkpointGitHubRepositoryAsync"
       ]
     },
     {
@@ -1060,6 +1154,17 @@
       ]
     },
     {
+      "path": "src/providers/github/services/gitHubRepositorySynchronizationAsync.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/providers/github/ports/GitHubRepositoryGateway.ts",
+        "src/providers/github/services/checkpointGitHubRepositoryAsync.ts",
+        "src/providers/github/services/pullGitHubRepositoryAsync.ts",
+        "src/providers/github/services/pushGitHubRepositoryCheckpointAsync.ts"
+      ],
+      "exports": []
+    },
+    {
       "path": "src/providers/github/services/inspectGitHubRepositoryPreflightAsync.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -1159,6 +1264,32 @@
       ]
     },
     {
+      "path": "src/providers/github/services/pullGitHubRepositoryAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/providers/github/adapters/createGhCliRepositoryGateway.ts",
+        "src/providers/github/definitions/GitHubRepositoryPullOptions.ts",
+        "src/providers/github/definitions/GitHubRepositoryPullResult.ts",
+        "src/providers/github/ports/GitHubRepositoryGateway.ts"
+      ],
+      "exports": [
+        "pullGitHubRepositoryAsync"
+      ]
+    },
+    {
+      "path": "src/providers/github/services/pushGitHubRepositoryCheckpointAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/providers/github/adapters/createGhCliRepositoryGateway.ts",
+        "src/providers/github/definitions/GitHubRepositoryPushOptions.ts",
+        "src/providers/github/definitions/GitHubRepositoryPushResult.ts",
+        "src/providers/github/ports/GitHubRepositoryGateway.ts"
+      ],
+      "exports": [
+        "pushGitHubRepositoryCheckpointAsync"
+      ]
+    },
+    {
       "path": "src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -1232,6 +1363,51 @@
   ],
   "exports": [
     {
+      "name": "checkpointGitHubRepositoryAsync",
+      "title": null,
+      "description": "Create one explicit local checkpoint only from the caller's exact reviewed base revision.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/providers/github/services/checkpointGitHubRepositoryAsync.ts",
+      "sourceLocation": {
+        "filePath": "src/providers/github/services/checkpointGitHubRepositoryAsync.ts",
+        "line": 9,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/github/index.ts"
+      ],
+      "relatedSymbols": [
+        "GitHubRepositoryCheckpointOptions",
+        "GitHubRepositoryCheckpointResult"
+      ],
+      "signatures": [
+        {
+          "label": "(options: GitHubRepositoryCheckpointOptions, dependencies?: { readonly gateway?: GitHubRepositorySynchronizationGateway; }) => Promise<GitHubRepositoryCheckpointResult>",
+          "parameters": [
+            {
+              "name": "dependencies",
+              "type": "{ readonly gateway?: GitHubRepositorySynchronizationGateway; }",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "options",
+              "type": "GitHubRepositoryCheckpointOptions",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "Promise<GitHubRepositoryCheckpointResult>",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "connectGitHubRepositoryAsync",
       "title": null,
       "description": null,
@@ -1242,7 +1418,7 @@
       "modulePath": "src/providers/github/services/connectGitHubRepositoryAsync.ts",
       "sourceLocation": {
         "filePath": "src/providers/github/services/connectGitHubRepositoryAsync.ts",
-        "line": 31,
+        "line": 32,
         "column": 1
       },
       "exportPaths": [
@@ -1328,7 +1504,7 @@
       "modulePath": "src/providers/github/services/discoverGitHubAuthenticatedUserRepositoriesAsync.ts",
       "sourceLocation": {
         "filePath": "src/providers/github/services/discoverGitHubAuthenticatedUserRepositoriesAsync.ts",
-        "line": 15,
+        "line": 16,
         "column": 1
       },
       "exportPaths": [
@@ -1367,7 +1543,7 @@
       "modulePath": "src/providers/github/services/discoverGitHubRepositoriesAsync.ts",
       "sourceLocation": {
         "filePath": "src/providers/github/services/discoverGitHubRepositoriesAsync.ts",
-        "line": 7,
+        "line": 8,
         "column": 1
       },
       "exportPaths": [
@@ -1406,7 +1582,7 @@
       "modulePath": "src/providers/github/services/discoverGitHubRepositoryBranchesAsync.ts",
       "sourceLocation": {
         "filePath": "src/providers/github/services/discoverGitHubRepositoryBranchesAsync.ts",
-        "line": 7,
+        "line": 8,
         "column": 1
       },
       "exportPaths": [
@@ -1607,7 +1783,7 @@
         {
           "name": "repository",
           "kind": "property",
-          "type": "{ readonly owner: string; readonly name: string; readonly url: string; }",
+          "type": "{ readonly name: string; readonly owner: string; readonly url: string; }",
           "required": true,
           "description": null
         },
@@ -1748,7 +1924,109 @@
         {
           "name": "repository",
           "kind": "property",
-          "type": "{ readonly id: string; readonly owner: string; readonly name: string; readonly url: string; readonly defaultBranch: string; }",
+          "type": "{ readonly defaultBranch: string; readonly id: string; readonly name: string; readonly owner: string; readonly url: string; }",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "GitHubRepositoryCheckpointOptions",
+      "title": null,
+      "description": "Describe one explicitly reviewed, allowlisted local checkpoint based on an exact current revision.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/providers/github/definitions/GitHubRepositoryCheckpointOptions.ts",
+      "sourceLocation": {
+        "filePath": "src/providers/github/definitions/GitHubRepositoryCheckpointOptions.ts",
+        "line": 2,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/github/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "branch",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "commitMessage",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "expectedBaseCommitSha",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "paths",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "projectPath",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "GitHubRepositoryCheckpointResult",
+      "title": null,
+      "description": "Report the immutable local checkpoint created from one expected base revision.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/providers/github/definitions/GitHubRepositoryCheckpointResult.ts",
+      "sourceLocation": {
+        "filePath": "src/providers/github/definitions/GitHubRepositoryCheckpointResult.ts",
+        "line": 2,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/github/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "baseCommitSha",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "branch",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "commitSha",
+          "kind": "property",
+          "type": "string",
           "required": true,
           "description": null
         }
@@ -2264,7 +2542,7 @@
         {
           "name": "repository",
           "kind": "property",
-          "type": "{ readonly owner: string; readonly name: string; readonly url: string; readonly defaultBranch: string; }",
+          "type": "{ readonly defaultBranch: string; readonly name: string; readonly owner: string; readonly url: string; }",
           "required": true,
           "description": null
         },
@@ -2277,6 +2555,196 @@
         },
         {
           "name": "rootPath",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "GitHubRepositoryPullOptions",
+      "title": null,
+      "description": "Describe a controlled fast-forward pull from an approved incoming commit without merge conflict resolution.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/providers/github/definitions/GitHubRepositoryPullOptions.ts",
+      "sourceLocation": {
+        "filePath": "src/providers/github/definitions/GitHubRepositoryPullOptions.ts",
+        "line": 2,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/github/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "branch",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "expectedLocalCommitSha",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "expectedRemoteCommitSha",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "expectedSharedBaseCommitSha",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "projectPath",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "GitHubRepositoryPullResult",
+      "title": null,
+      "description": "Report whether a controlled pull fast-forwarded the local branch or found it already current.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/providers/github/definitions/GitHubRepositoryPullResult.ts",
+      "sourceLocation": {
+        "filePath": "src/providers/github/definitions/GitHubRepositoryPullResult.ts",
+        "line": 2,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/github/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "branch",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "commitSha",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "status",
+          "kind": "property",
+          "type": "\"fast-forwarded\" | \"up-to-date\"",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "GitHubRepositoryPushOptions",
+      "title": null,
+      "description": "Describe a non-force push of one locally reviewed checkpoint against the expected remote base.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/providers/github/definitions/GitHubRepositoryPushOptions.ts",
+      "sourceLocation": {
+        "filePath": "src/providers/github/definitions/GitHubRepositoryPushOptions.ts",
+        "line": 2,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/github/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "branch",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "expectedLocalCommitSha",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "expectedRemoteCommitSha",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "projectPath",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "GitHubRepositoryPushResult",
+      "title": null,
+      "description": "Report the exact remote revision confirmed after a non-force checkpoint push.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/providers/github/definitions/GitHubRepositoryPushResult.ts",
+      "sourceLocation": {
+        "filePath": "src/providers/github/definitions/GitHubRepositoryPushResult.ts",
+        "line": 2,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/github/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "branch",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "commitSha",
           "kind": "property",
           "type": "string",
           "required": true,
@@ -2397,7 +2865,7 @@
         {
           "name": "repository",
           "kind": "property",
-          "type": "{ readonly owner: string; readonly name: string; readonly url: string; readonly defaultBranch: string; }",
+          "type": "{ readonly defaultBranch: string; readonly name: string; readonly owner: string; readonly url: string; }",
           "required": true,
           "description": null
         },
@@ -2480,7 +2948,7 @@
         {
           "name": "repository",
           "kind": "property",
-          "type": "{ readonly id: string; readonly owner: string; readonly name: string; readonly url: string; readonly defaultBranch: string; }",
+          "type": "{ readonly defaultBranch: string; readonly id: string; readonly name: string; readonly owner: string; readonly url: string; }",
           "required": true,
           "description": null
         },
@@ -2608,7 +3076,7 @@
       "modulePath": "src/providers/github/services/materializeGitHubRepositoryAsync.ts",
       "sourceLocation": {
         "filePath": "src/providers/github/services/materializeGitHubRepositoryAsync.ts",
-        "line": 7,
+        "line": 8,
         "column": 1
       },
       "exportPaths": [
@@ -2647,7 +3115,7 @@
       "modulePath": "src/providers/github/services/publishInitialGitRepositoryAsync.ts",
       "sourceLocation": {
         "filePath": "src/providers/github/services/publishInitialGitRepositoryAsync.ts",
-        "line": 13,
+        "line": 14,
         "column": 1
       },
       "exportPaths": [
@@ -2675,6 +3143,96 @@
             }
           ],
           "returnType": "Promise<GitHubInitialGitPublicationResult>",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "pullGitHubRepositoryAsync",
+      "title": null,
+      "description": "Fast-forward a clean branch only to the reviewed inbound commit sharing the expected base.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/providers/github/services/pullGitHubRepositoryAsync.ts",
+      "sourceLocation": {
+        "filePath": "src/providers/github/services/pullGitHubRepositoryAsync.ts",
+        "line": 9,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/github/index.ts"
+      ],
+      "relatedSymbols": [
+        "GitHubRepositoryPullOptions",
+        "GitHubRepositoryPullResult"
+      ],
+      "signatures": [
+        {
+          "label": "(options: GitHubRepositoryPullOptions, dependencies?: { readonly gateway?: GitHubRepositorySynchronizationGateway; }) => Promise<GitHubRepositoryPullResult>",
+          "parameters": [
+            {
+              "name": "dependencies",
+              "type": "{ readonly gateway?: GitHubRepositorySynchronizationGateway; }",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "options",
+              "type": "GitHubRepositoryPullOptions",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "Promise<GitHubRepositoryPullResult>",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "pushGitHubRepositoryCheckpointAsync",
+      "title": null,
+      "description": "Push one reviewed checkpoint only when the known remote base remains unchanged.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/providers/github/services/pushGitHubRepositoryCheckpointAsync.ts",
+      "sourceLocation": {
+        "filePath": "src/providers/github/services/pushGitHubRepositoryCheckpointAsync.ts",
+        "line": 9,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/github/index.ts"
+      ],
+      "relatedSymbols": [
+        "GitHubRepositoryPushOptions",
+        "GitHubRepositoryPushResult"
+      ],
+      "signatures": [
+        {
+          "label": "(options: GitHubRepositoryPushOptions, dependencies?: { readonly gateway?: GitHubRepositorySynchronizationGateway; }) => Promise<GitHubRepositoryPushResult>",
+          "parameters": [
+            {
+              "name": "dependencies",
+              "type": "{ readonly gateway?: GitHubRepositorySynchronizationGateway; }",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "options",
+              "type": "GitHubRepositoryPushOptions",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "Promise<GitHubRepositoryPushResult>",
           "returnDescription": null
         }
       ],
@@ -2799,7 +3357,7 @@
         {
           "name": "status",
           "kind": "property",
-          "type": "\"recoverable-failure\" | \"conflict\"",
+          "type": "\"conflict\" | \"recoverable-failure\"",
           "required": true,
           "description": null
         }
@@ -2929,7 +3487,7 @@
       "modulePath": "src/providers/github/services/resolveGitHubRepositoryRevisionAsync.ts",
       "sourceLocation": {
         "filePath": "src/providers/github/services/resolveGitHubRepositoryRevisionAsync.ts",
-        "line": 7,
+        "line": 8,
         "column": 1
       },
       "exportPaths": [
@@ -2989,7 +3547,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/connect/runConnectCommandAsync.ts",
-        "line": 12,
+        "line": 13,
         "column": 1
       }
     },
@@ -3000,7 +3558,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/connect/runConnectCommandAsync.ts",
-        "line": 32,
+        "line": 33,
         "column": 1
       }
     },
@@ -3033,7 +3591,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/commands/materialize/runMaterializeCommandAsync.ts",
-        "line": 11,
+        "line": 12,
         "column": 1
       }
     },
@@ -3044,7 +3602,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/provider/createRepositoryRuntimeProvider.test.ts",
-        "line": 70,
+        "line": 72,
         "column": 1
       }
     },
@@ -3055,7 +3613,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/provider/createRepositoryRuntimeProvider.test.ts",
-        "line": 120,
+        "line": 122,
         "column": 1
       }
     },
@@ -3066,7 +3624,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/provider/createRepositoryRuntimeProvider.test.ts",
-        "line": 121,
+        "line": 123,
         "column": 9
       }
     },
@@ -3077,7 +3635,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/provider/createRepositoryRuntimeProvider.test.ts",
-        "line": 149,
+        "line": 151,
         "column": 1
       }
     },
@@ -3110,7 +3668,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/connection/adapters/createLocalProjectSnapshotReader.ts",
-        "line": 43,
+        "line": 44,
         "column": 1
       }
     },
@@ -3121,7 +3679,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/connection/adapters/createLocalProjectSnapshotReader.ts",
-        "line": 48,
+        "line": 49,
         "column": 1
       }
     },
@@ -3132,7 +3690,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/connection/adapters/createLocalProjectSnapshotReader.ts",
-        "line": 80,
+        "line": 81,
         "column": 1
       }
     },
@@ -3143,7 +3701,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/connection/adapters/createLocalProjectSnapshotReader.ts",
-        "line": 94,
+        "line": 95,
         "column": 1
       }
     },
@@ -3154,7 +3712,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/connection/adapters/createLocalProjectSnapshotReader.ts",
-        "line": 131,
+        "line": 132,
         "column": 1
       }
     },
@@ -3165,7 +3723,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/connection/adapters/createLocalProjectSnapshotReader.ts",
-        "line": 137,
+        "line": 138,
         "column": 1
       }
     },
@@ -3176,7 +3734,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/connection/adapters/createLocalProjectSnapshotReader.ts",
-        "line": 147,
+        "line": 148,
         "column": 1
       }
     },
@@ -3187,7 +3745,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/connection/adapters/createLocalProjectSnapshotReader.ts",
-        "line": 158,
+        "line": 159,
         "column": 1
       }
     },
@@ -3198,7 +3756,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/connection/adapters/createLocalProjectSnapshotReader.ts",
-        "line": 163,
+        "line": 164,
         "column": 1
       }
     },
@@ -3396,7 +3954,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/index.test.ts",
-        "line": 24,
+        "line": 25,
         "column": 1
       }
     },
@@ -3407,7 +3965,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGhCliRepositoryGateway.test.ts",
-        "line": 272,
+        "line": 274,
         "column": 1
       }
     },
@@ -3418,7 +3976,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGhCliRepositoryGateway.test.ts",
-        "line": 283,
+        "line": 285,
         "column": 1
       }
     },
@@ -3429,7 +3987,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGhCliRepositoryGateway.test.ts",
-        "line": 298,
+        "line": 300,
         "column": 1
       }
     },
@@ -3440,7 +3998,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts",
-        "line": 51,
+        "line": 54,
         "column": 1
       }
     },
@@ -3451,7 +4009,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts",
-        "line": 68,
+        "line": 72,
         "column": 1
       }
     },
@@ -3462,7 +4020,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts",
-        "line": 115,
+        "line": 119,
         "column": 1
       }
     },
@@ -3473,7 +4031,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts",
-        "line": 154,
+        "line": 158,
         "column": 1
       }
     },
@@ -3484,7 +4042,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts",
-        "line": 162,
+        "line": 166,
         "column": 1
       }
     },
@@ -3495,7 +4053,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts",
-        "line": 211,
+        "line": 215,
         "column": 1
       }
     },
@@ -3506,7 +4064,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts",
-        "line": 231,
+        "line": 235,
         "column": 1
       }
     },
@@ -3517,7 +4075,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts",
-        "line": 283,
+        "line": 287,
         "column": 1
       }
     },
@@ -3550,7 +4108,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpClient.ts",
-        "line": 27,
+        "line": 28,
         "column": 1
       }
     },
@@ -3561,7 +4119,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpClient.ts",
-        "line": 60,
+        "line": 61,
         "column": 1
       }
     },
@@ -3572,7 +4130,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpClient.ts",
-        "line": 111,
+        "line": 112,
         "column": 1
       }
     },
@@ -3583,7 +4141,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpClient.ts",
-        "line": 130,
+        "line": 131,
         "column": 1
       }
     },
@@ -3594,7 +4152,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpClient.ts",
-        "line": 157,
+        "line": 158,
         "column": 1
       }
     },
@@ -3605,7 +4163,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpClient.ts",
-        "line": 167,
+        "line": 168,
         "column": 9
       }
     },
@@ -3616,7 +4174,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpClient.ts",
-        "line": 185,
+        "line": 186,
         "column": 1
       }
     },
@@ -3627,7 +4185,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpClient.ts",
-        "line": 192,
+        "line": 193,
         "column": 11
       }
     },
@@ -3638,7 +4196,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpClient.ts",
-        "line": 199,
+        "line": 200,
         "column": 1
       }
     },
@@ -3649,7 +4207,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpClient.ts",
-        "line": 211,
+        "line": 212,
         "column": 1
       }
     },
@@ -3660,7 +4218,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpClient.ts",
-        "line": 223,
+        "line": 224,
         "column": 1
       }
     },
@@ -3671,7 +4229,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpClient.ts",
-        "line": 257,
+        "line": 258,
         "column": 1
       }
     },
@@ -3682,7 +4240,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpClient.ts",
-        "line": 261,
+        "line": 262,
         "column": 11
       }
     },
@@ -3693,7 +4251,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpClient.ts",
-        "line": 262,
+        "line": 263,
         "column": 11
       }
     },
@@ -3704,7 +4262,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpClient.ts",
-        "line": 276,
+        "line": 277,
         "column": 1
       }
     },
@@ -3715,7 +4273,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpClient.ts",
-        "line": 299,
+        "line": 300,
         "column": 1
       }
     },
@@ -3726,7 +4284,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpClient.ts",
-        "line": 307,
+        "line": 308,
         "column": 1
       }
     },
@@ -3737,7 +4295,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpClient.ts",
-        "line": 315,
+        "line": 316,
         "column": 1
       }
     },
@@ -3748,7 +4306,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpClient.ts",
-        "line": 320,
+        "line": 321,
         "column": 1
       }
     },
@@ -3759,7 +4317,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpRepositoryAuthenticatedUserInventory.test.ts",
-        "line": 77,
+        "line": 78,
         "column": 1
       }
     },
@@ -3770,7 +4328,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpRepositoryAuthenticatedUserInventory.test.ts",
-        "line": 86,
+        "line": 87,
         "column": 1
       }
     },
@@ -3781,7 +4339,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpRepositoryAuthenticatedUserInventory.test.ts",
-        "line": 99,
+        "line": 100,
         "column": 1
       }
     },
@@ -3792,7 +4350,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpRepositoryAuthenticatedUserInventory.test.ts",
-        "line": 114,
+        "line": 115,
         "column": 1
       }
     },
@@ -3803,7 +4361,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpRepositoryAuthenticatedUserInventory.test.ts",
-        "line": 122,
+        "line": 123,
         "column": 1
       }
     },
@@ -3814,7 +4372,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpRepositoryAuthenticatedUserInventory.test.ts",
-        "line": 131,
+        "line": 132,
         "column": 1
       }
     },
@@ -3825,7 +4383,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpRepositoryAuthenticatedUserInventory.test.ts",
-        "line": 148,
+        "line": 149,
         "column": 1
       }
     },
@@ -3836,7 +4394,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpRepositoryAuthenticatedUserInventory.test.ts",
-        "line": 158,
+        "line": 159,
         "column": 1
       }
     },
@@ -4100,7 +4658,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpRepositoryReadGateway.ts",
-        "line": 22,
+        "line": 23,
         "column": 1
       }
     },
@@ -4111,7 +4669,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpRepositoryReadGateway.ts",
-        "line": 45,
+        "line": 46,
         "column": 1
       }
     },
@@ -4122,7 +4680,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpRepositoryReadGateway.ts",
-        "line": 68,
+        "line": 69,
         "column": 1
       }
     },
@@ -4133,7 +4691,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpRepositoryReadGateway.ts",
-        "line": 89,
+        "line": 90,
         "column": 1
       }
     },
@@ -4144,7 +4702,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpRepositoryReadGateway.ts",
-        "line": 109,
+        "line": 110,
         "column": 1
       }
     },
@@ -4155,7 +4713,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpRepositoryReadGateway.ts",
-        "line": 128,
+        "line": 129,
         "column": 1
       }
     },
@@ -4166,7 +4724,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpRepositoryReadGateway.ts",
-        "line": 146,
+        "line": 147,
         "column": 1
       }
     },
@@ -4177,7 +4735,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpRepositoryReadGateway.ts",
-        "line": 153,
+        "line": 154,
         "column": 1
       }
     },
@@ -4188,7 +4746,172 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/createGitHubHttpRepositoryReadGateway.ts",
-        "line": 160,
+        "line": 161,
+        "column": 1
+      }
+    },
+    {
+      "name": "createGitRepositorySynchronizationGateway",
+      "description": "Compose the native Git adapter used only by checkpoint, push, and controlled pull operations.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts",
+        "line": 12,
+        "column": 1
+      }
+    },
+    {
+      "name": "inspectGitSynchronizationAsync",
+      "description": "Fetch one branch and inspect its local relationship without changing project files.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts",
+        "line": 22,
+        "column": 1
+      }
+    },
+    {
+      "name": "createGitCheckpointAsync",
+      "description": "Stage only reviewed regular files and create one native checkpoint commit.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts",
+        "line": 56,
+        "column": 1
+      }
+    },
+    {
+      "name": "pushGitCheckpointAsync",
+      "description": "Push one exact checkpoint ref without force semantics or protection bypasses.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts",
+        "line": 80,
+        "column": 1
+      }
+    },
+    {
+      "name": "fastForwardGitBranchAsync",
+      "description": "Fast-forward only to the caller-approved immutable commit after validating synchronization state.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts",
+        "line": 89,
+        "column": 1
+      }
+    },
+    {
+      "name": "readHeadAsync",
+      "description": "Read a missing HEAD as initial state while preserving all unrelated Git failures.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts",
+        "line": 99,
+        "column": 1
+      }
+    },
+    {
+      "name": "readLocalBranchAsync",
+      "description": "Read the current symbolic branch without treating a detached HEAD as a branch selection.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts",
+        "line": 110,
+        "column": 1
+      }
+    },
+    {
+      "name": "readRemoteBranchAsync",
+      "description": "Read a fetched remote-tracking branch while preserving a missing remote branch as absent state.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts",
+        "line": 122,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasStagedChangesAsync",
+      "description": "Determine whether the index contains caller-unapproved state before a checkpoint.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts",
+        "line": 138,
+        "column": 1
+      }
+    },
+    {
+      "name": "isWorktreeCleanAsync",
+      "description": "Treat tracked and untracked project changes as unsafe for a controlled pull.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts",
+        "line": 149,
+        "column": 1
+      }
+    },
+    {
+      "name": "readMergeBaseAsync",
+      "description": "Resolve the shared revision used to prove that a caller's expected base still applies.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts",
+        "line": 154,
+        "column": 1
+      }
+    },
+    {
+      "name": "readGitRelationAsync",
+      "description": "Classify history without attempting a merge or exposing a conflict-resolution side effect.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts",
+        "line": 165,
+        "column": 1
+      }
+    },
+    {
+      "name": "isAncestorAsync",
+      "description": "Ask Git's ancestry relation without conflating a negative answer with a process failure.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts",
+        "line": 177,
+        "column": 1
+      }
+    },
+    {
+      "name": "readGitPathsAsync",
+      "description": "Read a null-delimited Git path list exactly as Git reports it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts",
+        "line": 192,
+        "column": 1
+      }
+    },
+    {
+      "name": "samePaths",
+      "description": "Compare Git path sets while preserving the caller's explicit authorization semantics.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts",
+        "line": 202,
         "column": 1
       }
     },
@@ -4435,24 +5158,13 @@
       }
     },
     {
-      "name": "runGitAsync",
-      "description": "Run one local Git command without shell interpolation.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts",
-        "line": 181,
-        "column": 1
-      }
-    },
-    {
       "name": "hasGitIdentityAsync",
       "description": "Check that Git can resolve the configured author identity without revealing its values.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts",
-        "line": 186,
+        "line": 181,
         "column": 1
       }
     },
@@ -4463,7 +5175,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts",
-        "line": 197,
+        "line": 191,
         "column": 1
       }
     },
@@ -4474,7 +5186,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts",
-        "line": 208,
+        "line": 202,
         "column": 1
       }
     },
@@ -4485,7 +5197,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts",
-        "line": 220,
+        "line": 214,
         "column": 1
       }
     },
@@ -4496,7 +5208,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts",
-        "line": 240,
+        "line": 234,
         "column": 1
       }
     },
@@ -4507,7 +5219,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts",
-        "line": 250,
+        "line": 244,
         "column": 1
       }
     },
@@ -4518,7 +5230,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts",
-        "line": 260,
+        "line": 254,
         "column": 1
       }
     },
@@ -4529,7 +5241,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts",
-        "line": 277,
+        "line": 271,
         "column": 1
       }
     },
@@ -4540,7 +5252,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts",
-        "line": 281,
+        "line": 275,
         "column": 1
       }
     },
@@ -4551,18 +5263,95 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts",
-        "line": 294,
+        "line": 288,
         "column": 1
       }
     },
     {
-      "name": "runProcessAsync",
-      "description": "Execute a local process with no shell and no interactive input.",
+      "name": "runGitAsync",
+      "description": "Run one local Git command without shell interpolation or interactive input.",
       "see": [],
       "security": [],
       "sourceLocation": {
-        "filePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts",
-        "line": 311,
+        "filePath": "src/providers/github/adapters/runGitAsync.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "checkpointGitHubRepositoryAsync",
+      "description": "Create one explicit local checkpoint only from the caller's exact reviewed base revision.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/services/checkpointGitHubRepositoryAsync.ts",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertCheckpointOptions",
+      "description": "Reject malformed checkpoint authorization before inspecting or changing native Git state.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/services/checkpointGitHubRepositoryAsync.ts",
+        "line": 27,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertCheckpointState",
+      "description": "Require a clean, attached local branch at the exact revision the caller reviewed.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/services/checkpointGitHubRepositoryAsync.ts",
+        "line": 43,
+        "column": 1
+      }
+    },
+    {
+      "name": "isConventionalCommit",
+      "description": "Accept only a one-line Conventional Commit that a reviewer can attribute to the checkpoint.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/services/checkpointGitHubRepositoryAsync.ts",
+        "line": 58,
+        "column": 1
+      }
+    },
+    {
+      "name": "isGitBranch",
+      "description": "Reject branch syntax that could select a different remote ref.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/services/checkpointGitHubRepositoryAsync.ts",
+        "line": 65,
+        "column": 1
+      }
+    },
+    {
+      "name": "isGitCommitSha",
+      "description": "Accept complete Git object identifiers without allowing a ref name in an expected revision slot.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/services/checkpointGitHubRepositoryAsync.ts",
+        "line": 70,
+        "column": 1
+      }
+    },
+    {
+      "name": "isAuthorizedProjectPath",
+      "description": "Keep secret-shaped, Git-internal, dependency, and runtime paths outside public checkpoints.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/services/checkpointGitHubRepositoryAsync.ts",
+        "line": 75,
         "column": 1
       }
     },
@@ -4573,7 +5362,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/connectGitHubRepositoryAsync.test.ts",
-        "line": 43,
+        "line": 45,
         "column": 1
       }
     },
@@ -4584,7 +5373,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/connectGitHubRepositoryAsync.test.ts",
-        "line": 55,
+        "line": 57,
         "column": 1
       }
     },
@@ -4595,7 +5384,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/connectGitHubRepositoryAsync.ts",
-        "line": 31,
+        "line": 32,
         "column": 1
       }
     },
@@ -4606,7 +5395,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/connectGitHubRepositoryAsync.ts",
-        "line": 68,
+        "line": 69,
         "column": 1
       }
     },
@@ -4617,7 +5406,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/connectGitHubRepositoryAsync.ts",
-        "line": 97,
+        "line": 98,
         "column": 1
       }
     },
@@ -4628,7 +5417,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/connectGitHubRepositoryAsync.ts",
-        "line": 118,
+        "line": 119,
         "column": 1
       }
     },
@@ -4652,7 +5441,7 @@
       ],
       "sourceLocation": {
         "filePath": "src/providers/github/services/discoverGitHubAuthenticatedUserRepositoriesAsync.ts",
-        "line": 15,
+        "line": 16,
         "column": 1
       }
     },
@@ -4663,7 +5452,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/discoverGitHubAuthenticatedUserRepositoriesAsync.ts",
-        "line": 26,
+        "line": 27,
         "column": 1
       }
     },
@@ -4674,7 +5463,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/discoverGitHubAuthenticatedUserRepositoriesWithGatewayAsync.test.ts",
-        "line": 39,
+        "line": 40,
         "column": 1
       }
     },
@@ -4696,7 +5485,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/discoverGitHubRepositoriesAsync.ts",
-        "line": 7,
+        "line": 8,
         "column": 1
       }
     },
@@ -4707,7 +5496,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/discoverGitHubRepositoriesWithGatewayAsync.test.ts",
-        "line": 59,
+        "line": 60,
         "column": 1
       }
     },
@@ -4839,7 +5628,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/discoverGitHubRepositoryBranchesAsync.ts",
-        "line": 7,
+        "line": 8,
         "column": 1
       }
     },
@@ -4850,7 +5639,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/discoverGitHubRepositoryBranchesWithGatewayAsync.test.ts",
-        "line": 33,
+        "line": 34,
         "column": 1
       }
     },
@@ -4861,7 +5650,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/discoverGitHubRepositoryBranchesWithGatewayAsync.ts",
-        "line": 8,
+        "line": 9,
         "column": 1
       }
     },
@@ -4872,7 +5661,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/discoverGitHubRepositoryBranchesWithGatewayAsync.ts",
-        "line": 34,
+        "line": 35,
+        "column": 1
+      }
+    },
+    {
+      "name": "createGateway",
+      "description": "Create a deterministic fake gateway that records each bounded native Git boundary call.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/services/gitHubRepositorySynchronizationAsync.test.ts",
+        "line": 191,
+        "column": 1
+      }
+    },
+    {
+      "name": "expectFailureAsync",
+      "description": "Assert that an operation fails at its safety boundary without invoking a later mutation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/services/gitHubRepositorySynchronizationAsync.test.ts",
+        "line": 220,
         "column": 1
       }
     },
@@ -4938,7 +5749,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/materializeGitHubRepositoryAsync.ts",
-        "line": 7,
+        "line": 8,
         "column": 1
       }
     },
@@ -4949,7 +5760,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/materializeGitHubRepositoryWithGatewayAsync.test.ts",
-        "line": 179,
+        "line": 180,
         "column": 1
       }
     },
@@ -4960,7 +5771,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/materializeGitHubRepositoryWithGatewayAsync.test.ts",
-        "line": 227,
+        "line": 228,
         "column": 1
       }
     },
@@ -4971,7 +5782,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/materializeGitHubRepositoryWithGatewayAsync.test.ts",
-        "line": 234,
+        "line": 235,
         "column": 1
       }
     },
@@ -4982,7 +5793,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/materializeGitHubRepositoryWithGatewayAsync.test.ts",
-        "line": 247,
+        "line": 248,
         "column": 1
       }
     },
@@ -4993,7 +5804,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/materializeGitHubRepositoryWithGatewayAsync.ts",
-        "line": 16,
+        "line": 17,
         "column": 1
       }
     },
@@ -5004,7 +5815,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/materializeGitHubRepositoryWithGatewayAsync.ts",
-        "line": 74,
+        "line": 75,
         "column": 1
       }
     },
@@ -5015,7 +5826,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/materializeGitHubRepositoryWithGatewayAsync.ts",
-        "line": 82,
+        "line": 83,
         "column": 1
       }
     },
@@ -5026,7 +5837,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/materializeGitHubRepositoryWithGatewayAsync.ts",
-        "line": 118,
+        "line": 119,
         "column": 1
       }
     },
@@ -5037,7 +5848,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/materializeGitHubRepositoryWithGatewayAsync.ts",
-        "line": 131,
+        "line": 132,
         "column": 1
       }
     },
@@ -5048,7 +5859,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/materializeGitHubRepositoryWithGatewayAsync.ts",
-        "line": 152,
+        "line": 153,
         "column": 1
       }
     },
@@ -5059,7 +5870,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/materializeGitHubRepositoryWithGatewayAsync.ts",
-        "line": 171,
+        "line": 172,
         "column": 1
       }
     },
@@ -5158,7 +5969,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/publishInitialGitRepositoryAsync.test.ts",
-        "line": 169,
+        "line": 170,
         "column": 1
       }
     },
@@ -5169,7 +5980,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/publishInitialGitRepositoryAsync.test.ts",
-        "line": 195,
+        "line": 196,
         "column": 1
       }
     },
@@ -5180,7 +5991,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/publishInitialGitRepositoryAsync.ts",
-        "line": 13,
+        "line": 14,
         "column": 1
       }
     },
@@ -5191,7 +6002,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/publishInitialGitRepositoryAsync.ts",
-        "line": 47,
+        "line": 48,
         "column": 1
       }
     },
@@ -5202,7 +6013,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/publishInitialGitRepositoryAsync.ts",
-        "line": 61,
+        "line": 62,
         "column": 1
       }
     },
@@ -5213,7 +6024,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/publishInitialGitRepositoryAsync.ts",
-        "line": 95,
+        "line": 96,
         "column": 1
       }
     },
@@ -5224,7 +6035,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/publishInitialGitRepositoryAsync.ts",
-        "line": 131,
+        "line": 132,
         "column": 1
       }
     },
@@ -5235,7 +6046,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/publishInitialGitRepositoryAsync.ts",
-        "line": 138,
+        "line": 139,
         "column": 1
       }
     },
@@ -5246,7 +6057,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/publishInitialGitRepositoryAsync.ts",
-        "line": 143,
+        "line": 144,
         "column": 1
       }
     },
@@ -5257,7 +6068,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/publishInitialGitRepositoryAsync.ts",
-        "line": 153,
+        "line": 154,
         "column": 1
       }
     },
@@ -5268,7 +6079,117 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/publishInitialGitRepositoryAsync.ts",
-        "line": 158,
+        "line": 159,
+        "column": 1
+      }
+    },
+    {
+      "name": "pullGitHubRepositoryAsync",
+      "description": "Fast-forward a clean branch only to the reviewed inbound commit sharing the expected base.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/services/pullGitHubRepositoryAsync.ts",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertPullOptions",
+      "description": "Validate known local, shared-base, and reviewed inbound revisions before inspecting history.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/services/pullGitHubRepositoryAsync.ts",
+        "line": 43,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertPullState",
+      "description": "Refuse dirty, detached, divergent, locally-ahead, or stale-base pull attempts before mutation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/services/pullGitHubRepositoryAsync.ts",
+        "line": 55,
+        "column": 1
+      }
+    },
+    {
+      "name": "isGitBranch",
+      "description": "Reject branch syntax that could select a different remote ref.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/services/pullGitHubRepositoryAsync.ts",
+        "line": 91,
+        "column": 1
+      }
+    },
+    {
+      "name": "isGitCommitSha",
+      "description": "Accept complete Git object identifiers without allowing a ref name in an expected revision slot.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/services/pullGitHubRepositoryAsync.ts",
+        "line": 96,
+        "column": 1
+      }
+    },
+    {
+      "name": "pushGitHubRepositoryCheckpointAsync",
+      "description": "Push one reviewed checkpoint only when the known remote base remains unchanged.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/services/pushGitHubRepositoryCheckpointAsync.ts",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertPushOptions",
+      "description": "Validate exact revisions before fetching or attempting a protected remote update.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/services/pushGitHubRepositoryCheckpointAsync.ts",
+        "line": 27,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertPushState",
+      "description": "Reject remote movement, local edits, divergence, and detached branches before native push.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/services/pushGitHubRepositoryCheckpointAsync.ts",
+        "line": 38,
+        "column": 1
+      }
+    },
+    {
+      "name": "isGitBranch",
+      "description": "Reject branch syntax that could select a different remote ref.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/services/pushGitHubRepositoryCheckpointAsync.ts",
+        "line": 61,
+        "column": 1
+      }
+    },
+    {
+      "name": "isGitCommitSha",
+      "description": "Accept complete Git object identifiers without allowing a ref name in an expected revision slot.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/providers/github/services/pushGitHubRepositoryCheckpointAsync.ts",
+        "line": 66,
         "column": 1
       }
     },
@@ -5279,7 +6200,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts",
-        "line": 249,
+        "line": 250,
         "column": 1
       }
     },
@@ -5290,7 +6211,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts",
-        "line": 260,
+        "line": 261,
         "column": 1
       }
     },
@@ -5455,7 +6376,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/resolveGitHubRepositoryRevisionAsync.ts",
-        "line": 7,
+        "line": 8,
         "column": 1
       }
     },
@@ -5466,7 +6387,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/resolveGitHubRepositoryRevisionWithGatewayAsync.test.ts",
-        "line": 146,
+        "line": 147,
         "column": 1
       }
     },
@@ -5477,7 +6398,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/resolveGitHubRepositoryRevisionWithGatewayAsync.test.ts",
-        "line": 181,
+        "line": 182,
         "column": 1
       }
     },
@@ -5488,7 +6409,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/resolveGitHubRepositoryRevisionWithGatewayAsync.test.ts",
-        "line": 189,
+        "line": 190,
         "column": 1
       }
     },
@@ -5499,7 +6420,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/resolveGitHubRepositoryRevisionWithGatewayAsync.ts",
-        "line": 8,
+        "line": 9,
         "column": 1
       }
     },
@@ -5510,7 +6431,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/resolveGitHubUrlRevisionAsync.ts",
-        "line": 9,
+        "line": 10,
         "column": 1
       }
     },
@@ -5521,12 +6442,20 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/providers/github/services/resolveGitHubUrlRevisionAsync.ts",
-        "line": 28,
+        "line": 29,
         "column": 1
       }
     }
   ],
   "sequenceScenarios": [
+    {
+      "kind": "export",
+      "name": "checkpointGitHubRepositoryAsync",
+      "sourcePath": "src/providers/github/services/checkpointGitHubRepositoryAsync.ts",
+      "symbolName": "checkpointGitHubRepositoryAsync",
+      "description": "Create one explicit local checkpoint only from the caller's exact reviewed base revision.",
+      "isReadme": false
+    },
     {
       "kind": "export",
       "name": "connectGitHubRepositoryAsync",
@@ -5585,6 +6514,22 @@
     },
     {
       "kind": "export",
+      "name": "pullGitHubRepositoryAsync",
+      "sourcePath": "src/providers/github/services/pullGitHubRepositoryAsync.ts",
+      "symbolName": "pullGitHubRepositoryAsync",
+      "description": "Fast-forward a clean branch only to the reviewed inbound commit sharing the expected base.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "pushGitHubRepositoryCheckpointAsync",
+      "sourcePath": "src/providers/github/services/pushGitHubRepositoryCheckpointAsync.ts",
+      "symbolName": "pushGitHubRepositoryCheckpointAsync",
+      "description": "Push one reviewed checkpoint only when the known remote base remains unchanged.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "reconcileGitHubRepositoryAsync",
       "sourcePath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts",
       "symbolName": "reconcileGitHubRepositoryAsync",
@@ -5609,12 +6554,12 @@
       },
       {
         "fromPath": "src/index.test.ts",
-        "toPath": "src/index.ts",
+        "toPath": "src/metadata/index.ts",
         "sourcePath": "src/index.test.ts"
       },
       {
         "fromPath": "src/index.test.ts",
-        "toPath": "src/metadata/index.ts",
+        "toPath": "src/index.ts",
         "sourcePath": "src/index.test.ts"
       },
       {
@@ -5689,6 +6634,16 @@
       },
       {
         "fromPath": "src/github/index.ts",
+        "toPath": "src/providers/github/definitions/GitHubRepositoryCheckpointOptions.ts",
+        "sourcePath": "src/github/index.ts"
+      },
+      {
+        "fromPath": "src/github/index.ts",
+        "toPath": "src/providers/github/definitions/GitHubRepositoryCheckpointResult.ts",
+        "sourcePath": "src/github/index.ts"
+      },
+      {
+        "fromPath": "src/github/index.ts",
         "toPath": "src/providers/github/definitions/GitHubRepositoryConnectionOptions.ts",
         "sourcePath": "src/github/index.ts"
       },
@@ -5719,6 +6674,26 @@
       },
       {
         "fromPath": "src/github/index.ts",
+        "toPath": "src/providers/github/definitions/GitHubRepositoryPullOptions.ts",
+        "sourcePath": "src/github/index.ts"
+      },
+      {
+        "fromPath": "src/github/index.ts",
+        "toPath": "src/providers/github/definitions/GitHubRepositoryPullResult.ts",
+        "sourcePath": "src/github/index.ts"
+      },
+      {
+        "fromPath": "src/github/index.ts",
+        "toPath": "src/providers/github/definitions/GitHubRepositoryPushOptions.ts",
+        "sourcePath": "src/github/index.ts"
+      },
+      {
+        "fromPath": "src/github/index.ts",
+        "toPath": "src/providers/github/definitions/GitHubRepositoryPushResult.ts",
+        "sourcePath": "src/github/index.ts"
+      },
+      {
+        "fromPath": "src/github/index.ts",
         "toPath": "src/providers/github/definitions/GitHubRepositoryReconciliationOptions.ts",
         "sourcePath": "src/github/index.ts"
       },
@@ -5740,6 +6715,11 @@
       {
         "fromPath": "src/github/index.ts",
         "toPath": "src/providers/github/definitions/GitHubRepositoryVisibility.ts",
+        "sourcePath": "src/github/index.ts"
+      },
+      {
+        "fromPath": "src/github/index.ts",
+        "toPath": "src/providers/github/services/checkpointGitHubRepositoryAsync.ts",
         "sourcePath": "src/github/index.ts"
       },
       {
@@ -5770,6 +6750,16 @@
       {
         "fromPath": "src/github/index.ts",
         "toPath": "src/providers/github/services/publishInitialGitRepositoryAsync.ts",
+        "sourcePath": "src/github/index.ts"
+      },
+      {
+        "fromPath": "src/github/index.ts",
+        "toPath": "src/providers/github/services/pullGitHubRepositoryAsync.ts",
+        "sourcePath": "src/github/index.ts"
+      },
+      {
+        "fromPath": "src/github/index.ts",
+        "toPath": "src/providers/github/services/pushGitHubRepositoryCheckpointAsync.ts",
         "sourcePath": "src/github/index.ts"
       },
       {
@@ -6014,6 +7004,11 @@
       },
       {
         "fromPath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts",
+        "toPath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts",
+        "sourcePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts"
+      },
+      {
+        "fromPath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts",
         "toPath": "src/providers/github/adapters/ghCliJson.ts",
         "sourcePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts"
       },
@@ -6113,6 +7108,16 @@
         "sourcePath": "src/providers/github/adapters/createGitHubHttpRepositoryReadGateway.ts"
       },
       {
+        "fromPath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts",
+        "toPath": "src/providers/github/ports/GitHubRepositoryGateway.ts",
+        "sourcePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts"
+      },
+      {
+        "fromPath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts",
+        "toPath": "src/providers/github/adapters/runGitAsync.ts",
+        "sourcePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts"
+      },
+      {
         "fromPath": "src/providers/github/adapters/readGitHubRemoteMetadata.ts",
         "toPath": "src/providers/github/adapters/ghCliJson.ts",
         "sourcePath": "src/providers/github/adapters/readGitHubRemoteMetadata.ts"
@@ -6139,8 +7144,13 @@
       },
       {
         "fromPath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts",
-        "toPath": "src/providers/github/adapters/ghCliJson.ts",
+        "toPath": "src/providers/github/adapters/runGitAsync.ts",
         "sourcePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromPath": "src/providers/github/adapters/runGitAsync.ts",
+        "toPath": "src/providers/github/adapters/ghCliJson.ts",
+        "sourcePath": "src/providers/github/adapters/runGitAsync.ts"
       },
       {
         "fromPath": "src/providers/github/definitions/GitHubAuthenticatedUserRepositoryInventoryOptions.ts",
@@ -6206,6 +7216,26 @@
         "fromPath": "src/providers/github/ports/GitHubRepositoryGateway.ts",
         "toPath": "src/providers/github/definitions/GitHubRepositoryVisibility.ts",
         "sourcePath": "src/providers/github/ports/GitHubRepositoryGateway.ts"
+      },
+      {
+        "fromPath": "src/providers/github/services/checkpointGitHubRepositoryAsync.ts",
+        "toPath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts",
+        "sourcePath": "src/providers/github/services/checkpointGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromPath": "src/providers/github/services/checkpointGitHubRepositoryAsync.ts",
+        "toPath": "src/providers/github/definitions/GitHubRepositoryCheckpointOptions.ts",
+        "sourcePath": "src/providers/github/services/checkpointGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromPath": "src/providers/github/services/checkpointGitHubRepositoryAsync.ts",
+        "toPath": "src/providers/github/definitions/GitHubRepositoryCheckpointResult.ts",
+        "sourcePath": "src/providers/github/services/checkpointGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromPath": "src/providers/github/services/checkpointGitHubRepositoryAsync.ts",
+        "toPath": "src/providers/github/ports/GitHubRepositoryGateway.ts",
+        "sourcePath": "src/providers/github/services/checkpointGitHubRepositoryAsync.ts"
       },
       {
         "fromPath": "src/providers/github/services/connectGitHubRepositoryAsync.test.ts",
@@ -6443,6 +7473,26 @@
         "sourcePath": "src/providers/github/services/discoverGitHubRepositoryBranchesWithGatewayAsync.ts"
       },
       {
+        "fromPath": "src/providers/github/services/gitHubRepositorySynchronizationAsync.test.ts",
+        "toPath": "src/providers/github/ports/GitHubRepositoryGateway.ts",
+        "sourcePath": "src/providers/github/services/gitHubRepositorySynchronizationAsync.test.ts"
+      },
+      {
+        "fromPath": "src/providers/github/services/gitHubRepositorySynchronizationAsync.test.ts",
+        "toPath": "src/providers/github/services/checkpointGitHubRepositoryAsync.ts",
+        "sourcePath": "src/providers/github/services/gitHubRepositorySynchronizationAsync.test.ts"
+      },
+      {
+        "fromPath": "src/providers/github/services/gitHubRepositorySynchronizationAsync.test.ts",
+        "toPath": "src/providers/github/services/pullGitHubRepositoryAsync.ts",
+        "sourcePath": "src/providers/github/services/gitHubRepositorySynchronizationAsync.test.ts"
+      },
+      {
+        "fromPath": "src/providers/github/services/gitHubRepositorySynchronizationAsync.test.ts",
+        "toPath": "src/providers/github/services/pushGitHubRepositoryCheckpointAsync.ts",
+        "sourcePath": "src/providers/github/services/gitHubRepositorySynchronizationAsync.test.ts"
+      },
+      {
         "fromPath": "src/providers/github/services/inspectGitHubRepositoryPreflightAsync.ts",
         "toPath": "src/connection/definitions/ProjectSnapshot.ts",
         "sourcePath": "src/providers/github/services/inspectGitHubRepositoryPreflightAsync.ts"
@@ -6576,6 +7626,46 @@
         "fromPath": "src/providers/github/services/publishInitialGitRepositoryAsync.ts",
         "toPath": "src/providers/github/services/reconcileGitHubRepositoryAsync.ts",
         "sourcePath": "src/providers/github/services/publishInitialGitRepositoryAsync.ts"
+      },
+      {
+        "fromPath": "src/providers/github/services/pullGitHubRepositoryAsync.ts",
+        "toPath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts",
+        "sourcePath": "src/providers/github/services/pullGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromPath": "src/providers/github/services/pullGitHubRepositoryAsync.ts",
+        "toPath": "src/providers/github/definitions/GitHubRepositoryPullOptions.ts",
+        "sourcePath": "src/providers/github/services/pullGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromPath": "src/providers/github/services/pullGitHubRepositoryAsync.ts",
+        "toPath": "src/providers/github/definitions/GitHubRepositoryPullResult.ts",
+        "sourcePath": "src/providers/github/services/pullGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromPath": "src/providers/github/services/pullGitHubRepositoryAsync.ts",
+        "toPath": "src/providers/github/ports/GitHubRepositoryGateway.ts",
+        "sourcePath": "src/providers/github/services/pullGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromPath": "src/providers/github/services/pushGitHubRepositoryCheckpointAsync.ts",
+        "toPath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts",
+        "sourcePath": "src/providers/github/services/pushGitHubRepositoryCheckpointAsync.ts"
+      },
+      {
+        "fromPath": "src/providers/github/services/pushGitHubRepositoryCheckpointAsync.ts",
+        "toPath": "src/providers/github/definitions/GitHubRepositoryPushOptions.ts",
+        "sourcePath": "src/providers/github/services/pushGitHubRepositoryCheckpointAsync.ts"
+      },
+      {
+        "fromPath": "src/providers/github/services/pushGitHubRepositoryCheckpointAsync.ts",
+        "toPath": "src/providers/github/definitions/GitHubRepositoryPushResult.ts",
+        "sourcePath": "src/providers/github/services/pushGitHubRepositoryCheckpointAsync.ts"
+      },
+      {
+        "fromPath": "src/providers/github/services/pushGitHubRepositoryCheckpointAsync.ts",
+        "toPath": "src/providers/github/ports/GitHubRepositoryGateway.ts",
+        "sourcePath": "src/providers/github/services/pushGitHubRepositoryCheckpointAsync.ts"
       },
       {
         "fromPath": "src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts",
@@ -7539,6 +8629,12 @@
         "fromSymbol": "createGhCliRepositoryGateway",
         "toSymbol": "createSnapshotGateway",
         "callExpression": "createSnapshotGateway",
+        "sourcePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts"
+      },
+      {
+        "fromSymbol": "createGhCliRepositoryGateway",
+        "toSymbol": "createGitRepositorySynchronizationGateway",
+        "callExpression": "createGitRepositorySynchronizationGateway",
         "sourcePath": "src/providers/github/adapters/createGhCliRepositoryGateway.ts"
       },
       {
@@ -8658,6 +9754,150 @@
         "sourcePath": "src/providers/github/adapters/createGitHubHttpRepositoryReadGateway.ts"
       },
       {
+        "fromSymbol": "inspectGitSynchronizationAsync",
+        "toSymbol": "runGitAsync",
+        "callExpression": "runGitAsync",
+        "sourcePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts"
+      },
+      {
+        "fromSymbol": "inspectGitSynchronizationAsync",
+        "toSymbol": "readLocalBranchAsync",
+        "callExpression": "readLocalBranchAsync",
+        "sourcePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts"
+      },
+      {
+        "fromSymbol": "inspectGitSynchronizationAsync",
+        "toSymbol": "readHeadAsync",
+        "callExpression": "readHeadAsync",
+        "sourcePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts"
+      },
+      {
+        "fromSymbol": "inspectGitSynchronizationAsync",
+        "toSymbol": "readRemoteBranchAsync",
+        "callExpression": "readRemoteBranchAsync",
+        "sourcePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts"
+      },
+      {
+        "fromSymbol": "inspectGitSynchronizationAsync",
+        "toSymbol": "hasStagedChangesAsync",
+        "callExpression": "hasStagedChangesAsync",
+        "sourcePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts"
+      },
+      {
+        "fromSymbol": "inspectGitSynchronizationAsync",
+        "toSymbol": "isWorktreeCleanAsync",
+        "callExpression": "isWorktreeCleanAsync",
+        "sourcePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts"
+      },
+      {
+        "fromSymbol": "inspectGitSynchronizationAsync",
+        "toSymbol": "readMergeBaseAsync",
+        "callExpression": "readMergeBaseAsync",
+        "sourcePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts"
+      },
+      {
+        "fromSymbol": "inspectGitSynchronizationAsync",
+        "toSymbol": "readGitRelationAsync",
+        "callExpression": "readGitRelationAsync",
+        "sourcePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts"
+      },
+      {
+        "fromSymbol": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts",
+        "toSymbol": "lstat",
+        "callExpression": "lstat",
+        "sourcePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts"
+      },
+      {
+        "fromSymbol": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts"
+      },
+      {
+        "fromSymbol": "createGitCheckpointAsync",
+        "toSymbol": "runGitAsync",
+        "callExpression": "runGitAsync",
+        "sourcePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts"
+      },
+      {
+        "fromSymbol": "createGitCheckpointAsync",
+        "toSymbol": "readGitPathsAsync",
+        "callExpression": "readGitPathsAsync",
+        "sourcePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts"
+      },
+      {
+        "fromSymbol": "createGitCheckpointAsync",
+        "toSymbol": "samePaths",
+        "callExpression": "samePaths",
+        "sourcePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts"
+      },
+      {
+        "fromSymbol": "pushGitCheckpointAsync",
+        "toSymbol": "runGitAsync",
+        "callExpression": "runGitAsync",
+        "sourcePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts"
+      },
+      {
+        "fromSymbol": "fastForwardGitBranchAsync",
+        "toSymbol": "runGitAsync",
+        "callExpression": "runGitAsync",
+        "sourcePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts"
+      },
+      {
+        "fromSymbol": "readHeadAsync",
+        "toSymbol": "runGitAsync",
+        "callExpression": "runGitAsync",
+        "sourcePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts"
+      },
+      {
+        "fromSymbol": "readLocalBranchAsync",
+        "toSymbol": "runGitAsync",
+        "callExpression": "runGitAsync",
+        "sourcePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts"
+      },
+      {
+        "fromSymbol": "readRemoteBranchAsync",
+        "toSymbol": "runGitAsync",
+        "callExpression": "runGitAsync",
+        "sourcePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts"
+      },
+      {
+        "fromSymbol": "hasStagedChangesAsync",
+        "toSymbol": "runGitAsync",
+        "callExpression": "runGitAsync",
+        "sourcePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts"
+      },
+      {
+        "fromSymbol": "isWorktreeCleanAsync",
+        "toSymbol": "runGitAsync",
+        "callExpression": "runGitAsync",
+        "sourcePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts"
+      },
+      {
+        "fromSymbol": "readMergeBaseAsync",
+        "toSymbol": "runGitAsync",
+        "callExpression": "runGitAsync",
+        "sourcePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts"
+      },
+      {
+        "fromSymbol": "readGitRelationAsync",
+        "toSymbol": "isAncestorAsync",
+        "callExpression": "isAncestorAsync",
+        "sourcePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts"
+      },
+      {
+        "fromSymbol": "isAncestorAsync",
+        "toSymbol": "runGitAsync",
+        "callExpression": "runGitAsync",
+        "sourcePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts"
+      },
+      {
+        "fromSymbol": "readGitPathsAsync",
+        "toSymbol": "runGitAsync",
+        "callExpression": "runGitAsync",
+        "sourcePath": "src/providers/github/adapters/createGitRepositorySynchronizationGateway.ts"
+      },
+      {
         "fromSymbol": "runGhJsonAsync",
         "toSymbol": "runAsync",
         "callExpression": "runner.runAsync",
@@ -8856,12 +10096,6 @@
         "sourcePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts"
       },
       {
-        "fromSymbol": "runGitAsync",
-        "toSymbol": "runProcessAsync",
-        "callExpression": "runProcessAsync",
-        "sourcePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts"
-      },
-      {
         "fromSymbol": "hasGitIdentityAsync",
         "toSymbol": "runGitAsync",
         "callExpression": "runGitAsync",
@@ -8922,22 +10156,88 @@
         "sourcePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts"
       },
       {
-        "fromSymbol": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts",
+        "fromSymbol": "src/providers/github/adapters/runGitAsync.ts",
         "toSymbol": "spawn",
         "callExpression": "spawn",
-        "sourcePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts"
+        "sourcePath": "src/providers/github/adapters/runGitAsync.ts"
       },
       {
-        "fromSymbol": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts",
+        "fromSymbol": "src/providers/github/adapters/runGitAsync.ts",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/providers/github/adapters/runGitAsync.ts"
+      },
+      {
+        "fromSymbol": "src/providers/github/adapters/runGitAsync.ts",
         "toSymbol": "reject",
         "callExpression": "reject",
-        "sourcePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts"
+        "sourcePath": "src/providers/github/adapters/runGitAsync.ts"
       },
       {
-        "fromSymbol": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts",
+        "fromSymbol": "src/providers/github/adapters/runGitAsync.ts",
         "toSymbol": "sanitizeGhError",
         "callExpression": "sanitizeGhError",
-        "sourcePath": "src/providers/github/adapters/reconcileGitHubRepositoryAsync.ts"
+        "sourcePath": "src/providers/github/adapters/runGitAsync.ts"
+      },
+      {
+        "fromSymbol": "checkpointGitHubRepositoryAsync",
+        "toSymbol": "assertCheckpointOptions",
+        "callExpression": "assertCheckpointOptions",
+        "sourcePath": "src/providers/github/services/checkpointGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "checkpointGitHubRepositoryAsync",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/providers/github/services/checkpointGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "checkpointGitHubRepositoryAsync",
+        "toSymbol": "createGhCliRepositoryGateway",
+        "callExpression": "createGhCliRepositoryGateway",
+        "sourcePath": "src/providers/github/services/checkpointGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "checkpointGitHubRepositoryAsync",
+        "toSymbol": "inspectGitSynchronizationAsync",
+        "callExpression": "gateway.inspectGitSynchronizationAsync",
+        "sourcePath": "src/providers/github/services/checkpointGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "checkpointGitHubRepositoryAsync",
+        "toSymbol": "assertCheckpointState",
+        "callExpression": "assertCheckpointState",
+        "sourcePath": "src/providers/github/services/checkpointGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "checkpointGitHubRepositoryAsync",
+        "toSymbol": "createGitCheckpointAsync",
+        "callExpression": "gateway.createGitCheckpointAsync",
+        "sourcePath": "src/providers/github/services/checkpointGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "assertCheckpointOptions",
+        "toSymbol": "isGitBranch",
+        "callExpression": "isGitBranch",
+        "sourcePath": "src/providers/github/services/checkpointGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "assertCheckpointOptions",
+        "toSymbol": "isGitCommitSha",
+        "callExpression": "isGitCommitSha",
+        "sourcePath": "src/providers/github/services/checkpointGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "assertCheckpointOptions",
+        "toSymbol": "isConventionalCommit",
+        "callExpression": "isConventionalCommit",
+        "sourcePath": "src/providers/github/services/checkpointGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "src/providers/github/services/checkpointGitHubRepositoryAsync.ts",
+        "toSymbol": "isAuthorizedProjectPath",
+        "callExpression": "isAuthorizedProjectPath",
+        "sourcePath": "src/providers/github/services/checkpointGitHubRepositoryAsync.ts"
       },
       {
         "fromSymbol": "src/providers/github/services/connectGitHubRepositoryAsync.test.ts",
@@ -9334,6 +10634,54 @@
         "toSymbol": "includeDefaultBranch",
         "callExpression": "includeDefaultBranch",
         "sourcePath": "src/providers/github/services/discoverGitHubRepositoryBranchesWithGatewayAsync.ts"
+      },
+      {
+        "fromSymbol": "src/providers/github/services/gitHubRepositorySynchronizationAsync.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/providers/github/services/gitHubRepositorySynchronizationAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/providers/github/services/gitHubRepositorySynchronizationAsync.test.ts",
+        "toSymbol": "checkpointGitHubRepositoryAsync",
+        "callExpression": "checkpointGitHubRepositoryAsync",
+        "sourcePath": "src/providers/github/services/gitHubRepositorySynchronizationAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/providers/github/services/gitHubRepositorySynchronizationAsync.test.ts",
+        "toSymbol": "createGateway",
+        "callExpression": "createGateway",
+        "sourcePath": "src/providers/github/services/gitHubRepositorySynchronizationAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/providers/github/services/gitHubRepositorySynchronizationAsync.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/providers/github/services/gitHubRepositorySynchronizationAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/providers/github/services/gitHubRepositorySynchronizationAsync.test.ts",
+        "toSymbol": "expectFailureAsync",
+        "callExpression": "expectFailureAsync",
+        "sourcePath": "src/providers/github/services/gitHubRepositorySynchronizationAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/providers/github/services/gitHubRepositorySynchronizationAsync.test.ts",
+        "toSymbol": "pushGitHubRepositoryCheckpointAsync",
+        "callExpression": "pushGitHubRepositoryCheckpointAsync",
+        "sourcePath": "src/providers/github/services/gitHubRepositorySynchronizationAsync.test.ts"
+      },
+      {
+        "fromSymbol": "src/providers/github/services/gitHubRepositorySynchronizationAsync.test.ts",
+        "toSymbol": "pullGitHubRepositoryAsync",
+        "callExpression": "pullGitHubRepositoryAsync",
+        "sourcePath": "src/providers/github/services/gitHubRepositorySynchronizationAsync.test.ts"
+      },
+      {
+        "fromSymbol": "expectFailureAsync",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/providers/github/services/gitHubRepositorySynchronizationAsync.test.ts"
       },
       {
         "fromSymbol": "inspectGitHubRepositoryPreflightAsync",
@@ -9882,6 +11230,102 @@
         "sourcePath": "src/providers/github/services/publishInitialGitRepositoryAsync.ts"
       },
       {
+        "fromSymbol": "pullGitHubRepositoryAsync",
+        "toSymbol": "assertPullOptions",
+        "callExpression": "assertPullOptions",
+        "sourcePath": "src/providers/github/services/pullGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "pullGitHubRepositoryAsync",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/providers/github/services/pullGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "pullGitHubRepositoryAsync",
+        "toSymbol": "createGhCliRepositoryGateway",
+        "callExpression": "createGhCliRepositoryGateway",
+        "sourcePath": "src/providers/github/services/pullGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "pullGitHubRepositoryAsync",
+        "toSymbol": "inspectGitSynchronizationAsync",
+        "callExpression": "gateway.inspectGitSynchronizationAsync",
+        "sourcePath": "src/providers/github/services/pullGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "pullGitHubRepositoryAsync",
+        "toSymbol": "assertPullState",
+        "callExpression": "assertPullState",
+        "sourcePath": "src/providers/github/services/pullGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "pullGitHubRepositoryAsync",
+        "toSymbol": "fastForwardGitBranchAsync",
+        "callExpression": "gateway.fastForwardGitBranchAsync",
+        "sourcePath": "src/providers/github/services/pullGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "assertPullOptions",
+        "toSymbol": "isGitBranch",
+        "callExpression": "isGitBranch",
+        "sourcePath": "src/providers/github/services/pullGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "assertPullOptions",
+        "toSymbol": "isGitCommitSha",
+        "callExpression": "isGitCommitSha",
+        "sourcePath": "src/providers/github/services/pullGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "pushGitHubRepositoryCheckpointAsync",
+        "toSymbol": "assertPushOptions",
+        "callExpression": "assertPushOptions",
+        "sourcePath": "src/providers/github/services/pushGitHubRepositoryCheckpointAsync.ts"
+      },
+      {
+        "fromSymbol": "pushGitHubRepositoryCheckpointAsync",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/providers/github/services/pushGitHubRepositoryCheckpointAsync.ts"
+      },
+      {
+        "fromSymbol": "pushGitHubRepositoryCheckpointAsync",
+        "toSymbol": "createGhCliRepositoryGateway",
+        "callExpression": "createGhCliRepositoryGateway",
+        "sourcePath": "src/providers/github/services/pushGitHubRepositoryCheckpointAsync.ts"
+      },
+      {
+        "fromSymbol": "pushGitHubRepositoryCheckpointAsync",
+        "toSymbol": "inspectGitSynchronizationAsync",
+        "callExpression": "gateway.inspectGitSynchronizationAsync",
+        "sourcePath": "src/providers/github/services/pushGitHubRepositoryCheckpointAsync.ts"
+      },
+      {
+        "fromSymbol": "pushGitHubRepositoryCheckpointAsync",
+        "toSymbol": "assertPushState",
+        "callExpression": "assertPushState",
+        "sourcePath": "src/providers/github/services/pushGitHubRepositoryCheckpointAsync.ts"
+      },
+      {
+        "fromSymbol": "pushGitHubRepositoryCheckpointAsync",
+        "toSymbol": "pushGitCheckpointAsync",
+        "callExpression": "gateway.pushGitCheckpointAsync",
+        "sourcePath": "src/providers/github/services/pushGitHubRepositoryCheckpointAsync.ts"
+      },
+      {
+        "fromSymbol": "assertPushOptions",
+        "toSymbol": "isGitBranch",
+        "callExpression": "isGitBranch",
+        "sourcePath": "src/providers/github/services/pushGitHubRepositoryCheckpointAsync.ts"
+      },
+      {
+        "fromSymbol": "assertPushOptions",
+        "toSymbol": "isGitCommitSha",
+        "callExpression": "isGitCommitSha",
+        "sourcePath": "src/providers/github/services/pushGitHubRepositoryCheckpointAsync.ts"
+      },
+      {
         "fromSymbol": "src/providers/github/services/reconcileGitHubRepositoryAsync.test.ts",
         "toSymbol": "test",
         "callExpression": "test",
@@ -10283,6 +11727,21 @@
         "sourcePath": "src/providers/github/definitions/GitHubRepositoryRevisionResolutionOptions.ts"
       },
       {
+        "fromSymbol": "checkpointGitHubRepositoryAsync",
+        "toType": "GitHubRepositoryCheckpointOptions",
+        "sourcePath": "src/providers/github/services/checkpointGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "checkpointGitHubRepositoryAsync",
+        "toType": "GitHubRepositoryCheckpointResult",
+        "sourcePath": "src/providers/github/services/checkpointGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "checkpointGitHubRepositoryAsync",
+        "toType": "GitHubRepositorySynchronizationGateway",
+        "sourcePath": "src/providers/github/services/checkpointGitHubRepositoryAsync.ts"
+      },
+      {
         "fromSymbol": "connectGitHubRepositoryAsync",
         "toType": "GitHubRepositoryConnectionDependencies",
         "sourcePath": "src/providers/github/services/connectGitHubRepositoryAsync.ts"
@@ -10351,6 +11810,36 @@
         "fromSymbol": "publishInitialGitRepositoryAsync",
         "toType": "GitHubRepositoryReconciliationGateway",
         "sourcePath": "src/providers/github/services/publishInitialGitRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "pullGitHubRepositoryAsync",
+        "toType": "GitHubRepositoryPullOptions",
+        "sourcePath": "src/providers/github/services/pullGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "pullGitHubRepositoryAsync",
+        "toType": "GitHubRepositoryPullResult",
+        "sourcePath": "src/providers/github/services/pullGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "pullGitHubRepositoryAsync",
+        "toType": "GitHubRepositorySynchronizationGateway",
+        "sourcePath": "src/providers/github/services/pullGitHubRepositoryAsync.ts"
+      },
+      {
+        "fromSymbol": "pushGitHubRepositoryCheckpointAsync",
+        "toType": "GitHubRepositoryPushOptions",
+        "sourcePath": "src/providers/github/services/pushGitHubRepositoryCheckpointAsync.ts"
+      },
+      {
+        "fromSymbol": "pushGitHubRepositoryCheckpointAsync",
+        "toType": "GitHubRepositoryPushResult",
+        "sourcePath": "src/providers/github/services/pushGitHubRepositoryCheckpointAsync.ts"
+      },
+      {
+        "fromSymbol": "pushGitHubRepositoryCheckpointAsync",
+        "toType": "GitHubRepositorySynchronizationGateway",
+        "sourcePath": "src/providers/github/services/pushGitHubRepositoryCheckpointAsync.ts"
       },
       {
         "fromSymbol": "reconcileGitHubRepositoryAsync",

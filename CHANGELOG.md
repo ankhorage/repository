@@ -1,5 +1,11 @@
 # @ankhorage/repository
 
+## 0.15.0
+
+### Minor Changes
+
+- 24d33c0: Add explicit revision-aware GitHub repository checkpoint, safe push, and controlled fast-forward pull operations.
+
 ## 0.14.12
 
 ### Patch Changes

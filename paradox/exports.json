@@ -1,5 +1,50 @@
 [
   {
+    "name": "checkpointGitHubRepositoryAsync",
+    "title": null,
+    "description": "Create one explicit local checkpoint only from the caller's exact reviewed base revision.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/providers/github/services/checkpointGitHubRepositoryAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/providers/github/services/checkpointGitHubRepositoryAsync.ts",
+      "line": 9,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/github/index.ts"
+    ],
+    "relatedSymbols": [
+      "GitHubRepositoryCheckpointOptions",
+      "GitHubRepositoryCheckpointResult"
+    ],
+    "signatures": [
+      {
+        "label": "(options: GitHubRepositoryCheckpointOptions, dependencies?: { readonly gateway?: GitHubRepositorySynchronizationGateway; }) => Promise<GitHubRepositoryCheckpointResult>",
+        "parameters": [
+          {
+            "name": "dependencies",
+            "type": "{ readonly gateway?: GitHubRepositorySynchronizationGateway; }",
+            "required": false,
+            "description": null
+          },
+          {
+            "name": "options",
+            "type": "GitHubRepositoryCheckpointOptions",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<GitHubRepositoryCheckpointResult>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "connectGitHubRepositoryAsync",
     "title": null,
     "description": null,
@@ -10,7 +55,7 @@
     "modulePath": "src/providers/github/services/connectGitHubRepositoryAsync.ts",
     "sourceLocation": {
       "filePath": "src/providers/github/services/connectGitHubRepositoryAsync.ts",
-      "line": 31,
+      "line": 32,
       "column": 1
     },
     "exportPaths": [
@@ -96,7 +141,7 @@
     "modulePath": "src/providers/github/services/discoverGitHubAuthenticatedUserRepositoriesAsync.ts",
     "sourceLocation": {
       "filePath": "src/providers/github/services/discoverGitHubAuthenticatedUserRepositoriesAsync.ts",
-      "line": 15,
+      "line": 16,
       "column": 1
     },
     "exportPaths": [
@@ -135,7 +180,7 @@
     "modulePath": "src/providers/github/services/discoverGitHubRepositoriesAsync.ts",
     "sourceLocation": {
       "filePath": "src/providers/github/services/discoverGitHubRepositoriesAsync.ts",
-      "line": 7,
+      "line": 8,
       "column": 1
     },
     "exportPaths": [
@@ -174,7 +219,7 @@
     "modulePath": "src/providers/github/services/discoverGitHubRepositoryBranchesAsync.ts",
     "sourceLocation": {
       "filePath": "src/providers/github/services/discoverGitHubRepositoryBranchesAsync.ts",
-      "line": 7,
+      "line": 8,
       "column": 1
     },
     "exportPaths": [
@@ -375,7 +420,7 @@
       {
         "name": "repository",
         "kind": "property",
-        "type": "{ readonly owner: string; readonly name: string; readonly url: string; }",
+        "type": "{ readonly name: string; readonly owner: string; readonly url: string; }",
         "required": true,
         "description": null
       },
@@ -516,7 +561,109 @@
       {
         "name": "repository",
         "kind": "property",
-        "type": "{ readonly id: string; readonly owner: string; readonly name: string; readonly url: string; readonly defaultBranch: string; }",
+        "type": "{ readonly defaultBranch: string; readonly id: string; readonly name: string; readonly owner: string; readonly url: string; }",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "GitHubRepositoryCheckpointOptions",
+    "title": null,
+    "description": "Describe one explicitly reviewed, allowlisted local checkpoint based on an exact current revision.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/providers/github/definitions/GitHubRepositoryCheckpointOptions.ts",
+    "sourceLocation": {
+      "filePath": "src/providers/github/definitions/GitHubRepositoryCheckpointOptions.ts",
+      "line": 2,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/github/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "branch",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "commitMessage",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "expectedBaseCommitSha",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "paths",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "projectPath",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "GitHubRepositoryCheckpointResult",
+    "title": null,
+    "description": "Report the immutable local checkpoint created from one expected base revision.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/providers/github/definitions/GitHubRepositoryCheckpointResult.ts",
+    "sourceLocation": {
+      "filePath": "src/providers/github/definitions/GitHubRepositoryCheckpointResult.ts",
+      "line": 2,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/github/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "baseCommitSha",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "branch",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "commitSha",
+        "kind": "property",
+        "type": "string",
         "required": true,
         "description": null
       }
@@ -1032,7 +1179,7 @@
       {
         "name": "repository",
         "kind": "property",
-        "type": "{ readonly owner: string; readonly name: string; readonly url: string; readonly defaultBranch: string; }",
+        "type": "{ readonly defaultBranch: string; readonly name: string; readonly owner: string; readonly url: string; }",
         "required": true,
         "description": null
       },
@@ -1045,6 +1192,196 @@
       },
       {
         "name": "rootPath",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "GitHubRepositoryPullOptions",
+    "title": null,
+    "description": "Describe a controlled fast-forward pull from an approved incoming commit without merge conflict resolution.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/providers/github/definitions/GitHubRepositoryPullOptions.ts",
+    "sourceLocation": {
+      "filePath": "src/providers/github/definitions/GitHubRepositoryPullOptions.ts",
+      "line": 2,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/github/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "branch",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "expectedLocalCommitSha",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "expectedRemoteCommitSha",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "expectedSharedBaseCommitSha",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "projectPath",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "GitHubRepositoryPullResult",
+    "title": null,
+    "description": "Report whether a controlled pull fast-forwarded the local branch or found it already current.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/providers/github/definitions/GitHubRepositoryPullResult.ts",
+    "sourceLocation": {
+      "filePath": "src/providers/github/definitions/GitHubRepositoryPullResult.ts",
+      "line": 2,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/github/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "branch",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "commitSha",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "status",
+        "kind": "property",
+        "type": "\"fast-forwarded\" | \"up-to-date\"",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "GitHubRepositoryPushOptions",
+    "title": null,
+    "description": "Describe a non-force push of one locally reviewed checkpoint against the expected remote base.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/providers/github/definitions/GitHubRepositoryPushOptions.ts",
+    "sourceLocation": {
+      "filePath": "src/providers/github/definitions/GitHubRepositoryPushOptions.ts",
+      "line": 2,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/github/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "branch",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "expectedLocalCommitSha",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "expectedRemoteCommitSha",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "projectPath",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "GitHubRepositoryPushResult",
+    "title": null,
+    "description": "Report the exact remote revision confirmed after a non-force checkpoint push.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/providers/github/definitions/GitHubRepositoryPushResult.ts",
+    "sourceLocation": {
+      "filePath": "src/providers/github/definitions/GitHubRepositoryPushResult.ts",
+      "line": 2,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/github/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "branch",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "commitSha",
         "kind": "property",
         "type": "string",
         "required": true,
@@ -1165,7 +1502,7 @@
       {
         "name": "repository",
         "kind": "property",
-        "type": "{ readonly owner: string; readonly name: string; readonly url: string; readonly defaultBranch: string; }",
+        "type": "{ readonly defaultBranch: string; readonly name: string; readonly owner: string; readonly url: string; }",
         "required": true,
         "description": null
       },
@@ -1248,7 +1585,7 @@
       {
         "name": "repository",
         "kind": "property",
-        "type": "{ readonly id: string; readonly owner: string; readonly name: string; readonly url: string; readonly defaultBranch: string; }",
+        "type": "{ readonly defaultBranch: string; readonly id: string; readonly name: string; readonly owner: string; readonly url: string; }",
         "required": true,
         "description": null
       },
@@ -1376,7 +1713,7 @@
     "modulePath": "src/providers/github/services/materializeGitHubRepositoryAsync.ts",
     "sourceLocation": {
       "filePath": "src/providers/github/services/materializeGitHubRepositoryAsync.ts",
-      "line": 7,
+      "line": 8,
       "column": 1
     },
     "exportPaths": [
@@ -1415,7 +1752,7 @@
     "modulePath": "src/providers/github/services/publishInitialGitRepositoryAsync.ts",
     "sourceLocation": {
       "filePath": "src/providers/github/services/publishInitialGitRepositoryAsync.ts",
-      "line": 13,
+      "line": 14,
       "column": 1
     },
     "exportPaths": [
@@ -1443,6 +1780,96 @@
           }
         ],
         "returnType": "Promise<GitHubInitialGitPublicationResult>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "pullGitHubRepositoryAsync",
+    "title": null,
+    "description": "Fast-forward a clean branch only to the reviewed inbound commit sharing the expected base.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/providers/github/services/pullGitHubRepositoryAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/providers/github/services/pullGitHubRepositoryAsync.ts",
+      "line": 9,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/github/index.ts"
+    ],
+    "relatedSymbols": [
+      "GitHubRepositoryPullOptions",
+      "GitHubRepositoryPullResult"
+    ],
+    "signatures": [
+      {
+        "label": "(options: GitHubRepositoryPullOptions, dependencies?: { readonly gateway?: GitHubRepositorySynchronizationGateway; }) => Promise<GitHubRepositoryPullResult>",
+        "parameters": [
+          {
+            "name": "dependencies",
+            "type": "{ readonly gateway?: GitHubRepositorySynchronizationGateway; }",
+            "required": false,
+            "description": null
+          },
+          {
+            "name": "options",
+            "type": "GitHubRepositoryPullOptions",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<GitHubRepositoryPullResult>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "pushGitHubRepositoryCheckpointAsync",
+    "title": null,
+    "description": "Push one reviewed checkpoint only when the known remote base remains unchanged.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/providers/github/services/pushGitHubRepositoryCheckpointAsync.ts",
+    "sourceLocation": {
+      "filePath": "src/providers/github/services/pushGitHubRepositoryCheckpointAsync.ts",
+      "line": 9,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/github/index.ts"
+    ],
+    "relatedSymbols": [
+      "GitHubRepositoryPushOptions",
+      "GitHubRepositoryPushResult"
+    ],
+    "signatures": [
+      {
+        "label": "(options: GitHubRepositoryPushOptions, dependencies?: { readonly gateway?: GitHubRepositorySynchronizationGateway; }) => Promise<GitHubRepositoryPushResult>",
+        "parameters": [
+          {
+            "name": "dependencies",
+            "type": "{ readonly gateway?: GitHubRepositorySynchronizationGateway; }",
+            "required": false,
+            "description": null
+          },
+          {
+            "name": "options",
+            "type": "GitHubRepositoryPushOptions",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "Promise<GitHubRepositoryPushResult>",
         "returnDescription": null
       }
     ],
@@ -1567,7 +1994,7 @@
       {
         "name": "status",
         "kind": "property",
-        "type": "\"recoverable-failure\" | \"conflict\"",
+        "type": "\"conflict\" | \"recoverable-failure\"",
         "required": true,
         "description": null
       }
@@ -1697,7 +2124,7 @@
     "modulePath": "src/providers/github/services/resolveGitHubRepositoryRevisionAsync.ts",
     "sourceLocation": {
       "filePath": "src/providers/github/services/resolveGitHubRepositoryRevisionAsync.ts",
-      "line": 7,
+      "line": 8,
       "column": 1
     },
     "exportPaths": [

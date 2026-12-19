@@ -1,10 +1,25 @@
 # Public API
 
+## checkpointGitHubRepositoryAsync
+
+Kind: `function`
+Module: `src/providers/github/services/checkpointGitHubRepositoryAsync.ts`
+Source: `src/providers/github/services/checkpointGitHubRepositoryAsync.ts:9:1`
+
+Create one explicit local checkpoint only from the caller's exact reviewed base revision.
+
+### Signatures
+
+- `(options: GitHubRepositoryCheckpointOptions, dependencies?: { readonly gateway?: GitHubRepositorySynchronizationGateway; }) => Promise<GitHubRepositoryCheckpointResult>`
+  - dependencies: `{ readonly gateway?: GitHubRepositorySynchronizationGateway; }` (optional)
+  - options: `GitHubRepositoryCheckpointOptions`
+  - returns: `Promise<GitHubRepositoryCheckpointResult>`
+
 ## connectGitHubRepositoryAsync
 
 Kind: `function`
 Module: `src/providers/github/services/connectGitHubRepositoryAsync.ts`
-Source: `src/providers/github/services/connectGitHubRepositoryAsync.ts:31:1`
+Source: `src/providers/github/services/connectGitHubRepositoryAsync.ts:32:1`
 
 ### Signatures
 
@@ -31,7 +46,7 @@ Connect the app project repository using only the standalone `RepositoryManifest
 
 Kind: `function`
 Module: `src/providers/github/services/discoverGitHubAuthenticatedUserRepositoriesAsync.ts`
-Source: `src/providers/github/services/discoverGitHubAuthenticatedUserRepositoriesAsync.ts:15:1`
+Source: `src/providers/github/services/discoverGitHubAuthenticatedUserRepositoriesAsync.ts:16:1`
 
 List repositories GitHub makes available to one request-scoped authenticated user.
 
@@ -50,7 +65,7 @@ Security tests: `discoverGitHubAuthenticatedUserRepositoriesAsync.test.ts#fails 
 
 Kind: `function`
 Module: `src/providers/github/services/discoverGitHubRepositoriesAsync.ts`
-Source: `src/providers/github/services/discoverGitHubRepositoriesAsync.ts:7:1`
+Source: `src/providers/github/services/discoverGitHubRepositoriesAsync.ts:8:1`
 
 ### Signatures
 
@@ -62,7 +77,7 @@ Source: `src/providers/github/services/discoverGitHubRepositoriesAsync.ts:7:1`
 
 Kind: `function`
 Module: `src/providers/github/services/discoverGitHubRepositoryBranchesAsync.ts`
-Source: `src/providers/github/services/discoverGitHubRepositoryBranchesAsync.ts:7:1`
+Source: `src/providers/github/services/discoverGitHubRepositoryBranchesAsync.ts:8:1`
 
 ### Signatures
 
@@ -128,7 +143,7 @@ Report a verified native initial Git publication without exposing local Git iden
 | --- | --- | --- | --- | --- |
 | branch | property | `string` | yes |  |
 | commitSha | property | `string` | yes |  |
-| repository | property | `{ readonly owner: string; readonly name: string; readonly url: string; }` | yes |  |
+| repository | property | `{ readonly name: string; readonly owner: string; readonly url: string; }` | yes |  |
 | status | property | `"published" \| "recovered"` | yes |  |
 
 ## GitHubOwnerType
@@ -169,7 +184,41 @@ Source: `src/providers/github/definitions/GitHubRepositoryBranchDiscoveryResult.
 | --- | --- | --- | --- | --- |
 | branches | property | `readonly string[]` | yes |  |
 | branchOptions | property | `readonly GitHubRepositoryBranchDiscoveryOption[]` | yes |  |
-| repository | property | `{ readonly id: string; readonly owner: string; readonly name: string; readonly url: string; readonly defaultBranch: string; }` | yes |  |
+| repository | property | `{ readonly defaultBranch: string; readonly id: string; readonly name: string; readonly owner: string; readonly url: string; }` | yes |  |
+
+## GitHubRepositoryCheckpointOptions
+
+Kind: `type`
+Module: `src/providers/github/definitions/GitHubRepositoryCheckpointOptions.ts`
+Source: `src/providers/github/definitions/GitHubRepositoryCheckpointOptions.ts:2:1`
+
+Describe one explicitly reviewed, allowlisted local checkpoint based on an exact current revision.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| branch | property | `string` | yes |  |
+| commitMessage | property | `string` | yes |  |
+| expectedBaseCommitSha | property | `string` | yes |  |
+| paths | property | `readonly string[]` | yes |  |
+| projectPath | property | `string \| undefined` | no |  |
+
+## GitHubRepositoryCheckpointResult
+
+Kind: `type`
+Module: `src/providers/github/definitions/GitHubRepositoryCheckpointResult.ts`
+Source: `src/providers/github/definitions/GitHubRepositoryCheckpointResult.ts:2:1`
+
+Report the immutable local checkpoint created from one expected base revision.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| baseCommitSha | property | `string` | yes |  |
+| branch | property | `string` | yes |  |
+| commitSha | property | `string` | yes |  |
 
 ## GitHubRepositoryConnectionFailure
 
@@ -314,9 +363,75 @@ Source: `src/providers/github/definitions/GitHubRepositoryMaterializationResult.
 | --- | --- | --- | --- | --- |
 | cleanupAsync | property | `() => Promise<void>` | yes |  |
 | diagnostics | property | `readonly GitHubRepositoryMaterializationDiagnostic[]` | yes |  |
-| repository | property | `{ readonly owner: string; readonly name: string; readonly url: string; readonly defaultBranch: string; }` | yes |  |
+| repository | property | `{ readonly defaultBranch: string; readonly name: string; readonly owner: string; readonly url: string; }` | yes |  |
 | revision | property | `string` | yes |  |
 | rootPath | property | `string` | yes |  |
+
+## GitHubRepositoryPullOptions
+
+Kind: `type`
+Module: `src/providers/github/definitions/GitHubRepositoryPullOptions.ts`
+Source: `src/providers/github/definitions/GitHubRepositoryPullOptions.ts:2:1`
+
+Describe a controlled fast-forward pull from an approved incoming commit without merge conflict resolution.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| branch | property | `string` | yes |  |
+| expectedLocalCommitSha | property | `string` | yes |  |
+| expectedRemoteCommitSha | property | `string` | yes |  |
+| expectedSharedBaseCommitSha | property | `string` | yes |  |
+| projectPath | property | `string \| undefined` | no |  |
+
+## GitHubRepositoryPullResult
+
+Kind: `type`
+Module: `src/providers/github/definitions/GitHubRepositoryPullResult.ts`
+Source: `src/providers/github/definitions/GitHubRepositoryPullResult.ts:2:1`
+
+Report whether a controlled pull fast-forwarded the local branch or found it already current.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| branch | property | `string` | yes |  |
+| commitSha | property | `string` | yes |  |
+| status | property | `"fast-forwarded" \| "up-to-date"` | yes |  |
+
+## GitHubRepositoryPushOptions
+
+Kind: `type`
+Module: `src/providers/github/definitions/GitHubRepositoryPushOptions.ts`
+Source: `src/providers/github/definitions/GitHubRepositoryPushOptions.ts:2:1`
+
+Describe a non-force push of one locally reviewed checkpoint against the expected remote base.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| branch | property | `string` | yes |  |
+| expectedLocalCommitSha | property | `string` | yes |  |
+| expectedRemoteCommitSha | property | `string` | yes |  |
+| projectPath | property | `string \| undefined` | no |  |
+
+## GitHubRepositoryPushResult
+
+Kind: `type`
+Module: `src/providers/github/definitions/GitHubRepositoryPushResult.ts`
+Source: `src/providers/github/definitions/GitHubRepositoryPushResult.ts:2:1`
+
+Report the exact remote revision confirmed after a non-force checkpoint push.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| branch | property | `string` | yes |  |
+| commitSha | property | `string` | yes |  |
 
 ## GitHubRepositoryReconciliationOptions
 
@@ -352,7 +467,7 @@ Report the safe local and remote reconciliation outcome without exposing credent
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | initializedLocalGit | property | `boolean` | yes |  |
-| repository | property | `{ readonly owner: string; readonly name: string; readonly url: string; readonly defaultBranch: string; }` | yes |  |
+| repository | property | `{ readonly defaultBranch: string; readonly name: string; readonly owner: string; readonly url: string; }` | yes |  |
 | status | property | `"adopted" \| "created" \| "reconciled"` | yes |  |
 
 ## GitHubRepositoryRevisionResolutionOptions
@@ -379,7 +494,7 @@ Source: `src/providers/github/definitions/GitHubRepositoryRevisionResolutionResu
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| repository | property | `{ readonly id: string; readonly owner: string; readonly name: string; readonly url: string; readonly defaultBranch: string; }` | yes |  |
+| repository | property | `{ readonly defaultBranch: string; readonly id: string; readonly name: string; readonly owner: string; readonly url: string; }` | yes |  |
 | revision | property | `{ readonly commitSha: string; readonly ref: string; }` | yes |  |
 
 ## GitHubRepositorySettings
@@ -421,7 +536,7 @@ Source: `src/providers/github/definitions/GitHubRepositoryVisibility.ts:1:1`
 
 Kind: `function`
 Module: `src/providers/github/services/materializeGitHubRepositoryAsync.ts`
-Source: `src/providers/github/services/materializeGitHubRepositoryAsync.ts:7:1`
+Source: `src/providers/github/services/materializeGitHubRepositoryAsync.ts:8:1`
 
 Materialize one GitHub repository URL into an isolated local filesystem snapshot.
 
@@ -435,7 +550,7 @@ Materialize one GitHub repository URL into an isolated local filesystem snapshot
 
 Kind: `function`
 Module: `src/providers/github/services/publishInitialGitRepositoryAsync.ts`
-Source: `src/providers/github/services/publishInitialGitRepositoryAsync.ts:13:1`
+Source: `src/providers/github/services/publishInitialGitRepositoryAsync.ts:14:1`
 
 Commit, push, and verify Devtools-authorized initial content after canonical repository reconciliation.
 
@@ -445,6 +560,36 @@ Commit, push, and verify Devtools-authorized initial content after canonical rep
   - dependencies: `{ readonly gateway?: GitHubRepositoryReconciliationGateway; }` (optional)
   - options: `GitHubInitialGitPublicationOptions`
   - returns: `Promise<GitHubInitialGitPublicationResult>`
+
+## pullGitHubRepositoryAsync
+
+Kind: `function`
+Module: `src/providers/github/services/pullGitHubRepositoryAsync.ts`
+Source: `src/providers/github/services/pullGitHubRepositoryAsync.ts:9:1`
+
+Fast-forward a clean branch only to the reviewed inbound commit sharing the expected base.
+
+### Signatures
+
+- `(options: GitHubRepositoryPullOptions, dependencies?: { readonly gateway?: GitHubRepositorySynchronizationGateway; }) => Promise<GitHubRepositoryPullResult>`
+  - dependencies: `{ readonly gateway?: GitHubRepositorySynchronizationGateway; }` (optional)
+  - options: `GitHubRepositoryPullOptions`
+  - returns: `Promise<GitHubRepositoryPullResult>`
+
+## pushGitHubRepositoryCheckpointAsync
+
+Kind: `function`
+Module: `src/providers/github/services/pushGitHubRepositoryCheckpointAsync.ts`
+Source: `src/providers/github/services/pushGitHubRepositoryCheckpointAsync.ts:9:1`
+
+Push one reviewed checkpoint only when the known remote base remains unchanged.
+
+### Signatures
+
+- `(options: GitHubRepositoryPushOptions, dependencies?: { readonly gateway?: GitHubRepositorySynchronizationGateway; }) => Promise<GitHubRepositoryPushResult>`
+  - dependencies: `{ readonly gateway?: GitHubRepositorySynchronizationGateway; }` (optional)
+  - options: `GitHubRepositoryPushOptions`
+  - returns: `Promise<GitHubRepositoryPushResult>`
 
 ## reconcileGitHubRepositoryAsync
 
@@ -481,7 +626,7 @@ Source: `src/connection/definitions/RepositoryConnectionResult.ts:11:1`
 | message | property | `string` | yes |  |
 | repository | property | `RepositoryManifest \| undefined` | no |  |
 | stage | property | `string` | yes |  |
-| status | property | `"recoverable-failure" \| "conflict"` | yes |  |
+| status | property | `"conflict" \| "recoverable-failure"` | yes |  |
 
 ## RepositoryConnectionOptions
 
@@ -519,7 +664,7 @@ Source: `src/connection/definitions/RepositoryConnectionOptions.ts:3:1`
 
 Kind: `function`
 Module: `src/providers/github/services/resolveGitHubRepositoryRevisionAsync.ts`
-Source: `src/providers/github/services/resolveGitHubRepositoryRevisionAsync.ts:7:1`
+Source: `src/providers/github/services/resolveGitHubRepositoryRevisionAsync.ts:8:1`
 
 ### Signatures
 
