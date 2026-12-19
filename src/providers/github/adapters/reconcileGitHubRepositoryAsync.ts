@@ -1,15 +1,13 @@
-import { spawn } from 'node:child_process';
 import { lstat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
 import type {
   GitHubRepositoryTarget,
   GitInitialPublicationState,
-  GitRepositorySynchronizationState,
 } from '../ports/GitHubRepositoryGateway.js';
 
 import type { GhResult, GhRunner } from './createGhCliRepositoryGateway.js';
-import { sanitizeGhError } from './ghCliJson.js';
+import { runGitAsync } from './runGitAsync.js';
 
 type GitRunner = (projectPath: string, args: readonly string[]) => Promise<GhResult>;
 
@@ -141,83 +139,6 @@ export async function pushInitialGitBranchAsync(
   await runGitAsync(projectPath, ['push', 'origin', `${commitSha}:refs/heads/${branch}`]);
 }
 
-/*** Fetch one branch and inspect its local relationship without changing project files. */
-export async function inspectGitSynchronizationAsync(
-  projectPath: string,
-  branch: string,
-): Promise<GitRepositorySynchronizationState> {
-  await runGitAsync(projectPath, [
-    'fetch',
-    '--no-tags',
-    'origin',
-    `refs/heads/${branch}:refs/remotes/origin/${branch}`,
-  ]);
-  const [localBranch, localCommitSha, remoteCommitSha, hasStagedChanges, worktreeClean] =
-    await Promise.all([
-      readLocalBranchAsync(projectPath),
-      readHeadAsync(projectPath),
-      readRemoteBranchAsync(projectPath, branch),
-      hasStagedChangesAsync(projectPath),
-      isWorktreeCleanAsync(projectPath),
-    ]);
-  if (localCommitSha === undefined || remoteCommitSha === undefined) {
-    return { localBranch, localCommitSha, remoteCommitSha, hasStagedChanges, worktreeClean };
-  }
-  const mergeBaseCommitSha = await readMergeBaseAsync(projectPath, localCommitSha, remoteCommitSha);
-  return {
-    localBranch,
-    localCommitSha,
-    remoteCommitSha,
-    mergeBaseCommitSha,
-    relation: await readGitRelationAsync(projectPath, localCommitSha, remoteCommitSha),
-    hasStagedChanges,
-    worktreeClean,
-  };
-}
-
-/*** Stage only reviewed regular files and create one native checkpoint commit. */
-export async function createGitCheckpointAsync(
-  projectPath: string,
-  message: string,
-  paths: readonly string[],
-): Promise<string> {
-  const fileStats = await Promise.all(paths.map((path) => lstat(resolve(projectPath, path))));
-  if (fileStats.some((entry) => !entry.isFile())) {
-    throw new Error('Checkpoint paths must each identify a regular file.');
-  }
-  await runGitAsync(projectPath, ['add', '--', ...paths.map((path) => `:(literal)${path}`)]);
-  const stagedPaths = await readGitPathsAsync(projectPath, [
-    'diff',
-    '--cached',
-    '--name-only',
-    '-z',
-  ]);
-  if (!samePaths(stagedPaths, paths)) {
-    throw new Error('Staged files do not match the authorized checkpoint paths.');
-  }
-  await runGitAsync(projectPath, ['commit', '-m', message]);
-  return (await runGitAsync(projectPath, ['rev-parse', 'HEAD'])).stdout.trim();
-}
-
-/*** Push one exact checkpoint ref without force semantics or protection bypasses. */
-export async function pushGitCheckpointAsync(
-  projectPath: string,
-  branch: string,
-  commitSha: string,
-): Promise<void> {
-  await runGitAsync(projectPath, ['push', 'origin', `${commitSha}:refs/heads/${branch}`]);
-}
-
-/*** Fast-forward only to the caller-approved immutable commit after validating synchronization state. */
-export async function fastForwardGitBranchAsync(
-  projectPath: string,
-  _branch: string,
-  commitSha: string,
-): Promise<string> {
-  await runGitAsync(projectPath, ['merge', '--ff-only', commitSha]);
-  return (await runGitAsync(projectPath, ['rev-parse', 'HEAD'])).stdout.trim();
-}
-
 /*** Reconcile only requested repository metadata and preserve every other GitHub setting. */
 export async function reconcileGitHubRepositoryMetadataAsync(
   runner: GhRunner,
@@ -256,11 +177,6 @@ export async function reconcileGitHubRepositoryMetadataAsync(
   }
 }
 
-/*** Run one local Git command without shell interpolation. */
-function runGitAsync(projectPath: string, args: readonly string[]): Promise<GhResult> {
-  return runProcessAsync('git', ['-C', projectPath, ...args]);
-}
-
 /*** Check that Git can resolve the configured author identity without revealing its values. */
 async function hasGitIdentityAsync(projectPath: string): Promise<boolean> {
   try {
@@ -271,7 +187,6 @@ async function hasGitIdentityAsync(projectPath: string): Promise<boolean> {
     throw error;
   }
 }
-
 /*** Read a missing HEAD as initial state while preserving all unrelated Git failures. */
 async function readHeadAsync(projectPath: string): Promise<string | undefined> {
   try {
@@ -291,76 +206,6 @@ async function readLocalBranchAsync(projectPath: string): Promise<string | undef
     ).stdout.trim();
   } catch (error) {
     if (error instanceof Error && error.message.includes('command failed (1)')) return undefined;
-    throw error;
-  }
-}
-
-/*** Read a fetched remote-tracking branch while preserving a missing remote branch as absent state. */
-async function readRemoteBranchAsync(
-  projectPath: string,
-  branch: string,
-): Promise<string | undefined> {
-  try {
-    return (
-      await runGitAsync(projectPath, ['rev-parse', '--verify', `refs/remotes/origin/${branch}`])
-    ).stdout.trim();
-  } catch (error) {
-    if (error instanceof Error && error.message.includes('Needed a single revision'))
-      return undefined;
-    throw error;
-  }
-}
-
-/*** Determine whether the index contains caller-unapproved state before a checkpoint. */
-async function hasStagedChangesAsync(projectPath: string): Promise<boolean> {
-  try {
-    await runGitAsync(projectPath, ['diff', '--cached', '--quiet']);
-    return false;
-  } catch (error) {
-    if (error instanceof Error && error.message.includes('command failed (1)')) return true;
-    throw error;
-  }
-}
-
-/*** Treat tracked and untracked project changes as unsafe for a controlled pull. */
-async function isWorktreeCleanAsync(projectPath: string): Promise<boolean> {
-  return (await runGitAsync(projectPath, ['status', '--porcelain=v1', '-z'])).stdout.length === 0;
-}
-
-/*** Resolve the shared revision used to prove that a caller's expected base still applies. */
-async function readMergeBaseAsync(
-  projectPath: string,
-  localCommitSha: string,
-  remoteCommitSha: string,
-): Promise<string> {
-  return (
-    await runGitAsync(projectPath, ['merge-base', localCommitSha, remoteCommitSha])
-  ).stdout.trim();
-}
-
-/*** Classify history without attempting a merge or exposing a conflict-resolution side effect. */
-async function readGitRelationAsync(
-  projectPath: string,
-  localCommitSha: string,
-  remoteCommitSha: string,
-): Promise<'ahead' | 'behind' | 'diverged' | 'equal'> {
-  if (localCommitSha === remoteCommitSha) return 'equal';
-  if (await isAncestorAsync(projectPath, remoteCommitSha, localCommitSha)) return 'ahead';
-  if (await isAncestorAsync(projectPath, localCommitSha, remoteCommitSha)) return 'behind';
-  return 'diverged';
-}
-
-/*** Ask Git's ancestry relation without conflating a negative answer with a process failure. */
-async function isAncestorAsync(
-  projectPath: string,
-  ancestor: string,
-  descendant: string,
-): Promise<boolean> {
-  try {
-    await runGitAsync(projectPath, ['merge-base', '--is-ancestor', ancestor, descendant]);
-    return true;
-  } catch (error) {
-    if (error instanceof Error && error.message.includes('command failed (1)')) return false;
     throw error;
   }
 }
@@ -454,29 +299,4 @@ async function readOptionalGitValuesAsync(
     if (!(error instanceof Error) || !error.message.includes('No such remote')) throw error;
     return [];
   }
-}
-
-/*** Execute a local process with no shell and no interactive input. */
-function runProcessAsync(command: string, args: readonly string[]): Promise<GhResult> {
-  return new Promise((resolve, reject) => {
-    const child = spawn(command, args, { stdio: ['ignore', 'pipe', 'pipe'] });
-    let stdout = '';
-    let stderr = '';
-    child.stdout.on('data', (chunk: Buffer) => {
-      stdout += chunk.toString();
-    });
-    child.stderr.on('data', (chunk: Buffer) => {
-      stderr += chunk.toString();
-    });
-    child.once('error', reject);
-    child.once('close', (code) => {
-      if (code === 0) {
-        resolve({ stdout, stderr });
-      } else {
-        reject(
-          new Error(`${command} command failed (${code ?? 'unknown'}): ${sanitizeGhError(stderr)}`),
-        );
-      }
-    });
-  });
 }

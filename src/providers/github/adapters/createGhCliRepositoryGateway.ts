@@ -12,6 +12,7 @@ import type {
   GitHubRepositoryTarget,
 } from '../ports/GitHubRepositoryGateway.js';
 
+import { createGitRepositorySynchronizationGateway } from './createGitRepositorySynchronizationGateway.js';
 import {
   getGhNestedSha,
   type GhJsonRunner,
@@ -28,14 +29,10 @@ import {
   readGitHubRepositoryTextAsync,
 } from './readGitHubRepositoryContentsAsync.js';
 import {
-  createGitCheckpointAsync,
   createInitialGitCommitAsync,
-  fastForwardGitBranchAsync,
   initializeLocalGitRepositoryAsync,
-  inspectGitSynchronizationAsync,
   inspectInitialGitPublicationAsync,
   inspectLocalGitRepositoryAsync,
-  pushGitCheckpointAsync,
   pushInitialGitBranchAsync,
   reconcileGitHubRepositoryMetadataAsync,
   setLocalGitOriginAsync,
@@ -63,11 +60,8 @@ export function createGhCliRepositoryGateway(
     inspectInitialGitPublicationAsync,
     initializeLocalRepositoryAsync: initializeLocalGitRepositoryAsync,
     createInitialGitCommitAsync,
-    createGitCheckpointAsync,
-    inspectGitSynchronizationAsync,
     pushInitialGitBranchAsync,
-    pushGitCheckpointAsync,
-    fastForwardGitBranchAsync,
+    ...createGitRepositorySynchronizationGateway(),
     setOriginAsync: setLocalGitOriginAsync,
     reconcileRepositoryMetadataAsync: (target, desired) =>
       reconcileGitHubRepositoryMetadataAsync(runner, target, desired),
