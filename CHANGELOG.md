@@ -1,5 +1,11 @@
 # @ankhorage/repository
 
+## 0.15.3
+
+### Patch Changes
+
+- 32e4695: Update dependencies: `@ankhorage/contracts`, `@ankhorage/paradox`.
+
 ## 0.15.2
 
 ### Patch Changes
