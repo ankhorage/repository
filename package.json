@@ -351,7 +351,7 @@
     "@ankhorage/ankh": "^0.13.8",
     "@ankhorage/capability": "^0.2.3",
     "@ankhorage/contracts": "^29.17.0",
-    "ignore": "^7.0.17"
+    "ignore": "^7.0.18"
   },
   "devDependencies": {
     "@ankhorage/devtools": "^2.17.2",
