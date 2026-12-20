@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/repository",
-  "version": "0.15.4",
+  "version": "0.15.5",
   "description": "Standalone repository capability for connecting and managing an app project's source repository.",
   "keywords": [
     "ankhorage",
