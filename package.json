@@ -350,7 +350,7 @@
   "dependencies": {
     "@ankhorage/ankh": "^0.13.8",
     "@ankhorage/capability": "^0.2.3",
-    "@ankhorage/contracts": "^29.22.0",
+    "@ankhorage/contracts": "^29.22.1",
     "ignore": "^7.0.18"
   },
   "devDependencies": {
