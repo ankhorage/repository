@@ -1,5 +1,11 @@
 # @ankhorage/repository
 
+## 0.15.16
+
+### Patch Changes
+
+- 871baac: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.15.15
 
 ### Patch Changes
