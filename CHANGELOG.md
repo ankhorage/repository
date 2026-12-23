@@ -1,5 +1,11 @@
 # @ankhorage/repository
 
+## 0.15.20
+
+### Patch Changes
+
+- cca9c01: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.15.19
 
 ### Patch Changes
