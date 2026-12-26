@@ -1,5 +1,11 @@
 # @ankhorage/repository
 
+## 0.15.26
+
+### Patch Changes
+
+- cf3a31c: Update dependencies: `@ankhorage/capability`.
+
 ## 0.15.25
 
 ### Patch Changes
