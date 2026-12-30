@@ -1,5 +1,11 @@
 # @ankhorage/repository
 
+## 0.15.39
+
+### Patch Changes
+
+- 3cafa99: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.15.38
 
 ### Patch Changes
