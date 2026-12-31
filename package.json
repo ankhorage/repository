@@ -348,7 +348,7 @@
     "version-packages": "ankhorage-changeset version"
   },
   "dependencies": {
-    "@ankhorage/ankh": "^0.13.8",
+    "@ankhorage/ankh": "^0.13.70",
     "@ankhorage/capability": "^0.2.4",
     "@ankhorage/contracts": "^31.17.1",
     "ignore": "^7.0.18"
