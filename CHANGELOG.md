@@ -1,5 +1,11 @@
 # @ankhorage/repository
 
+## 0.15.42
+
+### Patch Changes
+
+- 3fb7cad: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.15.41
 
 ### Patch Changes
