@@ -1,5 +1,11 @@
 # @ankhorage/repository
 
+## 0.15.44
+
+### Patch Changes
+
+- 7b0e275: Update dependencies: `ignore`.
+
 ## 0.15.43
 
 ### Patch Changes
